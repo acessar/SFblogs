@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribuna Política</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   SPRINT 2 — DESIGN SYSTEM & TOKENS
+═══════════════════════════════════════ */
+:root {
+  --navy:       #f0f2f5;
+  --navy-mid:   #e4e7ec;
+  --navy-card:  #ffffff;
+  --navy-soft:  #eaecf0;
+  --crimson:    #c0272d;
+  --crimson-dk: #9b1f24;
+  --gold:       #b08a2e;
+  --off-white:  #f8f9fa;
+  --text-light: #1a1d23;
+  --text-muted: #6b7280;
+  --border:     rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.13);
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Source Sans 3', sans-serif;
+  --font-cond:  'Oswald', sans-serif;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 36px rgba(0,0,0,0.15);
+  --shadow-glow: 0 0 30px rgba(192,39,45,0.20);
+
+  --site-name: "Tribuna Política";
+  --site-slogan: "Análise. Contexto. Verdade.";
+  --accent-color: #c0272d;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--crimson); color: #fff; }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+input, textarea, select {
+  font-family: var(--font-sans);
+  background: #fff;
+  border: 1px solid var(--border-mid);
+  color: var(--text-light);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+  width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(192,39,45,0.12);
+}
+select option { background: #fff; color: #1a1d23; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-mid); }
+::-webkit-scrollbar-thumb { background: #c5c9d1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--crimson-dk); }
+
+/* ─── TYPOGRAPHY ─── */
+h1,h2,h3,h4,h5 { font-family: var(--font-serif); line-height: 1.2; color: #111318; }
+.kicker {
+  font-family: var(--font-cond);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 600;
+}
+.category-badge {
+  display: inline-block;
+  font-family: var(--font-cond);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: var(--crimson);
+  color: #fff;
+}
+.category-badge.internacional { background: #1a6b9e; }
+.category-badge.economia { background: #1a7a4e; }
+.category-badge.opiniao { background: #6b4ea8; }
+.category-badge.mundo { background: #8a5a1a; }
+.category-badge.seguranca { background: #1a5a6b; }
+
+/* ─── UTILITY ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-cond);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 10px 22px; border-radius: var(--r-sm);
+  transition: all .2s; border: none; cursor: pointer;
+}
+.btn-primary { background: var(--crimson); color: #fff; }
+.btn-primary:hover { background: var(--crimson-dk); box-shadow: var(--shadow-glow); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--text-light); border: 1px solid var(--border-mid); }
+.btn-outline:hover { border-color: var(--crimson); color: var(--crimson); }
+.btn-ghost { background: transparent; color: var(--text-muted); padding: 8px 14px; }
+.btn-ghost:hover { color: var(--crimson); }
+.btn-sm { padding: 7px 14px; font-size: 11px; }
+.btn-danger { background: #7a1a1e; color: #fff; }
+.btn-danger:hover { background: #9b2226; }
+
+/* ═══════════════════════════════════════
+   SPRINT 3 — PUBLIC FRONTEND
+═══════════════════════════════════════ */
+
+/* ─── TOPBAR ─── */
+#topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 0;
+  font-size: 12px;
+}
+#topbar .tb-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
+}
+#topbar .tb-date { color: var(--text-muted); font-family: var(--font-cond); letter-spacing: 1px; font-size: 11px; }
+#topbar .tb-links { display: flex; gap: 20px; }
+#topbar .tb-links a { color: var(--text-muted); font-size: 11px; letter-spacing: 1px; font-family: var(--font-cond); text-transform: uppercase; transition: color .2s; }
+#topbar .tb-links a:hover { color: var(--crimson); }
+
+/* ─── HEADER ─── */
+#site-header {
+  background: #fff;
+  border-bottom: 3px solid var(--crimson);
+  position: sticky; top: 0; z-index: 900;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; max-width: 1200px; margin: 0 auto; gap: 20px;
+}
+#logo-area { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+#logo-img {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  object-fit: cover; display: none;
+}
+#logo-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--crimson); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 22px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+#logo-text { line-height: 1.15; }
+#logo-text .site-name-display {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 900;
+  color: #fff; letter-spacing: -0.5px; line-height: 1;
+  text-transform: uppercase;
+}
+#logo-text .site-slogan-display {
+  font-family: var(--font-cond); font-size: 10px;
+  color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px;
+}
+#main-nav { display: flex; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+#main-nav a {
+  font-family: var(--font-cond); font-size: 12px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted); padding: 8px 14px; border-radius: var(--r-sm);
+  transition: all .2s; white-space: nowrap;
+}
+#main-nav a:hover, #main-nav a.active { color: #111318; background: var(--navy-soft); }
+#main-nav a.active { color: var(--crimson); }
+.header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+#search-form { display: flex; align-items: center; }
+#search-input {
+  width: 200px; padding: 8px 12px; font-size: 13px;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  border-right: none; background: var(--navy-soft); color: #111318;
+}
+#search-btn {
+  background: var(--crimson); color: #fff; border: none;
+  padding: 8px 12px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  cursor: pointer; display: flex; align-items: center; transition: background .2s;
+  font-size: 14px;
+}
+#search-btn:hover { background: var(--crimson-dk); }
+#admin-trigger {
+  background: var(--navy-soft); color: var(--text-muted);
+  border: 1px solid var(--border-mid); padding: 8px 12px;
+  border-radius: var(--r-sm); font-size: 16px; transition: all .2s;
+}
+#admin-trigger:hover { color: var(--crimson); border-color: var(--crimson); }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative; overflow: hidden;
+  min-height: 520px; display: flex; align-items: flex-end;
+  cursor: pointer;
+}
+#hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a2035 0%, #0b0f1e 100%);
+  object-fit: cover; width: 100%; height: 100%;
+  transition: transform 6s ease;
+}
+#hero:hover #hero-bg { transform: scale(1.03); }
+#hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11,15,30,0.97) 0%, rgba(11,15,30,0.6) 50%, rgba(11,15,30,0.1) 100%);
+}
+#hero-content {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto; padding: 60px 24px 48px;
+  width: 100%;
+}
+#hero-content .kicker { margin-bottom: 12px; font-size: 12px; }
+#hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900; color: #fff;
+  line-height: 1.1; max-width: 760px;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+#hero-excerpt {
+  color: var(--text-light); font-size: 17px; max-width: 600px;
+  margin-bottom: 28px; line-height: 1.6;
+}
+.hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.hero-author { display: flex; align-items: center; gap: 10px; }
+.author-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; border: 2px solid var(--crimson);
+  background: var(--navy-soft); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 14px; color: var(--text-muted); overflow: hidden;
+}
+.author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.author-name { font-size: 13px; font-weight: 600; color: #fff; }
+.author-date { font-size: 12px; color: var(--text-muted); }
+.read-time { font-family: var(--font-cond); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+
+/* ─── BREAKING TICKER ─── */
+#breaking-bar {
+  background: var(--crimson); padding: 8px 0; overflow: hidden;
+}
+.breaking-inner { display: flex; align-items: center; gap: 0; }
+.breaking-label {
+  background: #fff; color: var(--crimson);
+  font-family: var(--font-cond); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 2px 12px; flex-shrink: 0; margin-right: 20px;
+  border-radius: 2px;
+}
+.ticker-wrap { overflow: hidden; flex: 1; }
+.ticker-track {
+  display: flex; gap: 60px;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-item { font-family: var(--font-cond); font-size: 12px; letter-spacing: 1px; color: #fff; flex-shrink: 0; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── MAIN LAYOUT ─── */
+#main-content { max-width: 1200px; margin: 0 auto; padding: 50px 24px; }
+.layout-grid { display: grid; grid-template-columns: 1fr 320px; gap: 50px; }
+.articles-section h2 {
+  font-family: var(--font-cond); font-size: 13px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--text-muted);
+  border-bottom: 2px solid var(--border-mid); padding-bottom: 14px; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 10px;
+}
+.articles-section h2::before { content: ''; width: 3px; height: 16px; background: var(--crimson); display: block; }
+
+/* ─── ARTICLE CARDS ─── */
+.articles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.article-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all .3s; cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: #d1d5db;
+}
+.card-image {
+  width: 100%; aspect-ratio: 16/9;
+  object-fit: cover; background: var(--navy-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; overflow: hidden; position: relative;
+}
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-image .placeholder-icon { font-size: 40px; opacity: .3; }
+.card-body { padding: 20px; }
+.card-body .category-badge { margin-bottom: 10px; }
+.card-title {
+  font-family: var(--font-serif); font-size: 17px; font-weight: 700;
+  color: #111318; line-height: 1.25; margin-bottom: 10px;
+  transition: color .2s;
+}
+.article-card:hover .card-title { color: var(--crimson); }
+.card-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+.card-author { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 7px; }
+.card-author img, .card-author .mini-avatar {
+  width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  background: var(--navy-soft); font-size: 10px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; overflow: hidden;
+}
+.card-author img { display: block; }
+.card-date { font-size: 11px; color: var(--text-muted); font-family: var(--font-cond); letter-spacing: 1px; }
+
+/* ─── ARTICLE CARD FEATURED (wide) ─── */
+.article-card.featured {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 400px 1fr;
+}
+.article-card.featured .card-image { aspect-ratio: auto; min-height: 220px; }
+.article-card.featured .card-title { font-size: 22px; }
+
+/* ─── LOAD MORE ─── */
+#load-more-btn { display: block; margin: 36px auto 0; }
+
+/* ─── SIDEBAR ─── */
+.sidebar { display: flex; flex-direction: column; gap: 32px; }
+.sidebar-widget { }
+.widget-title {
+  font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--crimson);
+  padding-bottom: 12px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-mid);
+}
+/* Most Read */
+.most-read-list { display: flex; flex-direction: column; gap: 16px; }
+.most-read-item { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.most-read-num {
+  font-family: var(--font-serif); font-size: 28px; font-weight: 900;
+  color: #d1d5db; line-height: 1; flex-shrink: 0; min-width: 28px;
+  transition: color .2s;
+}
+.most-read-item:hover .most-read-num { color: var(--crimson); }
+.most-read-title { font-size: 13px; font-weight: 600; color: #1a1d23; line-height: 1.35; transition: color .2s; }
+.most-read-item:hover .most-read-title { color: var(--crimson); }
+.most-read-cat { font-size: 10px; color: var(--text-muted); margin-top: 3px; font-family: var(--font-cond); letter-spacing: 1px; text-transform: uppercase; }
+/* Categories */
+.categories-list { display: flex; flex-direction: column; gap: 8px; }
+.cat-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; background: #fff; border-radius: var(--r-sm);
+  border: 1px solid var(--border); cursor: pointer; transition: all .2s;
+}
+.cat-item:hover { border-color: var(--crimson); background: #fef2f2; }
+.cat-name { font-size: 13px; font-weight: 600; }
+.cat-count { font-family: var(--font-cond); font-size: 10px; color: var(--text-muted); background: var(--navy-soft); padding: 2px 8px; border-radius: 20px; }
+/* Newsletter */
+.newsletter-box {
+  background: #fff;
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; text-align: center;
+}
+.newsletter-box .icon { font-size: 32px; margin-bottom: 12px; }
+.newsletter-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+.newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+.newsletter-form input { text-align: center; }
+
+/* ─── ARTICLE PAGE ─── */
+#article-page { display: none; }
+#article-page.active { display: block; }
+.article-hero {
+  width: 100%; height: 420px; object-fit: cover;
+  background: var(--navy-card); display: flex; align-items: center; justify-content: center;
+  font-size: 60px; opacity: .4; overflow: hidden; position: relative;
+}
+.article-hero img { width: 100%; height: 100%; object-fit: cover; }
+#article-inner { max-width: 760px; margin: 0 auto; padding: 50px 24px; }
+.article-header { margin-bottom: 36px; }
+.article-header .kicker { margin-bottom: 14px; }
+.article-main-title {
+  font-family: var(--font-serif); font-size: clamp(26px, 4vw, 46px);
+  font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 20px;
+}
+.article-excerpt-lead {
+  font-size: 19px; color: var(--text-light); line-height: 1.6;
+  border-left: 3px solid var(--crimson); padding-left: 20px;
+  margin-bottom: 24px; font-style: italic;
+}
+.article-meta-bar {
+  display: flex; align-items: center; gap: 20px;
+  padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 36px; flex-wrap: wrap;
+}
+.article-author-info { display: flex; align-items: center; gap: 12px; }
+.article-author-info .author-avatar { width: 44px; height: 44px; }
+.author-details .name { font-size: 14px; font-weight: 700; color: #fff; }
+.author-details .date { font-size: 12px; color: var(--text-muted); }
+.article-body { font-size: 17px; line-height: 1.8; color: #374151; }
+.article-body p { margin-bottom: 22px; }
+.article-body h3 {
+  font-family: var(--font-serif); font-size: 24px;
+  color: #111318; margin: 36px 0 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.article-body blockquote {
+  border-left: 4px solid var(--crimson); margin: 32px 0;
+  padding: 16px 24px; background: #fef2f2; border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: 18px; font-style: italic; color: #1a1d23; line-height: 1.6;
+}
+.article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+.tag-pill {
+  font-size: 11px; font-family: var(--font-cond); letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 12px; background: var(--navy-soft); border: 1px solid var(--border-mid);
+  border-radius: 20px; color: var(--text-muted); cursor: pointer; transition: all .2s;
+}
+.tag-pill:hover { border-color: var(--crimson); color: var(--crimson); }
+#related-articles { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+#related-articles h2 { font-family: var(--font-cond); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-mid); padding-bottom: 14px; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+#related-articles h2::before { content: ''; width: 3px; height: 16px; background: var(--crimson); display: block; }
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+/* ─── CATEGORY PAGE ─── */
+#category-page { display: none; }
+#category-page.active { display: block; }
+.cat-page-header {
+  background: linear-gradient(to right, var(--navy-mid), var(--navy));
+  border-bottom: 3px solid var(--crimson);
+  padding: 50px 0 40px;
+}
+.cat-page-header h1 {
+  font-family: var(--font-serif); font-size: 42px; font-weight: 900;
+  color: #fff; margin-bottom: 8px;
+}
+.cat-page-header p { color: var(--text-muted); font-size: 15px; }
+
+/* ─── SEARCH PAGE ─── */
+#search-page { display: none; }
+#search-page.active { display: block; }
+.search-header { padding: 50px 0 30px; }
+.search-header h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 8px; }
+
+/* ─── FOOTER ─── */
+#site-footer {
+  background: #1a1d23;
+  border-top: 1px solid var(--border);
+  padding: 56px 0 0;
+  margin-top: 60px;
+}
+.footer-brand .site-name-footer {
+  font-family: var(--font-serif); font-size: 24px; font-weight: 900;
+  color: #fff; margin-bottom: 12px;
+}
+.footer-brand p { font-size: 13px; color: #9ca3af; line-height: 1.6; margin-bottom: 20px; }
+.social-links { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: var(--r-sm);
+  background: #2d3140; border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #9ca3af; transition: all .2s;
+}
+.social-btn:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.footer-col h4 { font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a { font-size: 13px; color: #9ca3af; transition: color .2s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding: 18px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #6b7280;
+}
+.footer-bottom a { color: #6b7280; transition: color .2s; }
+.footer-bottom a:hover { color: var(--crimson); }
+
+/* ═══════════════════════════════════════
+   SPRINT 5 — ADMIN PANEL
+═══════════════════════════════════════ */
+
+/* ─── OVERLAY / MODAL ─── */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px); opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: #fff; border: 1px solid var(--border-mid);
+  border-radius: var(--r-lg); padding: 40px; max-width: 440px; width: 100%;
+  transform: translateY(20px); transition: transform .3s;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.overlay.open .modal { transform: translateY(0); }
+.modal h2 { font-family: var(--font-serif); font-size: 28px; margin-bottom: 6px; color: #111318; }
+.modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; font-family: var(--font-cond); letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.modal .btn { width: 100%; justify-content: center; margin-top: 8px; padding: 14px; font-size: 14px; }
+
+/* ─── ADMIN PANEL ─── */
+#admin-panel {
+  position: fixed; inset: 0; background: #f0f2f5;
+  z-index: 980; display: none; overflow: hidden;
+}
+#admin-panel.open { display: flex; }
+.admin-sidebar {
+  width: 240px; background: #1a1d23;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-direction: column;
+  flex-shrink: 0; padding: 0;
+}
+.admin-sidebar-logo {
+  padding: 22px 22px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 10px;
+}
+.admin-sidebar-logo .admin-logo-icon {
+  width: 32px; height: 32px; background: var(--crimson); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 16px; font-weight: 900; color: #fff;
+}
+.admin-sidebar-logo span {
+  font-family: var(--font-cond); font-size: 13px; letter-spacing: 1px;
+  text-transform: uppercase; color: #d1d5db;
+}
+.admin-nav { flex: 1; padding: 14px 0; overflow-y: auto; }
+.admin-nav-section {
+  font-family: var(--font-cond); font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: #6b7280;
+  padding: 14px 22px 6px;
+}
+.admin-nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 22px; cursor: pointer;
+  transition: all .2s; font-size: 13px; color: #9ca3af;
+  font-weight: 600; border-left: 3px solid transparent;
+}
+.admin-nav-item:hover { background: rgba(255,255,255,0.05); color: #e5e7eb; }
+.admin-nav-item.active { color: var(--crimson); background: rgba(192,39,45,0.1); border-left-color: var(--crimson); }
+.admin-nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.admin-sidebar-footer {
+  padding: 18px 22px; border-top: 1px solid rgba(255,255,255,0.06);
+}
+.admin-main { flex: 1; overflow-y: auto; background: #f0f2f5; }
+.admin-topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 0 28px; height: 60px; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.admin-topbar h1 { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: #111318; }
+.admin-content { padding: 32px 28px; }
+
+/* ─── ADMIN TABS ─── */
+.admin-tab { display: none; }
+.admin-tab.active { display: block; }
+
+/* ─── DASHBOARD STATS ─── */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 36px; }
+.stat-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+.stat-icon { font-size: 28px; margin-bottom: 10px; }
+.stat-value { font-family: var(--font-serif); font-size: 36px; font-weight: 900; color: #111318; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+
+/* ─── ADMIN TABLE ─── */
+.admin-table-wrap { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+.admin-table-header {
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px;
+}
+.admin-table-header h3 { font-family: var(--font-cond); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+  text-align: left; padding: 13px 18px;
+  font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted); border-bottom: 1px solid var(--border);
+  background: #f9fafb; white-space: nowrap;
+}
+.admin-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; color: #374151; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f9fafb; }
+.status-badge {
+  display: inline-block; padding: 2px 10px;
+  border-radius: 20px; font-size: 10px; font-family: var(--font-cond);
+  letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
+}
+.status-published { background: rgba(26,122,78,0.25); color: #4ade80; }
+.status-draft { background: rgba(100,100,130,0.2); color: var(--text-muted); }
+.actions-cell { display: flex; gap: 6px; align-items: center; }
+
+/* ─── ARTICLE FORM ─── */
+.article-form-grid { display: grid; grid-template-columns: 1fr 320px; gap: 28px; }
+.form-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 24px; margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+.form-card h3 {
+  font-family: var(--font-cond); font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+textarea.body-editor {
+  height: 300px; resize: vertical;
+  font-family: var(--font-sans); line-height: 1.7;
+}
+.image-upload-zone {
+  border: 2px dashed #d1d5db; border-radius: var(--r-md);
+  padding: 24px; text-align: center; cursor: pointer;
+  transition: all .2s; background: #f9fafb;
+}
+.image-upload-zone:hover { border-color: var(--crimson); background: #fef2f2; }
+.image-upload-zone input[type="file"] { display: none; }
+.upload-preview { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r-sm); margin-bottom: 12px; display: none; }
+.upload-preview.visible { display: block; }
+.upload-icon { font-size: 28px; margin-bottom: 8px; opacity: .5; }
+.upload-text { font-size: 12px; color: var(--text-muted); }
+
+/* ─── SETTINGS TAB ─── */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.color-preview {
+  width: 36px; height: 36px; border-radius: var(--r-sm);
+  border: 1px solid var(--border-mid); flex-shrink: 0;
+  display: inline-block; vertical-align: middle;
+}
+
+/* ─── AUTHOR CARDS GRID ─── */
+.authors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.author-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 22px; text-align: center;
+  position: relative;
+}
+.author-card-photo {
+  width: 70px; height: 70px; border-radius: 50%; object-fit: cover;
+  margin: 0 auto 12px; background: var(--navy-soft);
+  border: 3px solid var(--border-mid); font-size: 28px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.author-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+.author-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.author-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
+.author-actions { display: flex; gap: 8px; justify-content: center; }
+
+/* ─── NOTIFICATIONS ─── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: var(--navy-soft); border: 1px solid var(--border-mid);
+  border-left: 4px solid var(--crimson);
+  padding: 14px 20px; border-radius: var(--r-md);
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--text-light);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  transform: translateX(110%); transition: transform .3s;
+  max-width: 340px;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left-color: #4ade80; }
+.toast.error { border-left-color: var(--crimson); }
+
+/* ─── CONFIRM MODAL ─── */
+#confirm-modal .modal { max-width: 380px; }
+#confirm-modal .modal h2 { font-size: 22px; }
+.confirm-btns { display: flex; gap: 12px; margin-top: 24px; }
+.confirm-btns .btn { flex: 1; justify-content: center; }
+
+/* ─── LOADING ─── */
+.loading-spinner {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 3px solid var(--border-mid); border-top-color: var(--crimson);
+  animation: spin .8s linear infinite; margin: 60px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── EMPTY STATE ─── */
+.empty-state { text-align: center; padding: 80px 20px; }
+.empty-state .icon { font-size: 48px; opacity: .3; margin-bottom: 16px; }
+.empty-state h3 { font-family: var(--font-serif); font-size: 22px; color: var(--text-light); margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); font-size: 14px; }
+
+/* ─── BACK BUTTON ─── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-muted); font-size: 13px; font-family: var(--font-cond);
+  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+  padding: 10px 0; transition: color .2s; border: none; background: none;
+}
+.back-btn:hover { color: var(--crimson); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .layout-grid { grid-template-columns: 1fr; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .article-card.featured { grid-template-columns: 1fr; }
+  .article-card.featured .card-image { min-height: 200px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .article-form-grid { grid-template-columns: 1fr; }
+  #main-nav { display: none; }
+  .related-grid { grid-template-columns: 1fr; }
+  .authors-grid { grid-template-columns: 1fr 1fr; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .header-inner { gap: 12px; }
+  #search-input { width: 130px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .admin-sidebar { width: 200px; }
+  .authors-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .5s ease forwards; }
+.delay-1 { animation-delay: .1s; opacity: 0; }
+.delay-2 { animation-delay: .2s; opacity: 0; }
+.delay-3 { animation-delay: .3s; opacity: 0; }
+
+/* ─── DIVIDER ─── */
+.section-divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+</style>
+</head>
+<body>
+
+<!-- ════════════ TOPBAR ════════════ -->
+<div id="topbar">
+  <div class="container tb-inner">
+    <span class="tb-date" id="current-date"></span>
+    <div class="tb-links">
+      <a href="#" onclick="showPage('home')">Início</a>
+      <a href="#" onclick="showPage('about')">Sobre</a>
+      <a href="#" onclick="openAdmin()">Área Admin</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ HEADER ════════════ -->
+<header id="site-header">
+  <div class="header-inner">
+    <div id="logo-area" onclick="showPage('home')" style="cursor:pointer">
+      <div id="logo-icon">T</div>
+      <img id="logo-img" src="" alt="">
+      <div id="logo-text">
+        <div class="site-name-display" id="site-name-display">Tribuna Política</div>
+        <div class="site-slogan-display" id="site-slogan-display">Análise · Contexto · Verdade</div>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <a href="#" onclick="showPage('home')" id="nav-home">Início</a>
+      <a href="#" onclick="filterCategory('Nacional')" id="nav-nacional">Nacional</a>
+      <a href="#" onclick="filterCategory('Internacional')" id="nav-internacional">Internacional</a>
+      <a href="#" onclick="filterCategory('Economia')" id="nav-economia">Economia</a>
+      <a href="#" onclick="filterCategory('Opinião')" id="nav-opiniao">Opinião</a>
+      <a href="#" onclick="showPage('about')" id="nav-sobre">Sobre</a>
+    </nav>
+    <div class="header-right">
+      <div id="search-form">
+        <input id="search-input" type="text" placeholder="Buscar artigo..." onkeydown="if(event.key==='Enter') doSearch()">
+        <button id="search-btn" onclick="doSearch()">🔍</button>
+      </div>
+      <button id="admin-trigger" onclick="openAdmin()" title="Painel Admin">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════ PAGES WRAPPER ════════════ -->
+<div id="pages">
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div id="home-page" class="page active">
+
+  <!-- Breaking bar -->
+  <div id="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-label">Urgente</span>
+      <div class="ticker-wrap">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div id="hero" onclick="openHeroArticle()">
+    <img id="hero-bg" src="" alt="">
+    <div id="hero-content">
+      <div class="kicker" id="hero-category">Nacional</div>
+      <h1 id="hero-title">Carregando destaque...</h1>
+      <p id="hero-excerpt"></p>
+      <div class="hero-meta">
+        <div class="hero-author">
+          <div class="author-avatar" id="hero-author-avatar">📰</div>
+          <div>
+            <div class="author-name" id="hero-author-name">—</div>
+            <div class="author-date" id="hero-author-date">—</div>
+          </div>
+        </div>
+        <span class="read-time" id="hero-read-time">— min de leitura</span>
+      </div>
+      <button class="btn btn-primary">Leia a Matéria →</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content">
+    <div class="layout-grid">
+      <!-- Articles -->
+      <div>
+        <div class="articles-section">
+          <h2><span>Últimas Notícias</span></h2>
+          <div class="articles-grid" id="articles-grid"></div>
+        </div>
+        <button class="btn btn-outline" id="load-more-btn" onclick="loadMoreArticles()">Carregar mais</button>
+      </div>
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Most Read -->
+        <div class="sidebar-widget">
+          <div class="widget-title">Mais Lidas</div>
+          <div class="most-read-list" id="most-read-list"></div>
+        </div>
+        <!-- Categories -->
+        <div class="sidebar-widget">
+          <div class="widget-title">Categorias</div>
+          <div class="categories-list" id="sidebar-categories"></div>
+        </div>
+        <!-- Newsletter -->
+        <div class="sidebar-widget">
+          <div class="newsletter-box">
+            <div class="icon">📧</div>
+            <div class="widget-title" style="border:none;padding:0;margin-bottom:8px">Newsletter</div>
+            <p>Receba as principais análises políticas diretamente no seu e-mail.</p>
+            <div class="newsletter-form">
+              <input type="email" id="newsletter-email" placeholder="seu@email.com">
+              <button class="btn btn-primary btn-sm" onclick="subscribeNewsletter()" style="justify-content:center">Inscrever-me</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</div><!-- /home-page -->
+
+<!-- ════════════ ARTICLE PAGE ════════════ -->
+<div id="article-page" class="page">
+  <div id="article-hero-wrap">
+    <div class="article-hero" id="article-hero-img"></div>
+  </div>
+  <div id="article-inner">
+    <button class="back-btn" onclick="showPage('home')">← Voltar às notícias</button>
+    <div class="article-header">
+      <div class="kicker" id="art-category"></div>
+      <h1 class="article-main-title" id="art-title"></h1>
+      <p class="article-excerpt-lead" id="art-excerpt"></p>
+      <div class="article-meta-bar">
+        <div class="article-author-info">
+          <div class="author-avatar" id="art-author-avatar"></div>
+          <div class="author-details">
+            <div class="name" id="art-author-name"></div>
+            <div class="date" id="art-author-date"></div>
+          </div>
+        </div>
+        <span class="read-time" id="art-read-time"></span>
+      </div>
+    </div>
+    <div class="article-body" id="art-body"></div>
+    <div class="article-tags" id="art-tags"></div>
+  </div>
+  <div id="related-articles">
+    <h2><span>Artigos Relacionados</span></h2>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════ CATEGORY PAGE ════════════ -->
+<div id="category-page" class="page">
+  <div class="cat-page-header">
+    <div class="container">
+      <div class="kicker">Categoria</div>
+      <h1 id="cat-page-title">Nacional</h1>
+      <p id="cat-page-desc"></p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div class="articles-grid" id="cat-articles-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════ SEARCH PAGE ════════════ -->
+<div id="search-page" class="page">
+  <div class="container search-header">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <h1 id="search-page-title">Resultados para: "..."</h1>
+    <p style="color:var(--text-muted);font-size:14px" id="search-count"></p>
+  </div>
+  <div class="container" style="padding-bottom:60px">
+    <div class="articles-grid" id="search-articles-grid"></div>
+    <div id="search-empty" class="empty-state" style="display:none">
+      <div class="icon">🔍</div>
+      <h3>Nenhum resultado encontrado</h3>
+      <p>Tente pesquisar com outras palavras-chave.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT PAGE ════════════ -->
+<div id="about-page" class="page">
+  <div class="container" style="max-width:760px;padding:60px 24px">
+    <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+    <h1 style="font-family:var(--font-serif);font-size:42px;margin:20px 0 16px">Sobre o Tribuna Política</h1>
+    <div style="font-size:17px;color:var(--text-light);line-height:1.8" id="about-content">
+      <p>O <strong>Tribuna Política</strong> é um veículo de jornalismo independente dedicado à cobertura aprofundada da política nacional e internacional. Fundado com o compromisso de oferecer análise rigorosa, contexto histórico e pluralidade de perspectivas, nascemos da crença de que cidadãos bem-informados são a base da democracia.</p>
+      <p>Nossa equipe de jornalistas e analistas cobre o Congresso Nacional, o Executivo, o Judiciário e os principais movimentos políticos do mundo.</p>
+      <p>Acreditamos em jornalismo sem viés partidário: nosso único compromisso é com a verdade e com o interesse público.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /pages -->
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer id="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="site-name-footer" id="footer-site-name">Tribuna Política</div>
+        <p id="footer-slogan-text">Análise política independente com rigor jornalístico. Cobrindo a política nacional e internacional desde 2024.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📺</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Editorias</h4>
+        <ul>
+          <li><a href="#" onclick="filterCategory('Nacional')">Nacional</a></li>
+          <li><a href="#" onclick="filterCategory('Internacional')">Internacional</a></li>
+          <li><a href="#" onclick="filterCategory('Economia')">Economia</a></li>
+          <li><a href="#" onclick="filterCategory('Opinião')">Opinião</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">Sobre nós</a></li>
+          <li><a href="#">Equipe</a></li>
+          <li><a href="#">Contato</a></li>
+          <li><a href="#">Anuncie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Jurídico</h4>
+        <ul>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span id="footer-credits">© 2025 Tribuna Política · Todos os direitos reservados</span>
+      <span>Feito com ❤️ para o jornalismo brasileiro</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════ LOGIN MODAL ════════════ -->
+<div class="overlay" id="login-overlay">
+  <div class="modal">
+    <h2>Acesso Admin</h2>
+    <p>Digite a senha para acessar o painel de controle.</p>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="admin-password" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <p id="login-error" style="color:var(--crimson);font-size:13px;display:none;margin-top:-8px;margin-bottom:12px">Senha incorreta. Tente novamente.</p>
+    <button class="btn btn-primary" onclick="doLogin()">Entrar no Painel</button>
+    <button class="btn btn-ghost" onclick="closeLoginModal()" style="width:100%;justify-content:center;margin-top:8px">Cancelar</button>
+  </div>
+</div>
+
+<!-- ════════════ CONFIRM MODAL ════════════ -->
+<div class="overlay" id="confirm-overlay">
+  <div class="modal" id="confirm-modal">
+    <h2>Confirmar ação</h2>
+    <p id="confirm-text">Tem certeza que deseja excluir este item?</p>
+    <div class="confirm-btns">
+      <button class="btn btn-outline" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ADMIN PANEL ════════════ -->
+<div id="admin-panel">
+  <!-- Sidebar -->
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-logo">
+      <div class="admin-logo-icon">T</div>
+      <span>Painel Admin</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Principal</div>
+      <div class="admin-nav-item active" onclick="switchAdminTab('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="admin-nav-item" onclick="switchAdminTab('articles')">
+        <span class="nav-icon">📰</span> Artigos
+      </div>
+      <div class="admin-nav-section">Conteúdo</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('new-article')">
+        <span class="nav-icon">✏️</span> Novo Artigo
+      </div>
+      <div class="admin-nav-item" onclick="switchAdminTab('authors')">
+        <span class="nav-icon">👤</span> Autores
+      </div>
+      <div class="admin-nav-section">Configurações</div>
+      <div class="admin-nav-item" onclick="switchAdminTab('settings')">
+        <span class="nav-icon">⚙️</span> Site
+      </div>
+      <div class="admin-nav-item" onclick="switchAdminTab('hero-settings')">
+        <span class="nav-icon">🖼️</span> Hero / Capa
+      </div>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <button class="btn btn-outline btn-sm" onclick="closeAdmin()" style="width:100%;justify-content:center">
+        ← Ver site
+      </button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h1 id="admin-tab-title">Dashboard</h1>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:12px;color:var(--text-muted);font-family:var(--font-cond);letter-spacing:1px">ADMIN</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeAdmin()">✕ Sair</button>
+      </div>
+    </div>
+    <div class="admin-content">
+
+      <!-- ─── DASHBOARD TAB ─── -->
+      <div class="admin-tab active" id="tab-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📰</div>
+            <div class="stat-value" id="stat-total-articles">0</div>
+            <div class="stat-label">Total de Artigos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="stat-published">0</div>
+            <div class="stat-label">Publicados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-value" id="stat-drafts">0</div>
+            <div class="stat-label">Rascunhos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👤</div>
+            <div class="stat-value" id="stat-authors">0</div>
+            <div class="stat-label">Autores</div>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>Artigos Recentes</h3>
+            <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr>
+              <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody id="dashboard-recent-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── ARTICLES LIST TAB ─── -->
+      <div class="admin-tab" id="tab-articles">
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <h3>Todos os Artigos</h3>
+            <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo Artigo</button>
+          </div>
+          <table class="admin-table">
+            <thead><tr>
+              <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="articles-list-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── NEW / EDIT ARTICLE TAB ─── -->
+      <div class="admin-tab" id="tab-new-article">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <h2 id="article-form-title" style="font-family:var(--font-serif);font-size:26px">Novo Artigo</h2>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline btn-sm" onclick="saveArticle('draft')">Salvar Rascunho</button>
+            <button class="btn btn-primary btn-sm" onclick="saveArticle('published')">Publicar</button>
+          </div>
+        </div>
+        <input type="hidden" id="edit-article-id">
+        <div class="article-form-grid">
+          <div>
+            <div class="form-card">
+              <h3>Conteúdo</h3>
+              <div class="form-group">
+                <label>Título *</label>
+                <input type="text" id="art-f-title" placeholder="Título do artigo...">
+              </div>
+              <div class="form-group">
+                <label>Resumo / Lead *</label>
+                <textarea id="art-f-excerpt" rows="3" placeholder="Resumo de 1–2 frases que aparecem no card e no início do artigo..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Corpo do Artigo *</label>
+                <textarea class="body-editor" id="art-f-body" placeholder="Escreva o artigo completo aqui. Separe os parágrafos com uma linha em branco.&#10;&#10;Use ### para subtítulos.&#10;Use &gt; para citações/blockquotes.&#10;&#10;Exemplo:&#10;Primeiro parágrafo do artigo...&#10;&#10;### Subtítulo&#10;&#10;Mais conteúdo...&#10;&#10;&gt; Citação importante de uma fonte"></textarea>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="form-card">
+              <h3>Metadados</h3>
+              <div class="form-group">
+                <label>Categoria *</label>
+                <select id="art-f-category">
+                  <option value="Nacional">Nacional</option>
+                  <option value="Internacional">Internacional</option>
+                  <option value="Economia">Economia</option>
+                  <option value="Opinião">Opinião</option>
+                  <option value="Segurança">Segurança</option>
+                  <option value="Mundo">Mundo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tags (separadas por vírgula)</label>
+                <input type="text" id="art-f-tags" placeholder="congresso, reforma, eleições...">
+              </div>
+              <div class="form-group">
+                <label>Autor</label>
+                <select id="art-f-author"></select>
+              </div>
+              <div class="form-group">
+                <label>Data de Publicação</label>
+                <input type="date" id="art-f-date">
+              </div>
+              <div class="form-group">
+                <label>Tempo de Leitura (min)</label>
+                <input type="number" id="art-f-readtime" value="5" min="1" max="60">
+              </div>
+            </div>
+            <div class="form-card">
+              <h3>Imagem de Capa</h3>
+              <div class="image-upload-zone" onclick="document.getElementById('art-img-input').click()">
+                <input type="file" id="art-img-input" accept="image/*" onchange="previewImage(this,'art-img-preview','art-img-data')">
+                <img id="art-img-preview" class="upload-preview" src="" alt="">
+                <div class="upload-icon">🖼️</div>
+                <div class="upload-text">Clique para enviar imagem<br><span style="font-size:10px;opacity:.6">JPG, PNG, WEBP · Máx. 5MB</span></div>
+              </div>
+              <input type="hidden" id="art-img-data">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── AUTHORS TAB ─── -->
+      <div class="admin-tab" id="tab-authors">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+          <h2 style="font-family:var(--font-serif);font-size:26px">Autores</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAuthorForm()">+ Novo Autor</button>
+        </div>
+        <div class="authors-grid" id="authors-grid"></div>
+
+        <!-- Author Form (inline) -->
+        <div id="author-form-wrap" style="display:none;margin-top:28px">
+          <div class="form-card" style="max-width:600px">
+            <h3 id="author-form-title">Novo Autor</h3>
+            <input type="hidden" id="edit-author-id">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nome *</label>
+                <input type="text" id="auth-f-name" placeholder="Nome completo">
+              </div>
+              <div class="form-group">
+                <label>Cargo / Título</label>
+                <input type="text" id="auth-f-title" placeholder="Ex: Editor-chefe">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea id="auth-f-bio" rows="3" placeholder="Breve biografia do autor..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Foto do Autor</label>
+              <div class="image-upload-zone" onclick="document.getElementById('auth-img-input').click()">
+                <input type="file" id="auth-img-input" accept="image/*" onchange="previewImage(this,'auth-img-preview','auth-img-data')">
+                <img id="auth-img-preview" class="upload-preview" src="" alt="" style="max-height:120px;width:auto;margin:0 auto">
+                <div class="upload-icon">👤</div>
+                <div class="upload-text">Clique para enviar foto</div>
+              </div>
+              <input type="hidden" id="auth-img-data">
+            </div>
+            <div style="display:flex;gap:10px;margin-top:4px">
+              <button class="btn btn-primary btn-sm" onclick="saveAuthor()">Salvar Autor</button>
+              <button class="btn btn-outline btn-sm" onclick="cancelAuthorForm()">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SETTINGS TAB ─── -->
+      <div class="admin-tab" id="tab-settings">
+        <h2 style="font-family:var(--font-serif);font-size:26px;margin-bottom:24px">Configurações do Site</h2>
+        <div style="max-width:680px">
+          <div class="form-card">
+            <h3>Identidade</h3>
+            <div class="settings-grid">
+              <div class="form-group">
+                <label>Nome do Blog</label>
+                <input type="text" id="cfg-site-name" placeholder="Tribuna Política">
+              </div>
+              <div class="form-group">
+                <label>Slogan</label>
+                <input type="text" id="cfg-slogan" placeholder="Análise · Contexto · Verdade">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Sobre o blog (rodapé)</label>
+              <textarea id="cfg-about" rows="3" placeholder="Breve descrição exibida no rodapé..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Cor de Destaque (hex)</label>
+              <div style="display:flex;align-items:center;gap:12px">
+                <input type="color" id="cfg-accent-color-picker" value="#c0272d" style="width:50px;height:38px;padding:2px;cursor:pointer" oninput="document.getElementById('cfg-accent-hex').value=this.value">
+                <input type="text" id="cfg-accent-hex" placeholder="#c0272d" style="flex:1" oninput="syncColorPicker()">
+              </div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>Logo</h3>
+            <div class="image-upload-zone" onclick="document.getElementById('logo-input').click()">
+              <input type="file" id="logo-input" accept="image/*" onchange="previewImage(this,'logo-preview','logo-data')">
+              <img id="logo-preview" class="upload-preview" src="" alt="" style="max-height:80px;width:auto;margin:0 auto">
+              <div class="upload-icon">🏷️</div>
+              <div class="upload-text">Logo do site (48×48px recomendado)</div>
+            </div>
+            <input type="hidden" id="logo-data">
+          </div>
+          <div class="form-card">
+            <h3>Sobre (página)</h3>
+            <div class="form-group">
+              <textarea id="cfg-about-page" rows="5" placeholder="Conteúdo da página Sobre..."></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">💾 Salvar Configurações</button>
+        </div>
+      </div>
+
+      <!-- ─── HERO SETTINGS TAB ─── -->
+      <div class="admin-tab" id="tab-hero-settings">
+        <h2 style="font-family:var(--font-serif);font-size:26px;margin-bottom:24px">Hero / Capa Principal</h2>
+        <div style="max-width:680px">
+          <div class="form-card">
+            <h3>Artigo em Destaque</h3>
+            <div class="form-group">
+              <label>Selecionar artigo para o hero</label>
+              <select id="hero-article-select"></select>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Ao selecionar um artigo publicado, ele será exibido automaticamente como destaque principal na página inicial. A imagem de capa do artigo será usada como fundo do hero.</p>
+            <button class="btn btn-primary btn-sm" onclick="saveHeroSettings()" style="margin-top:12px">Aplicar Destaque</button>
+          </div>
+          <div class="form-card">
+            <h3>Imagem Personalizada do Hero</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">Opcional: substitui a imagem do artigo selecionado como fundo do hero.</p>
+            <div class="image-upload-zone" onclick="document.getElementById('hero-img-input').click()">
+              <input type="file" id="hero-img-input" accept="image/*" onchange="previewImage(this,'hero-img-preview','hero-img-data')">
+              <img id="hero-img-preview" class="upload-preview" src="" alt="">
+              <div class="upload-icon">🌄</div>
+              <div class="upload-text">Imagem de fundo do hero (1920×1080px recomendado)</div>
+            </div>
+            <input type="hidden" id="hero-img-data">
+            <button class="btn btn-outline btn-sm" onclick="saveHeroImage()" style="margin-top:12px">Salvar Imagem do Hero</button>
+          </div>
+          <div class="form-card">
+            <h3>Ticker de Notícias (Breaking Bar)</h3>
+            <div class="form-group">
+              <label>Manchetes (uma por linha)</label>
+              <textarea id="cfg-ticker" rows="5" placeholder="Senado vota reforma tributária amanhã&#10;Lula se reúne com líderes da União Europeia&#10;Câmara aprova PEC da segurança pública"></textarea>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveTicker()">Atualizar Ticker</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-panel -->
+
+<!-- TOAST -->
+<div class="toast" id="toast-msg"></div>
+
+<!-- ════════════════════════════════════
+   SPRINT 1 + 6 — DATA MODEL & JS ENGINE
+════════════════════════════════════ -->
+<script>
+// ─── SPRINT 1: DATA MODEL ───
+const DEFAULT_ARTICLES = [
+  {
+    id: 1, title: "Congresso Nacional aprova reforma tributária em sessão histórica",
+    excerpt: "Após meses de negociações e impasses, o plenário do Senado Federal aprovou ontem, por 53 votos a 24, a Proposta de Emenda à Constituição que reforma o sistema tributário brasileiro.",
+    body: `O Congresso Nacional encerrou na tarde desta quinta-feira uma das sessões mais aguardadas da história recente da República. A aprovação da reforma tributária, com 53 votos favoráveis no Senado e 342 na Câmara, representa a maior mudança no sistema de impostos do país em mais de três décadas.
+
+### O que muda
+
+A reforma unifica cinco tributos federais — PIS, Cofins, IPI, CSLL e parte do IR corporativo — em um único Imposto sobre Valor Agregado (IVA). Estados e municípios terão seus impostos sobre circulação de mercadorias e serviços integrados ao novo sistema de forma progressiva.
+
+> "Esta é a reforma que o Brasil esperava desde a Constituição de 1988. A simplificação do sistema vai destravar investimentos represados há décadas", declarou o ministro da Fazenda após a votação.
+
+### Impactos para empresas e consumidores
+
+Economistas estimam que a reforma pode elevar o PIB em até 12% ao longo de 15 anos, pela redução do chamado "custo Brasil". A transição, no entanto, será longa: o novo sistema entra em vigor gradualmente até 2033, com um período de testes paralelos entre 2026 e 2029.
+
+Para os consumidores, espera-se redução de preços em setores como alimentos da cesta básica, que terão alíquota zero, e serviços de saúde. Mas analistas alertam que setores de tecnologia e entretenimento poderão ter aumento de carga.
+
+### Reação dos mercados
+
+A bolsa de valores reagiu com alta de 2,3% logo após a confirmação do placar, e o dólar recuou para R$ 4,82, o menor nível em três meses. Agências de classificação de risco sinalizaram possível revisão positiva da nota do Brasil nos próximos trimestres.`,
+    category: "Nacional", author: 1, date: "2025-06-12", readTime: 8,
+    tags: "reforma tributária,congresso,economia,senado,câmara",
+    image: "", status: "published", featured: true
+  },
+  {
+    id: 2, title: "Eleições nos EUA: Trump consolida apoio no colégio eleitoral",
+    excerpt: "Com 92% das urnas apuradas nos estados indecisos, o candidato republicano liderava com ampla margem em Pennsylvania e Michigan, estados cruciais para a corrida presidencial.",
+    body: `A corrida eleitoral norte-americana entrou em sua fase decisiva, com o ex-presidente Donald Trump consolidando vantagem nos chamados "estados pêndulo" que historicamente definem o vencedor do colégio eleitoral americano.
+
+### Panorama por estado
+
+Em Pennsylvania — considerado o maior prêmio entre os battleground states — Trump liderava por 3,2 pontos percentuais com 92% das urnas apuradas. Em Michigan e Wisconsin, a margem era ainda maior, sugerindo um mapa eleitoral desfavorável para a candidata democrata.
+
+> "Os números que vemos esta noite indicam uma reversão significativa do eleitorado suburbano em relação a 2020", avaliou o analista político David Axelrod em transmissão ao vivo da CNN.
+
+### Reações internacionais
+
+Líderes europeus monitoravam atentamente o resultado. A possível vitória republicana levanta questões sobre o futuro da aliança da OTAN e o suporte americano à Ucrânia. Já no Oriente Médio, governos do Golfo Pérsico sinalizaram expectativa positiva com uma possível mudança de governo em Washington.
+
+No Brasil, o Itamaraty acompanhava o pleito sem declarações públicas, mantendo postura de neutralidade protocolar exigida pela diplomacia.`,
+    category: "Internacional", author: 2, date: "2025-06-10", readTime: 6,
+    tags: "eua,eleições,trump,política internacional,colégio eleitoral",
+    image: "", status: "published", featured: false
+  },
+  {
+    id: 3, title: "Banco Central eleva Selic para 13,75% ao ano em decisão unânime",
+    excerpt: "O Comitê de Política Monetária (Copom) decidiu por unanimidade elevar a taxa básica de juros em 0,5 ponto percentual, citando pressões inflacionárias persistentes e incerteza fiscal.",
+    body: `O Banco Central do Brasil anunciou nesta quarta-feira a elevação da taxa Selic para 13,75% ao ano, em decisão unânime dos nove membros do Comitê de Política Monetária (Copom). A alta de meio ponto percentual — a quarta consecutiva neste ciclo — coloca o Brasil novamente entre os países com juros reais mais elevados do mundo.
+
+### Motivações do Copom
+
+No comunicado oficial, o comitê destacou três fatores principais: a persistência da inflação de serviços acima do teto da meta, a deterioração das expectativas do mercado para 2026 e a incerteza sobre o arcabouço fiscal do governo federal.
+
+> "O Copom avaliou que o ambiente externo permanece adverso, com juros elevados nos países desenvolvidos e aversão global ao risco. Internamente, o mercado de trabalho aquecido e os preços de alimentos contribuem para a manutenção do processo inflacionário."
+
+### Impactos para a economia
+
+O crédito para pessoas físicas e empresas deverá encarecer nas próximas semanas, com repasse gradual pelos bancos comerciais. Economistas do Bradesco e do Itaú preveem que a Selic pique em 14,25% antes de o Banco Central iniciar cortes, possivelmente no segundo semestre.
+
+Para o governo, a alta dos juros aumenta o custo da dívida pública, tornando mais desafiadora a meta de resultado primário equilibrado.`,
+    category: "Economia", author: 3, date: "2025-06-08", readTime: 7,
+    tags: "selic,banco central,copom,inflação,juros",
+    image: "", status: "published", featured: false
+  },
+  {
+    id: 4, title: "Crise diplomática: Brasil expulsa embaixador após declarações polêmicas",
+    excerpt: "O Ministério das Relações Exteriores declarou persona non grata o representante diplomático após comentários considerados interferência nos assuntos internos brasileiros.",
+    body: `O governo brasileiro tomou a decisão inédita de declarar persona non grata o embaixador de um país aliado, após declarações públicas do diplomata que foram consideradas pelo Itamaraty como inaceitável interferência nos assuntos internos do país.
+
+### O episódio
+
+O incidente começou quando o embaixador concedeu entrevista a um canal de televisão comentando disputas políticas internas do Congresso Nacional e expressando preferência por determinadas reformas legislativas. A declaração gerou imediata reação do Ministério das Relações Exteriores.
+
+> "O Governo Brasileiro considera inaceitável qualquer manifestação de representantes de Estados estrangeiros que constitua interferência em assuntos de competência exclusiva dos poderes constituídos da República Federativa do Brasil", diz a nota do Itamaraty.
+
+### Precedente histórico
+
+Especialistas em direito internacional ouvidos pelo jornal apontam que declarações de persona non grata são raras entre países com relações estabelecidas e funcionam como último recurso antes de um rompimento diplomático formal. O país em questão tem 48 horas para retirar o embaixador do território nacional.`,
+    category: "Internacional", author: 2, date: "2025-06-05", readTime: 5,
+    tags: "diplomacia,itamaraty,relações exteriores,embaixador",
+    image: "", status: "published", featured: false
+  },
+  {
+    id: 5, title: "Análise: O colapso do centro político e o que esperar das eleições de 2026",
+    excerpt: "A fragmentação dos partidos de centro no Brasil não é fenômeno isolado — ela espelha uma tendência global que redesenha o mapa político de democracias consolidadas.",
+    body: `Vivemos um momento singular na política brasileira. O centro político, historicamente o espaço de governabilidade e negociação, assiste à sua própria diluição. Partidos que por décadas ocuparam posição de fiel da balança no Congresso Nacional vêm perdendo filiados, financiamento e, sobretudo, narrativa.
+
+### O fenômeno não é brasileiro
+
+Na Europa, os democratas-cristãos alemães passaram por sua crise mais profunda. Na França, o Partido Socialista praticamente desapareceu. Nos Estados Unidos, a polarização transformou o Partido Republicano em veículo de um populismo que seus fundadores não reconheceriam. O centro é pressionado de ambos os flancos por forças que oferecem respostas simples para problemas complexos.
+
+> "Quando a complexidade do mundo real colide com a promessa de simplicidade dos extremos, o eleitor hesitante migra para quem oferece certezas — mesmo que falsas", analisa o cientista político Antonio Lavareda.
+
+### O mapa de 2026
+
+As projeções indicam que 2026 será a eleição mais fragmentada da Nova República. Com a possibilidade de até 18 partidos com representação na Câmara, a formação de maioria governista exigirá coalizões ainda mais heterogêneas. O candidato que souber construir pontes entre eleitorados antagônicos terá vantagem estrutural.
+
+A questão que permanece é: existe ainda espaço para um discurso de moderação em um ambiente de radicalização crescente? A resposta, provavelmente, está nas ruas — e nas urnas.`,
+    category: "Opinião", author: 1, date: "2025-06-02", readTime: 10,
+    tags: "eleições 2026,centro político,análise,polarização,partidos",
+    image: "", status: "published", featured: false
+  },
+  {
+    id: 6, title: "STF retoma julgamento sobre criminalização das fake news nas eleições",
+    excerpt: "O plenário do Supremo Tribunal Federal reiniciou o julgamento do conjunto de ações que pode estabelecer limites legais à disseminação de desinformação em período eleitoral.",
+    body: `O Supremo Tribunal Federal (STF) retomou nesta semana o julgamento de ações diretas de inconstitucionalidade que tratam da criminalização da desinformação em contexto eleitoral. A pauta, que estava suspensa por um pedido de vista, retorna em momento de crescente pressão de plataformas de tecnologia e de grupos políticos com interesses opostos.
+
+### O que está em julgamento
+
+O núcleo da discussão é se o Estado pode tipificar como crime a divulgação consciente de informações falsas com potencial de afetar a decisão do eleitor. De um lado, a tese da liberdade de expressão como direito fundamental quase absoluto. Do outro, a proteção do processo democrático como valor constitucional de igual peso.
+
+> "Não se trata de limitar a crítica política, a sátira ou a opinião. Trata-se de coibir a mentira deliberada, fabricada para enganar e distorcer a percepção da realidade do eleitor", argumentou a ministra relatora em seu voto.
+
+### Posições dos ministros
+
+Dos onze ministros, sete já sinalizam posição favorável à possibilidade de criminalização com critérios objetivos. Quatro ministros demonstram maior cautela, temendo que a norma se torne instrumento de censura política nas mãos de governos futuros.
+
+O julgamento deve ser concluído na próxima semana, com impacto direto sobre as eleições municipais de 2026.`,
+    category: "Nacional", author: 3, date: "2025-05-28", readTime: 7,
+    tags: "stf,fake news,eleições,desinformação,judiciário",
+    image: "", status: "published", featured: false
+  },
+  {
+    id: 7, title: "Cúpula do G20: líderes fecham acordo inédito sobre taxação de super-ricos",
+    excerpt: "Os países do G20 chegaram a um acordo de princípio para implementar uma alíquota mínima global de 2% sobre o patrimônio de bilionários, em iniciativa liderada pelo Brasil.",
+    body: `A presidência brasileira do G20 colheu seu fruto mais expressivo na cúpula realizada no Rio de Janeiro: um acordo de princípio assinado por 19 dos 20 membros do bloco para implementar gradualmente uma taxação mínima global sobre o patrimônio de super-ricos.
+
+### A proposta brasileira
+
+A iniciativa, apresentada pelo ministro da Fazenda em parceria com economistas do Fundo Monetário Internacional, prevê uma alíquota mínima de 2% sobre o patrimônio líquido de indivíduos com mais de US$ 1 bilhão em ativos. A estimativa é arrecadar entre US$ 200 e US$ 250 bilhões anuais globalmente.
+
+> "Esta é a primeira vez em décadas que o G20 avança de forma concreta em direção à justiça fiscal global. O Brasil mostrou que presidir o grupo com ambição produz resultados históricos."
+
+### Obstáculos à implementação
+
+Economistas são cautelosos: acordos de princípio no G20 raramente se traduzem em implementação rápida. Os Estados Unidos — o único membro que não assinou — são um obstáculo central, dado o peso político dos grupos de lobbying favoráveis à manutenção do regime atual. A União Europeia, por sua vez, demonstrou compromisso real com a implementação até 2027.`,
+    category: "Internacional", author: 2, date: "2025-05-20", readTime: 6,
+    tags: "g20,taxação,bilionários,economia global,brasil",
+    image: "", status: "published", featured: false
+  }
+];
+
+const DEFAULT_AUTHORS = [
+  { id: 1, name: "Marina Cavalcanti", title: "Editora-chefe", bio: "Jornalista política com 15 anos de experiência cobrindo o Congresso Nacional e o Executivo federal.", photo: "" },
+  { id: 2, name: "Ricardo Flores", title: "Correspondente Internacional", bio: "Doutor em Relações Internacionais pela USP. Cobrindo política externa e conflitos globais desde 2010.", photo: "" },
+  { id: 3, name: "Beatriz Lemos", title: "Editora de Economia", bio: "Economista formada pela FGV. Especialista em política monetária, mercado de capitais e desenvolvimento.", photo: "" }
+];
+
+const DEFAULT_SETTINGS = {
+  siteName: "Tribuna Política",
+  slogan: "Análise · Contexto · Verdade",
+  about: "Análise política independente com rigor jornalístico.",
+  aboutPage: "",
+  accentColor: "#c0272d",
+  logo: "",
+  heroArticleId: 1,
+  heroImage: "",
+  ticker: [
+    "Senado vota reformas em sessão extraordinária",
+    "Ipca-15 sobe 0,4% em junho, acima das expectativas",
+    "Lula e Biden discutem cooperação climática em Washington",
+    "STF retoma julgamentos suspensos nesta semana",
+    "Dólar recua após dados positivos da balança comercial"
+  ]
+};
+
+// ─── SPRINT 6: STATE MANAGEMENT ───
+let STATE = { articles: [], authors: [], settings: {}, heroArticleId: 1 };
+let currentPage = 'home';
+let articleEditId = null;
+let confirmCallback = null;
+let visibleCount = 6;
+
+function loadState() {
+  try {
+    const a = localStorage.getItem('tp_articles');
+    const au = localStorage.getItem('tp_authors');
+    const s = localStorage.getItem('tp_settings');
+    STATE.articles = a ? JSON.parse(a) : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+    STATE.authors = au ? JSON.parse(au) : JSON.parse(JSON.stringify(DEFAULT_AUTHORS));
+    STATE.settings = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    if (!STATE.settings.ticker) STATE.settings.ticker = DEFAULT_SETTINGS.ticker;
+    if (!STATE.settings.heroArticleId) STATE.settings.heroArticleId = 1;
+  } catch(e) {
+    STATE.articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+    STATE.authors = JSON.parse(JSON.stringify(DEFAULT_AUTHORS));
+    STATE.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  }
+}
+
+function saveState() {
+  localStorage.setItem('tp_articles', JSON.stringify(STATE.articles));
+  localStorage.setItem('tp_authors', JSON.stringify(STATE.authors));
+  localStorage.setItem('tp_settings', JSON.stringify(STATE.settings));
+}
+
+function getPublished() {
+  return STATE.articles.filter(a => a.status === 'published');
+}
+
+function getAuthor(id) {
+  return STATE.authors.find(a => a.id == id) || { name: 'Redação', title: '', photo: '', bio: '' };
+}
+
+function nextId(arr) {
+  return arr.length ? Math.max(...arr.map(a => a.id)) + 1 : 1;
+}
+
+// ─── DATE ───
+function formatDate(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T12:00:00');
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  } catch(e) { return dateStr; }
+}
+
+function setClock() {
+  const now = new Date();
+  document.getElementById('current-date').textContent =
+    now.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+}
+
+// ─── APPLY SETTINGS ───
+function applySettings() {
+  const s = STATE.settings;
+  document.title = s.siteName || 'Tribuna Política';
+  document.getElementById('site-name-display').textContent = s.siteName || 'Tribuna Política';
+  document.getElementById('site-slogan-display').textContent = s.slogan || '';
+  document.getElementById('footer-site-name').textContent = s.siteName || 'Tribuna Política';
+  document.getElementById('footer-slogan-text').textContent = s.about || '';
+  document.getElementById('footer-credits').textContent = `© ${new Date().getFullYear()} ${s.siteName || 'Tribuna Política'} · Todos os direitos reservados`;
+  if (s.accentColor) {
+    document.documentElement.style.setProperty('--crimson', s.accentColor);
+    document.documentElement.style.setProperty('--crimson-dk', darkenColor(s.accentColor, 20));
+  }
+  if (s.logo) {
+    document.getElementById('logo-img').src = s.logo;
+    document.getElementById('logo-img').style.display = 'block';
+    document.getElementById('logo-icon').style.display = 'none';
+  } else {
+    document.getElementById('logo-img').style.display = 'none';
+    document.getElementById('logo-icon').style.display = 'flex';
+    document.getElementById('logo-icon').textContent = (s.siteName || 'T')[0].toUpperCase();
+  }
+  if (s.aboutPage) document.getElementById('about-content').innerHTML = s.aboutPage.split('\n').map(p => p ? `<p>${p}</p>` : '').join('');
+  buildTicker();
+}
+
+function darkenColor(hex, amount) {
+  try {
+    let r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    r = Math.max(0,r-amount); g = Math.max(0,g-amount); b = Math.max(0,b-amount);
+    return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+  } catch(e) { return hex; }
+}
+
+// ─── TICKER ───
+function buildTicker() {
+  const track = document.getElementById('ticker-track');
+  const items = STATE.settings.ticker || DEFAULT_SETTINGS.ticker;
+  const doubled = [...items, ...items];
+  track.innerHTML = doubled.map(t => `<span class="ticker-item">⬥ ${t}</span>`).join('');
+}
+
+// ─── HERO ───
+function renderHero() {
+  const heroId = STATE.settings.heroArticleId;
+  const articles = getPublished();
+  const art = articles.find(a => a.id == heroId) || articles[0];
+  if (!art) return;
+  const heroImg = STATE.settings.heroImage || art.image;
+  const bg = document.getElementById('hero-bg');
+  if (heroImg) {
+    bg.src = heroImg; bg.style.display = 'block';
+    bg.style.filter = 'brightness(0.45) saturate(1.1)';
+  } else {
+    bg.src = ''; bg.style.display = 'none';
+  }
+  document.getElementById('hero-category').textContent = art.category;
+  document.getElementById('hero-title').textContent = art.title;
+  document.getElementById('hero-excerpt').textContent = art.excerpt;
+  document.getElementById('hero-read-time').textContent = `${art.readTime || 5} min de leitura`;
+  const author = getAuthor(art.author);
+  document.getElementById('hero-author-name').textContent = author.name;
+  document.getElementById('hero-author-date').textContent = formatDate(art.date);
+  const avatarEl = document.getElementById('hero-author-avatar');
+  if (author.photo) {
+    avatarEl.innerHTML = `<img src="${author.photo}" alt="${author.name}">`;
+  } else {
+    avatarEl.textContent = author.name[0];
+  }
+  document.getElementById('hero').dataset.articleId = art.id;
+}
+
+function openHeroArticle() {
+  const id = document.getElementById('hero').dataset.articleId;
+  if (id) openArticle(id);
+}
+
+// ─── ARTICLE CARD ───
+function buildCard(art, featured = false) {
+  const author = getAuthor(art.author);
+  const catClass = art.category.toLowerCase().replace('ã','a').replace('é','e').replace('ç','c');
+  const avatarHtml = author.photo
+    ? `<img src="${author.photo}" alt="${author.name}">`
+    : `<div class="mini-avatar">${author.name[0]}</div>`;
+  const imgHtml = art.image
+    ? `<img src="${art.image}" alt="${art.title}" loading="lazy">`
+    : `<div class="placeholder-icon">📰</div>`;
+  return `
+    <div class="article-card${featured ? ' featured' : ''}" onclick="openArticle(${art.id})">
+      <div class="card-image">${imgHtml}</div>
+      <div class="card-body">
+        <span class="category-badge ${catClass}">${art.category}</span>
+        <div class="card-title">${art.title}</div>
+        <p class="card-excerpt">${art.excerpt}</p>
+        <div class="card-footer">
+          <div class="card-author">${avatarHtml}<span>${author.name}</span></div>
+          <span class="card-date">${formatDate(art.date)}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─── HOME RENDER ───
+function renderHome(articles) {
+  const grid = document.getElementById('articles-grid');
+  const published = articles || getPublished().slice(0, visibleCount);
+  if (!published.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="icon">📰</div><h3>Nenhum artigo publicado</h3><p>Adicione artigos no painel admin.</p></div>';
+    return;
+  }
+  grid.innerHTML = published.map((art, i) => buildCard(art, i === 0)).join('');
+  const btn = document.getElementById('load-more-btn');
+  btn.style.display = getPublished().length > visibleCount ? 'block' : 'none';
+}
+
+function loadMoreArticles() {
+  visibleCount += 4;
+  renderHome();
+}
+
+// ─── SIDEBAR ───
+function renderSidebar() {
+  // Most Read (top 5 by date desc)
+  const top5 = getPublished().slice(0, 5);
+  document.getElementById('most-read-list').innerHTML = top5.map((art, i) => `
+    <div class="most-read-item" onclick="openArticle(${art.id})">
+      <div class="most-read-num">0${i+1}</div>
+      <div>
+        <div class="most-read-title">${art.title}</div>
+        <div class="most-read-cat">${art.category}</div>
+      </div>
+    </div>`).join('');
+
+  // Categories
+  const cats = {};
+  getPublished().forEach(a => { cats[a.category] = (cats[a.category] || 0) + 1; });
+  document.getElementById('sidebar-categories').innerHTML = Object.entries(cats)
+    .sort((a,b) => b[1]-a[1])
+    .map(([cat, count]) => `
+      <div class="cat-item" onclick="filterCategory('${cat}')">
+        <span class="cat-name">${cat}</span>
+        <span class="cat-count">${count}</span>
+      </div>`).join('');
+}
+
+// ─── PAGES ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById(name + '-page');
+  if (pg) { pg.classList.add('active'); currentPage = name; }
+  window.scrollTo(0, 0);
+  if (name === 'home') { visibleCount = 6; renderHome(); renderSidebar(); renderHero(); }
+}
+
+function filterCategory(cat) {
+  const articles = getPublished().filter(a => a.category === cat);
+  document.getElementById('cat-page-title').textContent = cat;
+  document.getElementById('cat-page-desc').textContent = `${articles.length} artigo(s) em ${cat}`;
+  const grid = document.getElementById('cat-articles-grid');
+  grid.innerHTML = articles.length ? articles.map(a => buildCard(a)).join('') : '<div class="empty-state"><div class="icon">📂</div><h3>Nenhum artigo</h3></div>';
+  showPage('category');
+}
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  if (!q) return;
+  const results = getPublished().filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    a.excerpt.toLowerCase().includes(q) ||
+    a.body.toLowerCase().includes(q) ||
+    a.tags.toLowerCase().includes(q)
+  );
+  document.getElementById('search-page-title').textContent = `Resultados para: "${document.getElementById('search-input').value}"`;
+  document.getElementById('search-count').textContent = `${results.length} resultado(s) encontrado(s)`;
+  const grid = document.getElementById('search-articles-grid');
+  const empty = document.getElementById('search-empty');
+  if (results.length) {
+    grid.innerHTML = results.map(a => buildCard(a)).join('');
+    empty.style.display = 'none';
+  } else {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  }
+  showPage('search');
+}
+
+// ─── ARTICLE PAGE ───
+function openArticle(id) {
+  const art = STATE.articles.find(a => a.id == id);
+  if (!art) return;
+  const author = getAuthor(art.author);
+  const catClass = art.category.toLowerCase().replace('ã','a').replace('é','e').replace('ç','c');
+  // Hero
+  const heroDiv = document.getElementById('article-hero-img');
+  if (art.image) {
+    heroDiv.innerHTML = `<img src="${art.image}" alt="${art.title}">`;
+    heroDiv.style.opacity = 1;
+  } else {
+    heroDiv.innerHTML = `<span style="font-size:60px;opacity:.15">📰</span>`;
+  }
+  // Header
+  document.getElementById('art-category').innerHTML = `<span class="category-badge ${catClass}">${art.category}</span>`;
+  document.getElementById('art-title').textContent = art.title;
+  document.getElementById('art-excerpt').textContent = art.excerpt;
+  document.getElementById('art-author-name').textContent = author.name;
+  document.getElementById('art-author-date').textContent = `${formatDate(art.date)} · ${author.title || 'Redação'}`;
+  document.getElementById('art-read-time').textContent = `${art.readTime || 5} min de leitura`;
+  const avatarEl = document.getElementById('art-author-avatar');
+  if (author.photo) avatarEl.innerHTML = `<img src="${author.photo}" alt="${author.name}">`;
+  else avatarEl.textContent = author.name[0];
+  // Body (parse markdown-lite)
+  document.getElementById('art-body').innerHTML = parseBody(art.body);
+  // Tags
+  const tags = art.tags ? art.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+  document.getElementById('art-tags').innerHTML = tags.map(t =>
+    `<span class="tag-pill" onclick="doSearchTag('${t}')">${t}</span>`).join('');
+  // Related
+  const related = getPublished().filter(a => a.id !== art.id && a.category === art.category).slice(0,3);
+  document.getElementById('related-grid').innerHTML = related.length
+    ? related.map(a => buildCard(a)).join('')
+    : '<p style="color:var(--text-muted);font-size:14px">Nenhum artigo relacionado.</p>';
+  showPage('article');
+}
+
+function parseBody(text) {
+  if (!text) return '';
+  return text.split('\n\n').map(block => {
+    block = block.trim();
+    if (!block) return '';
+    if (block.startsWith('### ')) return `<h3>${block.slice(4)}</h3>`;
+    if (block.startsWith('> ')) return `<blockquote>${block.slice(2)}</blockquote>`;
+    return `<p>${block.replace(/\n/g,' ')}</p>`;
+  }).join('');
+}
+
+function doSearchTag(tag) {
+  document.getElementById('search-input').value = tag;
+  doSearch();
+}
+
+// ─── NEWSLETTER ───
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value.trim();
+  if (!email || !email.includes('@')) { showToast('Por favor, informe um e-mail válido.', 'error'); return; }
+  document.getElementById('newsletter-email').value = '';
+  showToast('Inscrição realizada com sucesso! 📧', 'success');
+}
+
+// ─── LOGIN ───
+function openAdmin() {
+  if (sessionStorage.getItem('tp_admin')) { openAdminPanel(); return; }
+  document.getElementById('login-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('admin-password').focus(), 300);
+}
+
+function closeLoginModal() {
+  document.getElementById('login-overlay').classList.remove('open');
+  document.getElementById('admin-password').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+function doLogin() {
+  const pw = document.getElementById('admin-password').value;
+  if (pw === 'admin123' || pw === 'tribuna') {
+    sessionStorage.setItem('tp_admin', '1');
+    closeLoginModal();
+    openAdminPanel();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('admin-password').value = '';
+    document.getElementById('admin-password').focus();
+  }
+}
+
+// ─── ADMIN PANEL ───
+function openAdminPanel() {
+  document.getElementById('admin-panel').classList.add('open');
+  refreshAdminData();
+  switchAdminTab('dashboard');
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  renderHome(); renderSidebar(); renderHero(); applySettings();
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('tab-' + tab);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.admin-nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${tab}'`)) n.classList.add('active');
+  });
+  const titles = { dashboard:'Dashboard', articles:'Artigos', 'new-article':'Novo Artigo', authors:'Autores', settings:'Configurações', 'hero-settings':'Hero / Capa' };
+  document.getElementById('admin-tab-title').textContent = titles[tab] || tab;
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'articles') renderArticlesList();
+  if (tab === 'new-article') resetArticleForm();
+  if (tab === 'authors') renderAuthors();
+  if (tab === 'settings') loadSettingsForm();
+  if (tab === 'hero-settings') loadHeroSettingsForm();
+}
+
+function refreshAdminData() {
+  renderDashboard(); renderArticlesList(); renderAuthors();
+  loadSettingsForm(); loadHeroSettingsForm();
+}
+
+// ─── DASHBOARD ───
+function renderDashboard() {
+  const arts = STATE.articles;
+  const published = arts.filter(a => a.status === 'published');
+  const drafts = arts.filter(a => a.status === 'draft');
+  document.getElementById('stat-total-articles').textContent = arts.length;
+  document.getElementById('stat-published').textContent = published.length;
+  document.getElementById('stat-drafts').textContent = drafts.length;
+  document.getElementById('stat-authors').textContent = STATE.authors.length;
+  document.getElementById('dashboard-recent-tbody').innerHTML = arts.slice(-6).reverse().map(a => buildArticleRow(a, false)).join('');
+}
+
+function buildArticleRow(art, withActions = true) {
+  const author = getAuthor(art.author);
+  const statusClass = art.status === 'published' ? 'status-published' : 'status-draft';
+  const statusLabel = art.status === 'published' ? 'Publicado' : 'Rascunho';
+  const actions = withActions ? `
+    <td><div class="actions-cell">
+      <button class="btn btn-ghost btn-sm" onclick="editArticle(${art.id})" title="Editar">✏️</button>
+      <button class="btn btn-ghost btn-sm" onclick="previewArticle(${art.id})" title="Ver">👁️</button>
+      <button class="btn btn-ghost btn-sm" onclick="confirmDelete('article', ${art.id})" title="Excluir">🗑️</button>
+    </div></td>` : '<td></td>';
+  return `<tr>
+    <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${art.title}</td>
+    <td><span class="category-badge ${art.category.toLowerCase()}">${art.category}</span></td>
+    <td style="color:var(--text-muted)">${author.name}</td>
+    <td style="color:var(--text-muted);font-size:12px">${formatDate(art.date)}</td>
+    <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+    ${actions}
+  </tr>`;
+}
+
+// ─── ARTICLES LIST ───
+function renderArticlesList() {
+  document.getElementById('articles-list-tbody').innerHTML = STATE.articles.map(a => buildArticleRow(a, true)).join('');
+}
+
+function editArticle(id) {
+  const art = STATE.articles.find(a => a.id == id);
+  if (!art) return;
+  articleEditId = id;
+  document.getElementById('edit-article-id').value = id;
+  document.getElementById('article-form-title').textContent = 'Editar Artigo';
+  document.getElementById('art-f-title').value = art.title;
+  document.getElementById('art-f-excerpt').value = art.excerpt;
+  document.getElementById('art-f-body').value = art.body;
+  document.getElementById('art-f-category').value = art.category;
+  document.getElementById('art-f-tags').value = art.tags || '';
+  document.getElementById('art-f-date').value = art.date;
+  document.getElementById('art-f-readtime').value = art.readTime || 5;
+  document.getElementById('art-img-data').value = art.image || '';
+  const prev = document.getElementById('art-img-preview');
+  if (art.image) { prev.src = art.image; prev.classList.add('visible'); }
+  else { prev.src = ''; prev.classList.remove('visible'); }
+  populateAuthorSelect('art-f-author', art.author);
+  switchAdminTab('new-article');
+  document.getElementById('article-form-title').textContent = 'Editar Artigo';
+}
+
+function previewArticle(id) {
+  closeAdmin();
+  openArticle(id);
+}
+
+function resetArticleForm() {
+  articleEditId = null;
+  document.getElementById('edit-article-id').value = '';
+  document.getElementById('article-form-title').textContent = 'Novo Artigo';
+  ['art-f-title','art-f-excerpt','art-f-body','art-f-tags'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('art-f-readtime').value = 5;
+  document.getElementById('art-f-date').value = new Date().toISOString().slice(0,10);
+  document.getElementById('art-f-category').value = 'Nacional';
+  document.getElementById('art-img-data').value = '';
+  const prev = document.getElementById('art-img-preview');
+  prev.src = ''; prev.classList.remove('visible');
+  populateAuthorSelect('art-f-author', null);
+}
+
+function populateAuthorSelect(selectId, selectedId) {
+  const sel = document.getElementById(selectId);
+  sel.innerHTML = STATE.authors.map(a =>
+    `<option value="${a.id}" ${a.id == selectedId ? 'selected' : ''}>${a.name}</option>`
+  ).join('');
+}
+
+function saveArticle(status) {
+  const title = document.getElementById('art-f-title').value.trim();
+  const excerpt = document.getElementById('art-f-excerpt').value.trim();
+  const body = document.getElementById('art-f-body').value.trim();
+  if (!title) { showToast('O título é obrigatório.', 'error'); return; }
+  if (!excerpt) { showToast('O resumo é obrigatório.', 'error'); return; }
+  const editId = document.getElementById('edit-article-id').value;
+  const data = {
+    title, excerpt, body,
+    category: document.getElementById('art-f-category').value,
+    tags: document.getElementById('art-f-tags').value,
+    author: parseInt(document.getElementById('art-f-author').value),
+    date: document.getElementById('art-f-date').value || new Date().toISOString().slice(0,10),
+    readTime: parseInt(document.getElementById('art-f-readtime').value) || 5,
+    image: document.getElementById('art-img-data').value,
+    status, featured: false
+  };
+  if (editId) {
+    const idx = STATE.articles.findIndex(a => a.id == editId);
+    if (idx !== -1) STATE.articles[idx] = { ...STATE.articles[idx], ...data };
+    showToast('Artigo atualizado com sucesso! ✅', 'success');
+  } else {
+    data.id = nextId(STATE.articles);
+    STATE.articles.unshift(data);
+    showToast('Artigo criado com sucesso! 🎉', 'success');
+  }
+  saveState();
+  renderArticlesList(); renderDashboard();
+  switchAdminTab('articles');
+}
+
+function confirmDelete(type, id) {
+  document.getElementById('confirm-text').textContent =
+    type === 'article' ? 'Tem certeza que deseja excluir este artigo? Esta ação não pode ser desfeita.' : 'Tem certeza que deseja excluir este autor?';
+  confirmCallback = () => {
+    if (type === 'article') {
+      STATE.articles = STATE.articles.filter(a => a.id !== id);
+      renderArticlesList(); renderDashboard();
+      showToast('Artigo excluído.', 'success');
+    } else {
+      STATE.authors = STATE.authors.filter(a => a.id !== id);
+      renderAuthors();
+      showToast('Autor excluído.', 'success');
+    }
+    saveState();
+  };
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-overlay').classList.remove('open');
+  confirmCallback = null;
+}
+
+document.getElementById('confirm-ok-btn').onclick = () => {
+  if (confirmCallback) confirmCallback();
+  closeConfirm();
+};
+
+// ─── AUTHORS ───
+function renderAuthors() {
+  const grid = document.getElementById('authors-grid');
+  grid.innerHTML = STATE.authors.map(a => `
+    <div class="author-card">
+      <div class="author-card-photo">
+        ${a.photo ? `<img src="${a.photo}" alt="${a.name}">` : a.name[0]}
+      </div>
+      <h3>${a.name}</h3>
+      <p>${a.title ? `<strong style="color:var(--crimson)">${a.title}</strong><br>` : ''}${a.bio || ''}</p>
+      <div class="author-actions">
+        <button class="btn btn-outline btn-sm" onclick="editAuthor(${a.id})">✏️ Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('author', ${a.id})">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function openAuthorForm() {
+  document.getElementById('author-form-wrap').style.display = 'block';
+  document.getElementById('author-form-title').textContent = 'Novo Autor';
+  document.getElementById('edit-author-id').value = '';
+  ['auth-f-name','auth-f-title','auth-f-bio'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('auth-img-data').value = '';
+  const prev = document.getElementById('auth-img-preview');
+  prev.src = ''; prev.classList.remove('visible');
+}
+
+function editAuthor(id) {
+  const a = STATE.authors.find(x => x.id == id);
+  if (!a) return;
+  openAuthorForm();
+  document.getElementById('author-form-title').textContent = 'Editar Autor';
+  document.getElementById('edit-author-id').value = a.id;
+  document.getElementById('auth-f-name').value = a.name;
+  document.getElementById('auth-f-title').value = a.title || '';
+  document.getElementById('auth-f-bio').value = a.bio || '';
+  document.getElementById('auth-img-data').value = a.photo || '';
+  const prev = document.getElementById('auth-img-preview');
+  if (a.photo) { prev.src = a.photo; prev.classList.add('visible'); }
+}
+
+function cancelAuthorForm() {
+  document.getElementById('author-form-wrap').style.display = 'none';
+}
+
+function saveAuthor() {
+  const name = document.getElementById('auth-f-name').value.trim();
+  if (!name) { showToast('O nome do autor é obrigatório.', 'error'); return; }
+  const editId = document.getElementById('edit-author-id').value;
+  const data = {
+    name,
+    title: document.getElementById('auth-f-title').value.trim(),
+    bio: document.getElementById('auth-f-bio').value.trim(),
+    photo: document.getElementById('auth-img-data').value
+  };
+  if (editId) {
+    const idx = STATE.authors.findIndex(a => a.id == editId);
+    if (idx !== -1) STATE.authors[idx] = { ...STATE.authors[idx], ...data };
+    showToast('Autor atualizado! ✅', 'success');
+  } else {
+    data.id = nextId(STATE.authors);
+    STATE.authors.push(data);
+    showToast('Autor criado! 🎉', 'success');
+  }
+  saveState();
+  renderAuthors();
+  cancelAuthorForm();
+}
+
+// ─── SETTINGS ───
+function loadSettingsForm() {
+  const s = STATE.settings;
+  document.getElementById('cfg-site-name').value = s.siteName || '';
+  document.getElementById('cfg-slogan').value = s.slogan || '';
+  document.getElementById('cfg-about').value = s.about || '';
+  document.getElementById('cfg-about-page').value = s.aboutPage || '';
+  document.getElementById('cfg-accent-hex').value = s.accentColor || '#c0272d';
+  document.getElementById('cfg-accent-color-picker').value = s.accentColor || '#c0272d';
+  document.getElementById('logo-data').value = s.logo || '';
+  const prev = document.getElementById('logo-preview');
+  if (s.logo) { prev.src = s.logo; prev.classList.add('visible'); }
+  else { prev.src = ''; prev.classList.remove('visible'); }
+}
+
+function syncColorPicker() {
+  const hex = document.getElementById('cfg-accent-hex').value;
+  if (/^#[0-9a-fA-F]{6}$/.test(hex)) document.getElementById('cfg-accent-color-picker').value = hex;
+}
+
+function saveSettings() {
+  STATE.settings.siteName = document.getElementById('cfg-site-name').value.trim() || 'Tribuna Política';
+  STATE.settings.slogan = document.getElementById('cfg-slogan').value.trim();
+  STATE.settings.about = document.getElementById('cfg-about').value.trim();
+  STATE.settings.aboutPage = document.getElementById('cfg-about-page').value.trim();
+  STATE.settings.accentColor = document.getElementById('cfg-accent-hex').value || '#c0272d';
+  STATE.settings.logo = document.getElementById('logo-data').value;
+  saveState();
+  applySettings();
+  showToast('Configurações salvas! ✅', 'success');
+}
+
+// ─── HERO SETTINGS ───
+function loadHeroSettingsForm() {
+  const sel = document.getElementById('hero-article-select');
+  sel.innerHTML = getPublished().map(a =>
+    `<option value="${a.id}" ${a.id == STATE.settings.heroArticleId ? 'selected' : ''}>${a.title.slice(0,60)}...</option>`
+  ).join('');
+  document.getElementById('hero-img-data').value = STATE.settings.heroImage || '';
+  const prev = document.getElementById('hero-img-preview');
+  if (STATE.settings.heroImage) { prev.src = STATE.settings.heroImage; prev.classList.add('visible'); }
+  else { prev.src = ''; prev.classList.remove('visible'); }
+  document.getElementById('cfg-ticker').value = (STATE.settings.ticker || []).join('\n');
+}
+
+function saveHeroSettings() {
+  STATE.settings.heroArticleId = parseInt(document.getElementById('hero-article-select').value);
+  saveState();
+  showToast('Destaque atualizado! ✅', 'success');
+}
+
+function saveHeroImage() {
+  STATE.settings.heroImage = document.getElementById('hero-img-data').value;
+  saveState();
+  showToast('Imagem do hero salva! ✅', 'success');
+}
+
+function saveTicker() {
+  const lines = document.getElementById('cfg-ticker').value.split('\n').map(l => l.trim()).filter(Boolean);
+  STATE.settings.ticker = lines;
+  saveState();
+  buildTicker();
+  showToast('Ticker atualizado! ✅', 'success');
+}
+
+// ─── IMAGE UPLOAD ───
+function previewImage(input, previewId, dataId) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showToast('Imagem muito grande. Máximo: 5MB.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const data = e.target.result;
+    document.getElementById(dataId).value = data;
+    const prev = document.getElementById(previewId);
+    prev.src = data; prev.classList.add('visible');
+    // hide upload icon
+    const zone = prev.closest('.image-upload-zone');
+    if (zone) { const icon = zone.querySelector('.upload-icon'); if (icon) icon.style.display='none'; }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── TOAST ───
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast-msg');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── INIT ───
+function init() {
+  loadState();
+  setClock(); setInterval(setClock, 60000);
+  applySettings();
+  renderHero();
+  renderHome();
+  renderSidebar();
+  buildTicker();
+  // Set today's date default
+  document.getElementById('art-f-date').value = new Date().toISOString().slice(0,10);
+}
+
+init();
+</script>
+</body>
+</html>
