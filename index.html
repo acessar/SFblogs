@@ -2,878 +2,1235 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Tribuna Política — Análise política independente com rigor jornalístico.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tribuna Política">
+<meta property="og:description" content="Análise. Contexto. Verdade.">
 <title>Tribuna Política</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════
-   SPRINT 2 — DESIGN SYSTEM & TOKENS
-═══════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
 :root {
-  --navy:       #f0f2f5;
-  --navy-mid:   #e4e7ec;
-  --navy-card:  #ffffff;
-  --navy-soft:  #eaecf0;
-  --crimson:    #c0272d;
-  --crimson-dk: #9b1f24;
-  --gold:       #b08a2e;
-  --off-white:  #f8f9fa;
-  --text-light: #1a1d23;
-  --text-muted: #6b7280;
-  --border:     rgba(0,0,0,0.08);
-  --border-mid: rgba(0,0,0,0.13);
+  /* Colors */
+  --c-bg:        #f0f2f5;
+  --c-bg-mid:    #e4e7ec;
+  --c-surface:   #ffffff;
+  --c-surface-2: #f9fafb;
+  --c-border:    rgba(0,0,0,0.08);
+  --c-border-md: rgba(0,0,0,0.13);
 
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans:  'Source Sans 3', sans-serif;
-  --font-cond:  'Oswald', sans-serif;
+  --c-accent:    #c0272d;
+  --c-accent-dk: #9b1f24;
+  --c-accent-lt: rgba(192,39,45,0.08);
 
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 14px;
+  --c-text:      #111318;
+  --c-text-2:    #374151;
+  --c-text-muted:#6b7280;
+  --c-text-inv:  #ffffff;
 
-  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
-  --shadow-hover: 0 8px 36px rgba(0,0,0,0.15);
-  --shadow-glow: 0 0 30px rgba(192,39,45,0.20);
+  /* Category colors */
+  --c-int:    #1a6b9e;
+  --c-eco:    #1a7a4e;
+  --c-opi:    #6b4ea8;
+  --c-mun:    #8a5a1a;
+  --c-seg:    #1a5a6b;
 
-  --site-name: "Tribuna Política";
-  --site-slogan: "Análise. Contexto. Verdade.";
-  --accent-color: #c0272d;
+  /* Typography */
+  --f-serif: 'Playfair Display', Georgia, serif;
+  --f-sans:  'Source Sans 3', system-ui, sans-serif;
+  --f-cond:  'Oswald', sans-serif;
+
+  /* Spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px;
+
+  /* Radii */
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px; --r-xl: 20px;
+
+  /* Shadows */
+  --sh-sm:   0 1px 4px rgba(0,0,0,0.06);
+  --sh-md:   0 2px 16px rgba(0,0,0,0.08);
+  --sh-lg:   0 8px 36px rgba(0,0,0,0.14);
+  --sh-glow: 0 0 30px rgba(192,39,45,0.25);
+
+  /* Layout */
+  --max-w: 1200px;
+  --admin-sidebar-w: 256px;
+
+  /* Transitions */
+  --t-fast: 150ms ease;
+  --t-med:  250ms ease;
+  --t-slow: 400ms ease;
 }
 
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--navy);
-  color: var(--text-light);
-  font-family: var(--font-sans);
+  background: var(--c-bg);
+  color: var(--c-text-2);
+  font-family: var(--f-sans);
   font-size: 16px;
   line-height: 1.65;
   min-height: 100vh;
   overflow-x: hidden;
 }
-
-::selection { background: var(--crimson); color: #fff; }
-
+/* Prevent iOS zoom — all interactive inputs must be 16px+ */
+input, textarea, select, button {
+  font-family: var(--f-sans);
+  font-size: 16px; /* iOS zoom prevention */
+  line-height: 1.5;
+}
 a { color: inherit; text-decoration: none; }
-
 img { max-width: 100%; height: auto; display: block; }
-
-button { cursor: pointer; border: none; background: none; font-family: inherit; }
-
-input, textarea, select {
-  font-family: var(--font-sans);
-  background: #fff;
-  border: 1px solid var(--border-mid);
-  color: var(--text-light);
-  border-radius: var(--r-sm);
-  padding: 10px 14px;
-  font-size: 14px;
-  outline: none;
-  transition: border-color .2s;
-  width: 100%;
-}
-input:focus, textarea:focus, select:focus {
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 3px rgba(192,39,45,0.12);
-}
-select option { background: #fff; color: #1a1d23; }
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--navy-mid); }
+h1,h2,h3,h4,h5 { font-family: var(--f-serif); line-height: 1.2; color: var(--c-text); }
+::selection { background: var(--c-accent); color: #fff; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--c-bg-mid); }
 ::-webkit-scrollbar-thumb { background: #c5c9d1; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--crimson-dk); }
+::-webkit-scrollbar-thumb:hover { background: var(--c-accent-dk); }
 
-/* ─── TYPOGRAPHY ─── */
-h1,h2,h3,h4,h5 { font-family: var(--font-serif); line-height: 1.2; color: #111318; }
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+═══════════════════════════════════════════ */
 .kicker {
-  font-family: var(--font-cond);
-  font-size: 11px;
-  letter-spacing: 2.5px;
+  font-family: var(--f-cond);
+  font-size: 11px; letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--crimson);
-  font-weight: 600;
+  color: var(--c-accent); font-weight: 600;
 }
-.category-badge {
+.cat-badge {
   display: inline-block;
-  font-family: var(--font-cond);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 2px;
-  background: var(--crimson);
-  color: #fff;
+  font-family: var(--f-cond); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+  padding: 3px 10px; border-radius: 2px;
+  background: var(--c-accent); color: #fff;
 }
-.category-badge.internacional { background: #1a6b9e; }
-.category-badge.economia { background: #1a7a4e; }
-.category-badge.opiniao { background: #6b4ea8; }
-.category-badge.mundo { background: #8a5a1a; }
-.category-badge.seguranca { background: #1a5a6b; }
+.cat-badge.internacional { background: var(--c-int); }
+.cat-badge.economia      { background: var(--c-eco); }
+.cat-badge.opiniao, .cat-badge.opinião { background: var(--c-opi); }
+.cat-badge.mundo         { background: var(--c-mun); }
+.cat-badge.seguranca, .cat-badge.segurança { background: var(--c-seg); }
 
-/* ─── UTILITY ─── */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+/* ═══════════════════════════════════════════
+   LAYOUT UTILITIES
+═══════════════════════════════════════════ */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--sp-6); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-/* ─── BUTTONS ─── */
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
 .btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-cond);
-  font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-family: var(--f-cond); font-size: 13px; font-weight: 600;
   letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 10px 22px; border-radius: var(--r-sm);
-  transition: all .2s; border: none; cursor: pointer;
+  padding: 11px 22px; border-radius: var(--r-sm);
+  transition: all var(--t-fast); border: none; cursor: pointer;
+  white-space: nowrap; line-height: 1;
 }
-.btn-primary { background: var(--crimson); color: #fff; }
-.btn-primary:hover { background: var(--crimson-dk); box-shadow: var(--shadow-glow); transform: translateY(-1px); }
-.btn-outline { background: transparent; color: var(--text-light); border: 1px solid var(--border-mid); }
-.btn-outline:hover { border-color: var(--crimson); color: var(--crimson); }
-.btn-ghost { background: transparent; color: var(--text-muted); padding: 8px 14px; }
-.btn-ghost:hover { color: var(--crimson); }
-.btn-sm { padding: 7px 14px; font-size: 11px; }
+.btn-primary { background: var(--c-accent); color: #fff; }
+.btn-primary:hover, .btn-primary:focus-visible {
+  background: var(--c-accent-dk);
+  box-shadow: var(--sh-glow);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent; color: var(--c-text-2);
+  border: 1px solid var(--c-border-md);
+}
+.btn-outline:hover, .btn-outline:focus-visible {
+  border-color: var(--c-accent); color: var(--c-accent);
+}
+.btn-ghost { background: transparent; color: var(--c-text-muted); padding: 8px 12px; }
+.btn-ghost:hover { color: var(--c-accent); }
 .btn-danger { background: #7a1a1e; color: #fff; }
 .btn-danger:hover { background: #9b2226; }
+.btn-sm { padding: 7px 14px; font-size: 11px; }
+.btn-icon {
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-md); font-size: 16px;
+}
+.btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
-/* ═══════════════════════════════════════
-   SPRINT 3 — PUBLIC FRONTEND
-═══════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   FORM ELEMENTS
+═══════════════════════════════════════════ */
+.form-group { margin-bottom: var(--sp-5); }
+.form-group label {
+  display: block; font-size: 11px;
+  font-family: var(--f-cond); letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--c-text-muted);
+  margin-bottom: var(--sp-2); font-weight: 600;
+}
+.form-input {
+  width: 100%; padding: 11px 14px;
+  background: var(--c-surface); border: 1px solid var(--c-border-md);
+  color: var(--c-text); border-radius: var(--r-sm);
+  font-size: 16px; /* iOS zoom prevention */
+  outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.form-input:focus {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px rgba(192,39,45,0.12);
+}
+.form-input::placeholder { color: var(--c-text-muted); opacity: .7; }
+select.form-input { cursor: pointer; }
+select.form-input option { background: var(--c-surface); color: var(--c-text); }
+textarea.form-input { resize: vertical; }
 
-/* ─── TOPBAR ─── */
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
 #topbar {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
   padding: 7px 0;
-  font-size: 12px;
 }
-#topbar .tb-inner {
+.tb-inner {
   display: flex; justify-content: space-between; align-items: center;
-  gap: 12px;
 }
-#topbar .tb-date { color: var(--text-muted); font-family: var(--font-cond); letter-spacing: 1px; font-size: 11px; }
-#topbar .tb-links { display: flex; gap: 20px; }
-#topbar .tb-links a { color: var(--text-muted); font-size: 11px; letter-spacing: 1px; font-family: var(--font-cond); text-transform: uppercase; transition: color .2s; }
-#topbar .tb-links a:hover { color: var(--crimson); }
+.tb-date {
+  color: var(--c-text-muted); font-family: var(--f-cond);
+  letter-spacing: 1px; font-size: 11px;
+}
+.tb-links { display: flex; gap: var(--sp-5); }
+.tb-links a {
+  color: var(--c-text-muted); font-size: 11px;
+  letter-spacing: 1px; font-family: var(--f-cond);
+  text-transform: uppercase; transition: color var(--t-fast);
+}
+.tb-links a:hover { color: var(--c-accent); }
 
-/* ─── HEADER ─── */
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
 #site-header {
-  background: #fff;
-  border-bottom: 3px solid var(--crimson);
-  position: sticky; top: 0; z-index: 900;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  background: var(--c-surface);
+  border-bottom: 3px solid var(--c-accent);
+  position: sticky; top: 0; z-index: 500;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
 }
 .header-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 24px; max-width: 1200px; margin: 0 auto; gap: 20px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--sp-6); gap: var(--sp-4);
 }
-#logo-area { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-#logo-img {
-  width: 44px; height: 44px; border-radius: var(--r-sm);
-  object-fit: cover; display: none;
+/* Logo */
+#logo-area {
+  display: flex; align-items: center;
+  gap: var(--sp-3); flex-shrink: 0; cursor: pointer;
 }
 #logo-icon {
-  width: 44px; height: 44px; border-radius: var(--r-sm);
-  background: var(--crimson); display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-serif); font-size: 22px; font-weight: 900; color: #fff;
-  flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: var(--r-sm);
+  background: var(--c-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-serif); font-size: 20px;
+  font-weight: 900; color: #fff; flex-shrink: 0;
+}
+#logo-img {
+  width: 40px; height: 40px; border-radius: var(--r-sm);
+  object-fit: cover; display: none;
 }
 #logo-text { line-height: 1.15; }
-#logo-text .site-name-display {
-  font-family: var(--font-serif); font-size: 22px; font-weight: 900;
-  color: #fff; letter-spacing: -0.5px; line-height: 1;
-  text-transform: uppercase;
+.site-name-h {
+  font-family: var(--f-serif); font-size: 20px;
+  font-weight: 900; color: var(--c-text);
+  letter-spacing: -0.3px; line-height: 1;
 }
-#logo-text .site-slogan-display {
-  font-family: var(--font-cond); font-size: 10px;
-  color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px;
+.site-slogan-h {
+  font-family: var(--f-cond); font-size: 10px;
+  color: var(--c-text-muted); letter-spacing: 2px;
+  text-transform: uppercase; margin-top: 2px;
 }
-#main-nav { display: flex; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+/* Nav */
+#main-nav {
+  display: flex; align-items: center; gap: 2px;
+  flex: 1; justify-content: center;
+}
 #main-nav a {
-  font-family: var(--font-cond); font-size: 12px; font-weight: 600;
+  font-family: var(--f-cond); font-size: 12px; font-weight: 600;
   letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--text-muted); padding: 8px 14px; border-radius: var(--r-sm);
-  transition: all .2s; white-space: nowrap;
+  color: var(--c-text-muted); padding: 8px 12px;
+  border-radius: var(--r-sm); transition: all var(--t-fast); white-space: nowrap;
 }
-#main-nav a:hover, #main-nav a.active { color: #111318; background: var(--navy-soft); }
-#main-nav a.active { color: var(--crimson); }
-.header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+#main-nav a:hover, #main-nav a.active {
+  color: var(--c-text); background: var(--c-bg);
+}
+#main-nav a.active { color: var(--c-accent); }
+/* Header right */
+.header-right { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
 #search-form { display: flex; align-items: center; }
 #search-input {
-  width: 200px; padding: 8px 12px; font-size: 13px;
+  width: 180px; padding: 9px 12px;
+  font-size: 14px; /* intentionally smaller here, not an interactive form */
   border-radius: var(--r-sm) 0 0 var(--r-sm);
-  border-right: none; background: var(--navy-soft); color: #111318;
+  border: 1px solid var(--c-border-md); border-right: none;
+  background: var(--c-bg); color: var(--c-text);
+  outline: none; transition: border-color var(--t-fast);
 }
+#search-input:focus { border-color: var(--c-accent); }
 #search-btn {
-  background: var(--crimson); color: #fff; border: none;
-  padding: 8px 12px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  cursor: pointer; display: flex; align-items: center; transition: background .2s;
-  font-size: 14px;
+  background: var(--c-accent); color: #fff; border: none;
+  padding: 9px 12px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  cursor: pointer; display: flex; align-items: center;
+  transition: background var(--t-fast); font-size: 14px;
 }
-#search-btn:hover { background: var(--crimson-dk); }
+#search-btn:hover { background: var(--c-accent-dk); }
 #admin-trigger {
-  background: var(--navy-soft); color: var(--text-muted);
-  border: 1px solid var(--border-mid); padding: 8px 12px;
-  border-radius: var(--r-sm); font-size: 16px; transition: all .2s;
+  background: var(--c-bg); color: var(--c-text-muted);
+  border: 1px solid var(--c-border-md);
+  padding: 9px 11px; border-radius: var(--r-sm);
+  font-size: 15px; cursor: pointer; transition: all var(--t-fast);
 }
-#admin-trigger:hover { color: var(--crimson); border-color: var(--crimson); }
+#admin-trigger:hover { color: var(--c-accent); border-color: var(--c-accent); }
+/* Mobile hamburger */
+#hamburger {
+  display: none; background: var(--c-bg); border: 1px solid var(--c-border-md);
+  border-radius: var(--r-sm); padding: 9px 10px;
+  cursor: pointer; color: var(--c-text-muted); font-size: 18px;
+  transition: all var(--t-fast);
+}
+#hamburger:hover { color: var(--c-accent); border-color: var(--c-accent); }
+/* Mobile nav drawer */
+#mobile-nav {
+  display: none; position: fixed; inset: 0; z-index: 490;
+}
+#mobile-nav.open { display: block; }
+.mobile-nav-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+}
+.mobile-nav-drawer {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: min(300px, 85vw); background: var(--c-surface);
+  padding: var(--sp-6);
+  transform: translateX(-100%);
+  transition: transform var(--t-slow);
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--sp-2);
+}
+#mobile-nav.open .mobile-nav-drawer { transform: translateX(0); }
+.mobile-nav-logo {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding-bottom: var(--sp-5); margin-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--c-border);
+}
+.mobile-nav-logo .site-name-h { font-size: 18px; }
+.mobile-nav-close {
+  margin-left: auto; font-size: 20px; cursor: pointer;
+  color: var(--c-text-muted); background: none; border: none;
+  padding: 4px; transition: color var(--t-fast);
+}
+.mobile-nav-close:hover { color: var(--c-accent); }
+.mobile-nav-link {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: 13px var(--sp-3); border-radius: var(--r-md);
+  font-family: var(--f-cond); font-size: 15px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--c-text-2); transition: all var(--t-fast); cursor: pointer;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.mobile-nav-link:hover { background: var(--c-accent-lt); color: var(--c-accent); }
+.mobile-nav-link .mn-icon { font-size: 18px; width: 24px; text-align: center; }
 
-/* ─── PAGES ─── */
+/* ═══════════════════════════════════════════
+   PAGES
+═══════════════════════════════════════════ */
 .page { display: none; }
 .page.active { display: block; }
 
-/* ─── HERO ─── */
+/* ═══════════════════════════════════════════
+   BREAKING TICKER
+═══════════════════════════════════════════ */
+#breaking-bar {
+  background: var(--c-accent); padding: 9px 0; overflow: hidden;
+}
+.breaking-inner { display: flex; align-items: center; gap: 0; overflow: hidden; }
+.breaking-label {
+  background: #fff; color: var(--c-accent);
+  font-family: var(--f-cond); font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 3px 12px; flex-shrink: 0; margin-right: var(--sp-5);
+  border-radius: 2px; white-space: nowrap;
+}
+.ticker-wrap { overflow: hidden; flex: 1; min-width: 0; }
+.ticker-track {
+  display: flex; gap: 50px;
+  animation: ticker 32s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.ticker-track:hover { animation-play-state: paused; }
+.ticker-item { font-family: var(--f-cond); font-size: 12px; letter-spacing: 1px; color: #fff; flex-shrink: 0; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
 #hero {
   position: relative; overflow: hidden;
-  min-height: 520px; display: flex; align-items: flex-end;
-  cursor: pointer;
+  min-height: 560px; display: flex; align-items: flex-end;
+  cursor: pointer; background: linear-gradient(135deg, #1a2035 0%, #0b0f1e 100%);
 }
 #hero-bg {
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, #1a2035 0%, #0b0f1e 100%);
-  object-fit: cover; width: 100%; height: 100%;
+  width: 100%; height: 100%; object-fit: cover;
   transition: transform 6s ease;
 }
-#hero:hover #hero-bg { transform: scale(1.03); }
+#hero:hover #hero-bg { transform: scale(1.025); }
 #hero::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(11,15,30,0.97) 0%, rgba(11,15,30,0.6) 50%, rgba(11,15,30,0.1) 100%);
+  background: linear-gradient(
+    to top,
+    rgba(11,15,30,0.97) 0%,
+    rgba(11,15,30,0.65) 45%,
+    rgba(11,15,30,0.15) 100%
+  );
 }
 #hero-content {
   position: relative; z-index: 1;
-  max-width: 1200px; margin: 0 auto; padding: 60px 24px 48px;
+  max-width: var(--max-w); margin: 0 auto;
+  padding: var(--sp-12) var(--sp-6) var(--sp-10);
   width: 100%;
 }
-#hero-content .kicker { margin-bottom: 12px; font-size: 12px; }
+#hero-content .kicker { margin-bottom: var(--sp-3); font-size: 12px; }
 #hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(28px, 4vw, 52px);
+  font-family: var(--f-serif);
+  font-size: clamp(26px, 4vw, 50px);
   font-weight: 900; color: #fff;
-  line-height: 1.1; max-width: 760px;
-  margin-bottom: 16px;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  line-height: 1.1; max-width: 740px;
+  margin-bottom: var(--sp-4);
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
 }
 #hero-excerpt {
-  color: var(--text-light); font-size: 17px; max-width: 600px;
-  margin-bottom: 28px; line-height: 1.6;
+  color: rgba(255,255,255,0.78); font-size: 16px;
+  max-width: 580px; margin-bottom: var(--sp-6); line-height: 1.6;
 }
-.hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.hero-meta {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-bottom: var(--sp-6); flex-wrap: wrap;
+}
 .hero-author { display: flex; align-items: center; gap: 10px; }
 .author-avatar {
   width: 36px; height: 36px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--crimson);
-  background: var(--navy-soft); display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-serif); font-size: 14px; color: var(--text-muted); overflow: hidden;
+  border: 2px solid var(--c-accent);
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-serif); font-size: 14px;
+  color: rgba(255,255,255,0.7); overflow: hidden; flex-shrink: 0;
 }
 .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.author-name { font-size: 13px; font-weight: 600; color: #fff; }
-.author-date { font-size: 12px; color: var(--text-muted); }
-.read-time { font-family: var(--font-cond); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+.author-name  { font-size: 13px; font-weight: 600; color: #fff; }
+.author-date  { font-size: 12px; color: rgba(255,255,255,0.55); }
+.read-badge {
+  font-family: var(--f-cond); font-size: 11px;
+  color: rgba(255,255,255,0.5); letter-spacing: 1px;
+}
 
-/* ─── BREAKING TICKER ─── */
-#breaking-bar {
-  background: var(--crimson); padding: 8px 0; overflow: hidden;
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════ */
+#main-content { max-width: var(--max-w); margin: 0 auto; padding: var(--sp-10) var(--sp-6); }
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--sp-12);
 }
-.breaking-inner { display: flex; align-items: center; gap: 0; }
-.breaking-label {
-  background: #fff; color: var(--crimson);
-  font-family: var(--font-cond); font-size: 10px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  padding: 2px 12px; flex-shrink: 0; margin-right: 20px;
-  border-radius: 2px;
-}
-.ticker-wrap { overflow: hidden; flex: 1; }
-.ticker-track {
-  display: flex; gap: 60px;
-  animation: ticker 30s linear infinite;
-  white-space: nowrap;
-}
-.ticker-track:hover { animation-play-state: paused; }
-.ticker-item { font-family: var(--font-cond); font-size: 12px; letter-spacing: 1px; color: #fff; flex-shrink: 0; }
-@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* ─── MAIN LAYOUT ─── */
-#main-content { max-width: 1200px; margin: 0 auto; padding: 50px 24px; }
-.layout-grid { display: grid; grid-template-columns: 1fr 320px; gap: 50px; }
-.articles-section h2 {
-  font-family: var(--font-cond); font-size: 13px; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--text-muted);
-  border-bottom: 2px solid var(--border-mid); padding-bottom: 14px; margin-bottom: 28px;
+.section-heading {
+  font-family: var(--f-cond); font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--c-text-muted);
+  border-bottom: 2px solid var(--c-border-md);
+  padding-bottom: 12px; margin-bottom: var(--sp-6);
   display: flex; align-items: center; gap: 10px;
 }
-.articles-section h2::before { content: ''; width: 3px; height: 16px; background: var(--crimson); display: block; }
+.section-heading::before {
+  content: ''; width: 3px; height: 14px;
+  background: var(--c-accent); display: block; border-radius: 2px;
+  flex-shrink: 0;
+}
 
-/* ─── ARTICLE CARDS ─── */
-.articles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+/* ═══════════════════════════════════════════
+   ARTICLE CARDS
+═══════════════════════════════════════════ */
+.articles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-6);
+}
 .article-card {
-  background: #fff;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  transition: all .3s; cursor: pointer;
-  box-shadow: var(--shadow-card);
+  background: var(--c-surface);
+  border-radius: var(--r-lg); overflow: hidden;
+  border: 1px solid var(--c-border);
+  transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+  cursor: pointer; box-shadow: var(--sh-sm);
 }
 .article-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--sh-lg);
   border-color: #d1d5db;
 }
-.card-image {
+.card-img {
   width: 100%; aspect-ratio: 16/9;
-  object-fit: cover; background: var(--navy-soft);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 40px; overflow: hidden; position: relative;
+  background: var(--c-bg-mid);
+  display: flex; align-items: center;
+  justify-content: center; overflow: hidden; position: relative;
 }
-.card-image img { width: 100%; height: 100%; object-fit: cover; }
-.card-image .placeholder-icon { font-size: 40px; opacity: .3; }
-.card-body { padding: 20px; }
-.card-body .category-badge { margin-bottom: 10px; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img .placeholder-icon { font-size: 40px; opacity: .2; }
+.card-body { padding: var(--sp-5); }
+.card-body .cat-badge { margin-bottom: 10px; }
 .card-title {
-  font-family: var(--font-serif); font-size: 17px; font-weight: 700;
-  color: #111318; line-height: 1.25; margin-bottom: 10px;
-  transition: color .2s;
+  font-family: var(--f-serif); font-size: 17px; font-weight: 700;
+  color: var(--c-text); line-height: 1.25; margin-bottom: 10px;
+  transition: color var(--t-fast);
 }
-.article-card:hover .card-title { color: var(--crimson); }
-.card-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
-.card-author { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 7px; }
-.card-author img, .card-author .mini-avatar {
-  width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
-  background: var(--navy-soft); font-size: 10px; display: flex; align-items: center;
-  justify-content: center; flex-shrink: 0; overflow: hidden;
+.article-card:hover .card-title { color: var(--c-accent); }
+.card-excerpt {
+  font-size: 13px; color: var(--c-text-muted); line-height: 1.55;
+  margin-bottom: var(--sp-4);
+  display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden;
 }
-.card-author img { display: block; }
-.card-date { font-size: 11px; color: var(--text-muted); font-family: var(--font-cond); letter-spacing: 1px; }
-
-/* ─── ARTICLE CARD FEATURED (wide) ─── */
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid var(--c-border);
+  gap: var(--sp-2);
+}
+.card-author {
+  font-size: 12px; color: var(--c-text-muted);
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+}
+.card-author .mini-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c-bg-mid); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 10px; flex-shrink: 0; overflow: hidden;
+}
+.card-author .mini-av img { width: 100%; height: 100%; object-fit: cover; }
+.card-author span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-date {
+  font-size: 11px; color: var(--c-text-muted);
+  font-family: var(--f-cond); letter-spacing: 1px;
+  white-space: nowrap; flex-shrink: 0;
+}
+/* Featured card */
 .article-card.featured {
-  grid-column: 1 / -1; display: grid; grid-template-columns: 400px 1fr;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
 }
-.article-card.featured .card-image { aspect-ratio: auto; min-height: 220px; }
+.article-card.featured .card-img { aspect-ratio: auto; min-height: 220px; }
 .article-card.featured .card-title { font-size: 22px; }
 
-/* ─── LOAD MORE ─── */
-#load-more-btn { display: block; margin: 36px auto 0; }
+/* Load more */
+#load-more-btn { display: block; margin: var(--sp-8) auto 0; }
 
-/* ─── SIDEBAR ─── */
-.sidebar { display: flex; flex-direction: column; gap: 32px; }
-.sidebar-widget { }
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+.sidebar { display: flex; flex-direction: column; gap: var(--sp-8); }
 .widget-title {
-  font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--crimson);
-  padding-bottom: 12px; margin-bottom: 18px;
-  border-bottom: 1px solid var(--border-mid);
+  font-family: var(--f-cond); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--c-accent);
+  padding-bottom: 10px; margin-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--c-border-md);
 }
 /* Most Read */
-.most-read-list { display: flex; flex-direction: column; gap: 16px; }
+.most-read-list { display: flex; flex-direction: column; gap: var(--sp-4); }
 .most-read-item { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
 .most-read-num {
-  font-family: var(--font-serif); font-size: 28px; font-weight: 900;
+  font-family: var(--f-serif); font-size: 28px; font-weight: 900;
   color: #d1d5db; line-height: 1; flex-shrink: 0; min-width: 28px;
-  transition: color .2s;
+  transition: color var(--t-fast);
 }
-.most-read-item:hover .most-read-num { color: var(--crimson); }
-.most-read-title { font-size: 13px; font-weight: 600; color: #1a1d23; line-height: 1.35; transition: color .2s; }
-.most-read-item:hover .most-read-title { color: var(--crimson); }
-.most-read-cat { font-size: 10px; color: var(--text-muted); margin-top: 3px; font-family: var(--font-cond); letter-spacing: 1px; text-transform: uppercase; }
-/* Categories */
-.categories-list { display: flex; flex-direction: column; gap: 8px; }
+.most-read-item:hover .most-read-num { color: var(--c-accent); }
+.most-read-title {
+  font-size: 13px; font-weight: 600; color: var(--c-text);
+  line-height: 1.35; transition: color var(--t-fast);
+}
+.most-read-item:hover .most-read-title { color: var(--c-accent); }
+.most-read-cat {
+  font-size: 10px; color: var(--c-text-muted);
+  margin-top: 3px; font-family: var(--f-cond);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+/* Categories widget */
+.categories-list { display: flex; flex-direction: column; gap: var(--sp-2); }
 .cat-item {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px; background: #fff; border-radius: var(--r-sm);
-  border: 1px solid var(--border); cursor: pointer; transition: all .2s;
+  padding: 10px 14px; background: var(--c-surface);
+  border-radius: var(--r-sm); border: 1px solid var(--c-border);
+  cursor: pointer; transition: all var(--t-fast);
 }
-.cat-item:hover { border-color: var(--crimson); background: #fef2f2; }
+.cat-item:hover { border-color: var(--c-accent); background: var(--c-accent-lt); }
 .cat-name { font-size: 13px; font-weight: 600; }
-.cat-count { font-family: var(--font-cond); font-size: 10px; color: var(--text-muted); background: var(--navy-soft); padding: 2px 8px; border-radius: 20px; }
+.cat-count {
+  font-family: var(--f-cond); font-size: 10px;
+  color: var(--c-text-muted); background: var(--c-bg-mid);
+  padding: 2px 8px; border-radius: 20px;
+}
 /* Newsletter */
 .newsletter-box {
-  background: #fff;
-  border: 1px solid var(--border); border-radius: var(--r-lg);
-  padding: 24px; text-align: center;
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-lg); padding: var(--sp-6); text-align: center;
 }
-.newsletter-box .icon { font-size: 32px; margin-bottom: 12px; }
-.newsletter-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
-.newsletter-form { display: flex; flex-direction: column; gap: 10px; }
-.newsletter-form input { text-align: center; }
+.newsletter-box .nl-icon { font-size: 30px; margin-bottom: 10px; }
+.newsletter-box p {
+  font-size: 13px; color: var(--c-text-muted);
+  margin-bottom: var(--sp-4); line-height: 1.5;
+}
+.newsletter-form { display: flex; flex-direction: column; gap: var(--sp-2); }
 
-/* ─── ARTICLE PAGE ─── */
-#article-page { display: none; }
-#article-page.active { display: block; }
-.article-hero {
-  width: 100%; height: 420px; object-fit: cover;
-  background: var(--navy-card); display: flex; align-items: center; justify-content: center;
-  font-size: 60px; opacity: .4; overflow: hidden; position: relative;
+/* ═══════════════════════════════════════════
+   ARTICLE PAGE
+═══════════════════════════════════════════ */
+.article-hero-wrap {
+  width: 100%; height: 420px; overflow: hidden;
+  background: var(--c-text); position: relative;
 }
-.article-hero img { width: 100%; height: 100%; object-fit: cover; }
-#article-inner { max-width: 760px; margin: 0 auto; padding: 50px 24px; }
-.article-header { margin-bottom: 36px; }
+.article-hero-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.article-hero-placeholder {
+  width: 100%; height: 100%; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 60px; opacity: .1;
+}
+#article-inner { max-width: 760px; margin: 0 auto; padding: var(--sp-10) var(--sp-6); }
+.back-btn {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  color: var(--c-text-muted); font-size: 13px;
+  font-family: var(--f-cond); letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer;
+  padding: 10px 0; transition: color var(--t-fast);
+  border: none; background: none; margin-bottom: var(--sp-5);
+}
+.back-btn:hover { color: var(--c-accent); }
+.article-header { margin-bottom: var(--sp-8); }
 .article-header .kicker { margin-bottom: 14px; }
 .article-main-title {
-  font-family: var(--font-serif); font-size: clamp(26px, 4vw, 46px);
-  font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 20px;
+  font-family: var(--f-serif);
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 900; color: var(--c-text);
+  line-height: 1.1; margin-bottom: var(--sp-5);
 }
 .article-excerpt-lead {
-  font-size: 19px; color: var(--text-light); line-height: 1.6;
-  border-left: 3px solid var(--crimson); padding-left: 20px;
-  margin-bottom: 24px; font-style: italic;
+  font-size: 18px; color: var(--c-text-2); line-height: 1.6;
+  border-left: 3px solid var(--c-accent);
+  padding-left: var(--sp-5); margin-bottom: var(--sp-6);
+  font-style: italic;
 }
 .article-meta-bar {
-  display: flex; align-items: center; gap: 20px;
-  padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  margin-bottom: 36px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  margin-bottom: var(--sp-8); flex-wrap: wrap;
 }
 .article-author-info { display: flex; align-items: center; gap: 12px; }
-.article-author-info .author-avatar { width: 44px; height: 44px; }
-.author-details .name { font-size: 14px; font-weight: 700; color: #fff; }
-.author-details .date { font-size: 12px; color: var(--text-muted); }
-.article-body { font-size: 17px; line-height: 1.8; color: #374151; }
+.article-author-info .author-avatar {
+  width: 44px; height: 44px;
+  border-color: var(--c-border-md);
+  background: var(--c-bg-mid); color: var(--c-text-muted);
+}
+.author-details .name { font-size: 14px; font-weight: 700; color: var(--c-text); }
+.author-details .date { font-size: 12px; color: var(--c-text-muted); }
+.read-time-badge {
+  font-family: var(--f-cond); font-size: 11px;
+  color: var(--c-text-muted); letter-spacing: 1px; margin-left: auto;
+}
+/* Article body */
+.article-body {
+  font-size: 17px; line-height: 1.8; color: var(--c-text-2);
+}
 .article-body p { margin-bottom: 22px; }
 .article-body h3 {
-  font-family: var(--font-serif); font-size: 24px;
-  color: #111318; margin: 36px 0 16px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  font-family: var(--f-serif); font-size: 24px;
+  color: var(--c-text); margin: 36px 0 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--c-border);
 }
 .article-body blockquote {
-  border-left: 4px solid var(--crimson); margin: 32px 0;
-  padding: 16px 24px; background: #fef2f2; border-radius: 0 var(--r-md) var(--r-md) 0;
-  font-size: 18px; font-style: italic; color: #1a1d23; line-height: 1.6;
+  border-left: 4px solid var(--c-accent); margin: 32px 0;
+  padding: 16px var(--sp-6); background: var(--c-accent-lt);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: 18px; font-style: italic;
+  color: var(--c-text); line-height: 1.6;
 }
-.article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+/* Tags */
+.article-tags {
+  display: flex; gap: var(--sp-2); flex-wrap: wrap;
+  margin-top: var(--sp-8); padding-top: var(--sp-6);
+  border-top: 1px solid var(--c-border);
+}
 .tag-pill {
-  font-size: 11px; font-family: var(--font-cond); letter-spacing: 1px; text-transform: uppercase;
-  padding: 4px 12px; background: var(--navy-soft); border: 1px solid var(--border-mid);
-  border-radius: 20px; color: var(--text-muted); cursor: pointer; transition: all .2s;
+  font-size: 11px; font-family: var(--f-cond);
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 12px;
+  background: var(--c-bg-mid); border: 1px solid var(--c-border-md);
+  border-radius: 20px; color: var(--c-text-muted);
+  cursor: pointer; transition: all var(--t-fast);
 }
-.tag-pill:hover { border-color: var(--crimson); color: var(--crimson); }
-#related-articles { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
-#related-articles h2 { font-family: var(--font-cond); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--border-mid); padding-bottom: 14px; margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
-#related-articles h2::before { content: ''; width: 3px; height: 16px; background: var(--crimson); display: block; }
-.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tag-pill:hover { border-color: var(--c-accent); color: var(--c-accent); }
+/* Related */
+#related-articles { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--sp-6) var(--sp-12); }
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); }
 
-/* ─── CATEGORY PAGE ─── */
-#category-page { display: none; }
-#category-page.active { display: block; }
+/* ═══════════════════════════════════════════
+   CATEGORY PAGE
+═══════════════════════════════════════════ */
 .cat-page-header {
-  background: linear-gradient(to right, var(--navy-mid), var(--navy));
-  border-bottom: 3px solid var(--crimson);
-  padding: 50px 0 40px;
+  background: linear-gradient(135deg, #1a2035 0%, #0d111e 100%);
+  border-bottom: 3px solid var(--c-accent);
+  padding: var(--sp-10) 0 var(--sp-8);
 }
+.cat-page-header .kicker { margin-bottom: var(--sp-2); }
 .cat-page-header h1 {
-  font-family: var(--font-serif); font-size: 42px; font-weight: 900;
-  color: #fff; margin-bottom: 8px;
+  font-family: var(--f-serif); font-size: 42px;
+  font-weight: 900; color: #fff; margin-bottom: var(--sp-2);
 }
-.cat-page-header p { color: var(--text-muted); font-size: 15px; }
+.cat-page-header p { color: rgba(255,255,255,0.55); font-size: 15px; }
 
-/* ─── SEARCH PAGE ─── */
-#search-page { display: none; }
-#search-page.active { display: block; }
-.search-header { padding: 50px 0 30px; }
-.search-header h1 { font-family: var(--font-serif); font-size: 32px; margin-bottom: 8px; }
+/* ═══════════════════════════════════════════
+   SEARCH PAGE
+═══════════════════════════════════════════ */
+.search-header { padding: var(--sp-10) 0 var(--sp-6); }
+.search-header h1 { font-family: var(--f-serif); font-size: 30px; margin-bottom: var(--sp-2); }
 
-/* ─── FOOTER ─── */
+/* ═══════════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════════ */
+.empty-state { text-align: center; padding: 80px 20px; }
+.empty-state .icon { font-size: 48px; opacity: .25; margin-bottom: var(--sp-4); }
+.empty-state h3 { font-family: var(--f-serif); font-size: 22px; color: var(--c-text); margin-bottom: var(--sp-2); }
+.empty-state p { color: var(--c-text-muted); font-size: 14px; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
 #site-footer {
-  background: #1a1d23;
-  border-top: 1px solid var(--border);
-  padding: 56px 0 0;
-  margin-top: 60px;
+  background: #13161e;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: var(--sp-12) 0 0; margin-top: var(--sp-12);
 }
-.footer-brand .site-name-footer {
-  font-family: var(--font-serif); font-size: 24px; font-weight: 900;
-  color: #fff; margin-bottom: 12px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--sp-10); padding-bottom: var(--sp-10);
 }
-.footer-brand p { font-size: 13px; color: #9ca3af; line-height: 1.6; margin-bottom: 20px; }
-.social-links { display: flex; gap: 10px; }
+.footer-brand .site-name-f {
+  font-family: var(--f-serif); font-size: 22px;
+  font-weight: 900; color: #fff; margin-bottom: 10px;
+}
+.footer-brand p { font-size: 13px; color: #9ca3af; line-height: 1.6; margin-bottom: var(--sp-5); }
+.social-links { display: flex; gap: var(--sp-2); }
 .social-btn {
-  width: 36px; height: 36px; border-radius: var(--r-sm);
-  background: #2d3140; border: 1px solid rgba(255,255,255,0.1);
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
   display: flex; align-items: center; justify-content: center;
-  font-size: 14px; color: #9ca3af; transition: all .2s;
+  font-size: 13px; color: #9ca3af; transition: all var(--t-fast); cursor: pointer;
 }
-.social-btn:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; }
-.footer-col h4 { font-family: var(--font-cond); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; }
+.social-btn:hover { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+.footer-col h4 {
+  font-family: var(--f-cond); font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--c-accent); margin-bottom: var(--sp-4);
+}
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-col ul li a { font-size: 13px; color: #9ca3af; transition: color .2s; }
+.footer-col ul li a { font-size: 13px; color: #9ca3af; transition: color var(--t-fast); }
 .footer-col ul li a:hover { color: #fff; }
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.08); padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: var(--sp-4) 0;
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: #6b7280;
+  font-size: 12px; color: #6b7280; gap: var(--sp-4); flex-wrap: wrap;
 }
-.footer-bottom a { color: #6b7280; transition: color .2s; }
-.footer-bottom a:hover { color: var(--crimson); }
+.footer-bottom a { color: #6b7280; transition: color var(--t-fast); }
+.footer-bottom a:hover { color: var(--c-accent); }
 
-/* ═══════════════════════════════════════
-   SPRINT 5 — ADMIN PANEL
-═══════════════════════════════════════ */
-
-/* ─── OVERLAY / MODAL ─── */
+/* ═══════════════════════════════════════════
+   MODALS / OVERLAYS
+═══════════════════════════════════════════ */
 .overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 2000; display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(6px); opacity: 0; pointer-events: none;
-  transition: opacity .3s;
+  transition: opacity var(--t-med);
 }
 .overlay.open { opacity: 1; pointer-events: all; }
 .modal {
-  background: #fff; border: 1px solid var(--border-mid);
-  border-radius: var(--r-lg); padding: 40px; max-width: 440px; width: 100%;
-  transform: translateY(20px); transition: transform .3s;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  background: var(--c-surface); border: 1px solid var(--c-border-md);
+  border-radius: var(--r-xl); padding: var(--sp-10); max-width: 440px; width: 100%;
+  transform: translateY(20px) scale(0.97);
+  transition: transform var(--t-med);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin: var(--sp-4);
 }
-.overlay.open .modal { transform: translateY(0); }
-.modal h2 { font-family: var(--font-serif); font-size: 28px; margin-bottom: 6px; color: #111318; }
-.modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
-.form-group { margin-bottom: 20px; }
-.form-group label { display: block; font-size: 12px; font-family: var(--font-cond); letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-.modal .btn { width: 100%; justify-content: center; margin-top: 8px; padding: 14px; font-size: 14px; }
+.overlay.open .modal { transform: translateY(0) scale(1); }
+.modal h2 { font-family: var(--f-serif); font-size: 26px; margin-bottom: 6px; color: var(--c-text); }
+.modal > p { color: var(--c-text-muted); font-size: 14px; margin-bottom: var(--sp-6); }
+.modal .btn { width: 100%; justify-content: center; margin-top: var(--sp-2); padding: 14px; font-size: 14px; }
+.confirm-btns { display: flex; gap: var(--sp-3); margin-top: var(--sp-6); }
+.confirm-btns .btn { flex: 1; }
 
-/* ─── ADMIN PANEL ─── */
+/* ═══════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════ */
 #admin-panel {
   position: fixed; inset: 0; background: #f0f2f5;
-  z-index: 980; display: none; overflow: hidden;
+  z-index: 1000; display: none; overflow: hidden;
+  flex-direction: column;
 }
 #admin-panel.open { display: flex; }
-.admin-sidebar {
-  width: 240px; background: #1a1d23;
-  border-right: 1px solid rgba(255,255,255,0.06);
-  display: flex; flex-direction: column;
-  flex-shrink: 0; padding: 0;
+
+/* Admin Mobile Header */
+#admin-mobile-header {
+  display: none;
+  align-items: center; justify-content: space-between;
+  background: #1a1d23; padding: 14px var(--sp-4);
+  gap: var(--sp-3); flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.admin-sidebar-logo {
-  padding: 22px 22px; border-bottom: 1px solid rgba(255,255,255,0.06);
+.admin-mobile-logo {
   display: flex; align-items: center; gap: 10px;
 }
-.admin-sidebar-logo .admin-logo-icon {
-  width: 32px; height: 32px; background: var(--crimson); border-radius: 6px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-serif); font-size: 16px; font-weight: 900; color: #fff;
+.admin-mobile-logo .aml-icon {
+  width: 30px; height: 30px; background: var(--c-accent);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-serif); font-size: 15px; font-weight: 900; color: #fff;
+}
+.admin-mobile-logo span {
+  font-family: var(--f-cond); font-size: 13px;
+  letter-spacing: 1px; text-transform: uppercase; color: #d1d5db;
+}
+#admin-menu-toggle {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--r-sm); color: #d1d5db; font-size: 18px;
+  padding: 8px 10px; cursor: pointer; transition: all var(--t-fast);
+  flex-shrink: 0;
+}
+#admin-menu-toggle:hover { background: var(--c-accent); border-color: var(--c-accent); }
+
+/* Admin body */
+.admin-body { display: flex; flex: 1; overflow: hidden; }
+
+/* Admin Sidebar */
+.admin-sidebar {
+  width: var(--admin-sidebar-w);
+  background: #1a1d23;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-direction: column; flex-shrink: 0;
+  transition: transform var(--t-slow);
+  overflow-y: auto; overflow-x: hidden;
+}
+/* Sidebar overlay (mobile) */
+#admin-sidebar-overlay {
+  display: none; position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 10;
+  backdrop-filter: blur(2px);
+}
+.admin-sidebar-logo {
+  padding: 20px 22px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.admin-logo-icon {
+  width: 30px; height: 30px; background: var(--c-accent);
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-serif); font-size: 15px; font-weight: 900; color: #fff;
 }
 .admin-sidebar-logo span {
-  font-family: var(--font-cond); font-size: 13px; letter-spacing: 1px;
-  text-transform: uppercase; color: #d1d5db;
+  font-family: var(--f-cond); font-size: 12px;
+  letter-spacing: 1px; text-transform: uppercase; color: #d1d5db;
 }
-.admin-nav { flex: 1; padding: 14px 0; overflow-y: auto; }
+.admin-nav { flex: 1; padding: 12px 0; }
 .admin-nav-section {
-  font-family: var(--font-cond); font-size: 9px; letter-spacing: 3px;
-  text-transform: uppercase; color: #6b7280;
-  padding: 14px 22px 6px;
+  font-family: var(--f-cond); font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: #6b7280; padding: 14px 22px 6px;
 }
 .admin-nav-item {
   display: flex; align-items: center; gap: 12px;
   padding: 11px 22px; cursor: pointer;
-  transition: all .2s; font-size: 13px; color: #9ca3af;
-  font-weight: 600; border-left: 3px solid transparent;
+  transition: all var(--t-fast); font-size: 13px;
+  color: #9ca3af; font-weight: 600;
+  border-left: 3px solid transparent;
+  border: none; background: none; width: 100%; text-align: left;
 }
 .admin-nav-item:hover { background: rgba(255,255,255,0.05); color: #e5e7eb; }
-.admin-nav-item.active { color: var(--crimson); background: rgba(192,39,45,0.1); border-left-color: var(--crimson); }
+.admin-nav-item.active {
+  color: var(--c-accent); background: rgba(192,39,45,0.1);
+  border-left: 3px solid var(--c-accent);
+}
 .admin-nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
 .admin-sidebar-footer {
-  padding: 18px 22px; border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 22px; border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0;
 }
-.admin-main { flex: 1; overflow-y: auto; background: #f0f2f5; }
+.admin-sidebar-footer .btn {
+  width: 100%; justify-content: center;
+  background: rgba(255,255,255,0.06); color: #9ca3af;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.admin-sidebar-footer .btn:hover { background: var(--c-accent-dk); border-color: var(--c-accent); color: #fff; }
+
+/* Admin Main */
+.admin-main { flex: 1; overflow-y: auto; background: #f0f2f5; position: relative; }
 .admin-topbar {
   position: sticky; top: 0; z-index: 10;
-  background: #fff; border-bottom: 1px solid var(--border);
-  padding: 0 28px; height: 60px; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  background: var(--c-surface); border-bottom: 1px solid var(--c-border);
+  padding: 0 var(--sp-6); height: 60px;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-4);
+  box-shadow: var(--sh-sm);
 }
-.admin-topbar h1 { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: #111318; }
-.admin-content { padding: 32px 28px; }
+.admin-topbar h1 {
+  font-family: var(--f-serif); font-size: 20px;
+  font-weight: 700; color: var(--c-text);
+}
+.admin-content { padding: var(--sp-6); }
 
-/* ─── ADMIN TABS ─── */
+/* Admin tabs */
 .admin-tab { display: none; }
 .admin-tab.active { display: block; }
 
-/* ─── DASHBOARD STATS ─── */
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 36px; }
+/* Stats grid */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: var(--sp-8); }
 .stat-card {
-  background: #fff; border: 1px solid var(--border);
-  border-radius: var(--r-lg); padding: 22px 24px;
-  box-shadow: var(--shadow-card);
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-6);
+  box-shadow: var(--sh-sm);
 }
-.stat-icon { font-size: 28px; margin-bottom: 10px; }
-.stat-value { font-family: var(--font-serif); font-size: 36px; font-weight: 900; color: #111318; line-height: 1; margin-bottom: 4px; }
-.stat-label { font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.stat-icon { font-size: 26px; margin-bottom: var(--sp-3); }
+.stat-value {
+  font-family: var(--f-serif); font-size: 34px;
+  font-weight: 900; color: var(--c-text);
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--f-cond); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-text-muted);
+}
 
-/* ─── ADMIN TABLE ─── */
-.admin-table-wrap { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+/* Admin table */
+.admin-table-wrap {
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-sm);
+}
 .admin-table-header {
-  padding: 18px 22px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 14px;
+  padding: 16px 20px; border-bottom: 1px solid var(--c-border);
+  display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-3);
 }
-.admin-table-header h3 { font-family: var(--font-cond); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
-.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table-header h3 {
+  font-family: var(--f-cond); font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-text-muted);
+}
+/* Mobile scroll wrapper for tables */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-table { width: 100%; border-collapse: collapse; min-width: 560px; }
 .admin-table th {
-  text-align: left; padding: 13px 18px;
-  font-family: var(--font-cond); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--text-muted); border-bottom: 1px solid var(--border);
-  background: #f9fafb; white-space: nowrap;
+  text-align: left; padding: 12px 16px;
+  font-family: var(--f-cond); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--c-text-muted); border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface-2); white-space: nowrap;
 }
-.admin-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; color: #374151; }
+.admin-table td {
+  padding: 13px 16px; border-bottom: 1px solid var(--c-border);
+  font-size: 13px; vertical-align: middle; color: var(--c-text-2);
+}
 .admin-table tr:last-child td { border-bottom: none; }
-.admin-table tr:hover td { background: #f9fafb; }
+.admin-table tr:hover td { background: var(--c-surface-2); }
 .status-badge {
-  display: inline-block; padding: 2px 10px;
-  border-radius: 20px; font-size: 10px; font-family: var(--font-cond);
-  letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
+  display: inline-block; padding: 3px 10px;
+  border-radius: 20px; font-size: 10px;
+  font-family: var(--f-cond); letter-spacing: 1px;
+  text-transform: uppercase; font-weight: 700; white-space: nowrap;
 }
-.status-published { background: rgba(26,122,78,0.25); color: #4ade80; }
-.status-draft { background: rgba(100,100,130,0.2); color: var(--text-muted); }
-.actions-cell { display: flex; gap: 6px; align-items: center; }
+.status-published { background: rgba(26,122,78,0.15); color: #1a7a4e; }
+.status-draft { background: rgba(107,114,128,0.15); color: var(--c-text-muted); }
+.actions-cell { display: flex; gap: 4px; align-items: center; }
 
-/* ─── ARTICLE FORM ─── */
-.article-form-grid { display: grid; grid-template-columns: 1fr 320px; gap: 28px; }
+/* Article form */
+.article-form-grid { display: grid; grid-template-columns: 1fr 300px; gap: var(--sp-6); }
 .form-card {
-  background: #fff; border: 1px solid var(--border);
-  border-radius: var(--r-lg); padding: 24px; margin-bottom: 20px;
-  box-shadow: var(--shadow-card);
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-lg); padding: var(--sp-6); margin-bottom: var(--sp-5);
+  box-shadow: var(--sh-sm);
 }
 .form-card h3 {
-  font-family: var(--font-cond); font-size: 11px; letter-spacing: 2.5px;
-  text-transform: uppercase; color: var(--text-muted);
-  margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  font-family: var(--f-cond); font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--c-text-muted);
+  margin-bottom: var(--sp-4); padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-border);
 }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-textarea.body-editor {
-  height: 300px; resize: vertical;
-  font-family: var(--font-sans); line-height: 1.7;
-}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+textarea.body-editor { height: 280px; resize: vertical; font-family: var(--f-sans); line-height: 1.7; }
+
+/* Image upload zone */
 .image-upload-zone {
   border: 2px dashed #d1d5db; border-radius: var(--r-md);
-  padding: 24px; text-align: center; cursor: pointer;
-  transition: all .2s; background: #f9fafb;
+  padding: var(--sp-6); text-align: center;
+  cursor: pointer; transition: all var(--t-fast); background: var(--c-surface-2);
 }
-.image-upload-zone:hover { border-color: var(--crimson); background: #fef2f2; }
+.image-upload-zone:hover { border-color: var(--c-accent); background: var(--c-accent-lt); }
 .image-upload-zone input[type="file"] { display: none; }
-.upload-preview { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r-sm); margin-bottom: 12px; display: none; }
-.upload-preview.visible { display: block; }
-.upload-icon { font-size: 28px; margin-bottom: 8px; opacity: .5; }
-.upload-text { font-size: 12px; color: var(--text-muted); }
-
-/* ─── SETTINGS TAB ─── */
-.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.color-preview {
-  width: 36px; height: 36px; border-radius: var(--r-sm);
-  border: 1px solid var(--border-mid); flex-shrink: 0;
-  display: inline-block; vertical-align: middle;
+.upload-preview {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover;
+  border-radius: var(--r-sm); margin-bottom: 10px; display: none;
 }
+.upload-preview.visible { display: block; }
+.upload-icon { font-size: 26px; margin-bottom: var(--sp-2); opacity: .4; }
+.upload-text { font-size: 12px; color: var(--c-text-muted); }
 
-/* ─── AUTHOR CARDS GRID ─── */
-.authors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* Settings */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+
+/* Authors grid */
+.authors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); }
 .author-card {
-  background: var(--navy-card); border: 1px solid var(--border);
-  border-radius: var(--r-lg); padding: 22px; text-align: center;
-  position: relative;
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-lg); padding: var(--sp-5); text-align: center;
+  box-shadow: var(--sh-sm);
 }
 .author-card-photo {
-  width: 70px; height: 70px; border-radius: 50%; object-fit: cover;
-  margin: 0 auto 12px; background: var(--navy-soft);
-  border: 3px solid var(--border-mid); font-size: 28px;
-  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  width: 68px; height: 68px; border-radius: 50%;
+  margin: 0 auto 12px; background: var(--c-bg-mid);
+  border: 3px solid var(--c-border-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; overflow: hidden;
 }
 .author-card-photo img { width: 100%; height: 100%; object-fit: cover; }
-.author-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-.author-card p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
-.author-actions { display: flex; gap: 8px; justify-content: center; }
+.author-card h3 { font-size: 15px; font-weight: 700; color: var(--c-text); margin-bottom: 4px; }
+.author-card p { font-size: 12px; color: var(--c-text-muted); margin-bottom: var(--sp-4); line-height: 1.5; }
+.author-actions { display: flex; gap: var(--sp-2); justify-content: center; }
 
-/* ─── NOTIFICATIONS ─── */
+/* Toast */
 .toast {
-  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
-  background: var(--navy-soft); border: 1px solid var(--border-mid);
-  border-left: 4px solid var(--crimson);
-  padding: 14px 20px; border-radius: var(--r-md);
-  display: flex; align-items: center; gap: 12px;
-  font-size: 13px; color: var(--text-light);
-  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
-  transform: translateX(110%); transition: transform .3s;
-  max-width: 340px;
+  position: fixed; bottom: var(--sp-6); right: var(--sp-6); z-index: 9999;
+  background: var(--c-surface); border: 1px solid var(--c-border-md);
+  border-left: 4px solid var(--c-accent);
+  padding: 14px var(--sp-5); border-radius: var(--r-md);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--c-text);
+  box-shadow: var(--sh-lg);
+  transform: translateX(calc(100% + 40px)); transition: transform var(--t-slow);
+  max-width: 320px;
 }
 .toast.show { transform: translateX(0); }
-.toast.success { border-left-color: #4ade80; }
-.toast.error { border-left-color: var(--crimson); }
+.toast.success { border-left-color: #1a7a4e; }
+.toast.error { border-left-color: var(--c-accent); }
 
-/* ─── CONFIRM MODAL ─── */
-#confirm-modal .modal { max-width: 380px; }
-#confirm-modal .modal h2 { font-size: 22px; }
-.confirm-btns { display: flex; gap: 12px; margin-top: 24px; }
-.confirm-btns .btn { flex: 1; justify-content: center; }
-
-/* ─── LOADING ─── */
+/* Loading */
 .loading-spinner {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 3px solid var(--border-mid); border-top-color: var(--crimson);
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid var(--c-border-md); border-top-color: var(--c-accent);
   animation: spin .8s linear infinite; margin: 60px auto;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ─── EMPTY STATE ─── */
-.empty-state { text-align: center; padding: 80px 20px; }
-.empty-state .icon { font-size: 48px; opacity: .3; margin-bottom: 16px; }
-.empty-state h3 { font-family: var(--font-serif); font-size: 22px; color: var(--text-light); margin-bottom: 8px; }
-.empty-state p { color: var(--text-muted); font-size: 14px; }
+/* Divider */
+hr.divider { border: none; border-top: 1px solid var(--c-border); margin: var(--sp-10) 0; }
 
-/* ─── BACK BUTTON ─── */
-.back-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--text-muted); font-size: 13px; font-family: var(--font-cond);
-  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
-  padding: 10px 0; transition: color .2s; border: none; background: none;
-}
-.back-btn:hover { color: var(--crimson); }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 900px) {
-  .layout-grid { grid-template-columns: 1fr; }
+/* ═══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 960px)
+═══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  #main-nav { display: none; }
+  #hamburger { display: flex; }
+  .layout-grid { grid-template-columns: 1fr; gap: var(--sp-8); }
   .articles-grid { grid-template-columns: 1fr; }
   .article-card.featured { grid-template-columns: 1fr; }
-  .article-card.featured .card-image { min-height: 200px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .article-card.featured .card-img { min-height: 200px; aspect-ratio: 16/9; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-8); }
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .article-form-grid { grid-template-columns: 1fr; }
-  #main-nav { display: none; }
-  .related-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr 1fr; }
   .authors-grid { grid-template-columns: 1fr 1fr; }
   .settings-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-  .header-inner { gap: 12px; }
-  #search-input { width: 130px; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .admin-sidebar { width: 200px; }
-  .authors-grid { grid-template-columns: 1fr; }
+
+  /* Admin sidebar becomes off-canvas drawer */
+  #admin-mobile-header { display: flex; }
+  #admin-panel { flex-direction: column; }
+  .admin-body { position: relative; }
+  .admin-sidebar {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    z-index: 20; transform: translateX(-100%);
+  }
+  .admin-sidebar.open { transform: translateX(0); }
+  #admin-sidebar-overlay { display: block; opacity: 0; pointer-events: none; transition: opacity var(--t-slow); }
+  #admin-sidebar-overlay.visible { opacity: 1; pointer-events: all; }
+  .admin-sidebar-logo { display: none; } /* shown in mobile header instead */
+  .admin-content { padding: var(--sp-4); }
+  .admin-topbar { padding: 0 var(--sp-4); }
 }
 
-/* ─── ANIMATIONS ─── */
+/* ═══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 600px)
+═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .header-inner { padding: 12px var(--sp-4); gap: var(--sp-2); }
+  #search-input { width: 120px; }
+  #topbar { display: none; } /* simplify on small screens */
+  #hero { min-height: 420px; }
+  #hero-content { padding: var(--sp-8) var(--sp-4) var(--sp-8); }
+  #main-content { padding: var(--sp-6) var(--sp-4); }
+  .footer-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .stat-card { padding: var(--sp-4); }
+  .stat-value { font-size: 28px; }
+  .related-grid { grid-template-columns: 1fr; }
+  .authors-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  #article-inner { padding: var(--sp-6) var(--sp-4); }
+  .article-hero-wrap { height: 260px; }
+  .article-main-title { font-size: 26px; }
+  .cat-page-header h1 { font-size: 30px; }
+  .modal { padding: var(--sp-6); }
+  .toast { left: var(--sp-4); right: var(--sp-4); max-width: none; }
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-up { animation: fadeUp .5s ease forwards; }
-.delay-1 { animation-delay: .1s; opacity: 0; }
-.delay-2 { animation-delay: .2s; opacity: 0; }
-.delay-3 { animation-delay: .3s; opacity: 0; }
-
-/* ─── DIVIDER ─── */
-.section-divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+.fade-up { animation: fadeUp .45s ease forwards; }
+.d1 { animation-delay: .05s; opacity: 0; }
+.d2 { animation-delay: .12s; opacity: 0; }
+.d3 { animation-delay: .20s; opacity: 0; }
 </style>
 </head>
 <body>
 
-<!-- ════════════ TOPBAR ════════════ -->
+<!-- ════════ TOPBAR ════════ -->
 <div id="topbar">
   <div class="container tb-inner">
     <span class="tb-date" id="current-date"></span>
     <div class="tb-links">
-      <a href="#" onclick="showPage('home')">Início</a>
-      <a href="#" onclick="showPage('about')">Sobre</a>
-      <a href="#" onclick="openAdmin()">Área Admin</a>
+      <a href="#" onclick="showPage('home');return false">Início</a>
+      <a href="#" onclick="showPage('about');return false">Sobre</a>
+      <a href="#" onclick="openAdmin();return false">Área Admin</a>
     </div>
   </div>
 </div>
 
-<!-- ════════════ HEADER ════════════ -->
-<header id="site-header">
+<!-- ════════ HEADER ════════ -->
+<header id="site-header" role="banner">
   <div class="header-inner">
-    <div id="logo-area" onclick="showPage('home')" style="cursor:pointer">
-      <div id="logo-icon">T</div>
-      <img id="logo-img" src="" alt="">
+    <div id="logo-area" onclick="showPage('home')" role="link" tabindex="0" aria-label="Página inicial">
+      <div id="logo-icon" aria-hidden="true">T</div>
+      <img id="logo-img" src="" alt="Logo">
       <div id="logo-text">
-        <div class="site-name-display" id="site-name-display">Tribuna Política</div>
-        <div class="site-slogan-display" id="site-slogan-display">Análise · Contexto · Verdade</div>
+        <div class="site-name-h" id="site-name-display">Tribuna Política</div>
+        <div class="site-slogan-h" id="site-slogan-display">Análise · Contexto · Verdade</div>
       </div>
     </div>
-    <nav id="main-nav">
-      <a href="#" onclick="showPage('home')" id="nav-home">Início</a>
-      <a href="#" onclick="filterCategory('Nacional')" id="nav-nacional">Nacional</a>
-      <a href="#" onclick="filterCategory('Internacional')" id="nav-internacional">Internacional</a>
-      <a href="#" onclick="filterCategory('Economia')" id="nav-economia">Economia</a>
-      <a href="#" onclick="filterCategory('Opinião')" id="nav-opiniao">Opinião</a>
-      <a href="#" onclick="showPage('about')" id="nav-sobre">Sobre</a>
+    <nav id="main-nav" aria-label="Navegação principal">
+      <a href="#" onclick="showPage('home');return false">Início</a>
+      <a href="#" onclick="filterCategory('Nacional');return false">Nacional</a>
+      <a href="#" onclick="filterCategory('Internacional');return false">Internacional</a>
+      <a href="#" onclick="filterCategory('Economia');return false">Economia</a>
+      <a href="#" onclick="filterCategory('Opinião');return false">Opinião</a>
+      <a href="#" onclick="showPage('about');return false">Sobre</a>
     </nav>
     <div class="header-right">
-      <div id="search-form">
-        <input id="search-input" type="text" placeholder="Buscar artigo..." onkeydown="if(event.key==='Enter') doSearch()">
-        <button id="search-btn" onclick="doSearch()">🔍</button>
-      </div>
-      <button id="admin-trigger" onclick="openAdmin()" title="Painel Admin">⚙️</button>
+      <form id="search-form" role="search" onsubmit="doSearch();return false">
+        <label class="sr-only" for="search-input">Buscar artigos</label>
+        <input id="search-input" type="search" placeholder="Buscar..." aria-label="Buscar artigos">
+        <button id="search-btn" type="submit" aria-label="Pesquisar">🔍</button>
+      </form>
+      <button id="admin-trigger" onclick="openAdmin()" title="Painel Admin" aria-label="Abrir painel admin">⚙️</button>
+      <button id="hamburger" onclick="openMobileNav()" aria-label="Menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
 
-<!-- ════════════ PAGES WRAPPER ════════════ -->
-<div id="pages">
+<!-- ════════ MOBILE NAV ════════ -->
+<div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <div class="mobile-nav-overlay" onclick="closeMobileNav()"></div>
+  <nav class="mobile-nav-drawer" aria-label="Menu mobile">
+    <div class="mobile-nav-logo">
+      <div id="logo-icon" style="width:32px;height:32px;font-size:16px;background:var(--c-accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--f-serif);font-weight:900;color:#fff;">T</div>
+      <div class="site-name-h" style="font-size:16px">Tribuna Política</div>
+      <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Fechar menu">✕</button>
+    </div>
+    <button class="mobile-nav-link" onclick="showPage('home');closeMobileNav()"><span class="mn-icon">🏠</span> Início</button>
+    <button class="mobile-nav-link" onclick="filterCategory('Nacional');closeMobileNav()"><span class="mn-icon">🇧🇷</span> Nacional</button>
+    <button class="mobile-nav-link" onclick="filterCategory('Internacional');closeMobileNav()"><span class="mn-icon">🌍</span> Internacional</button>
+    <button class="mobile-nav-link" onclick="filterCategory('Economia');closeMobileNav()"><span class="mn-icon">📈</span> Economia</button>
+    <button class="mobile-nav-link" onclick="filterCategory('Opinião');closeMobileNav()"><span class="mn-icon">✍️</span> Opinião</button>
+    <button class="mobile-nav-link" onclick="filterCategory('Segurança');closeMobileNav()"><span class="mn-icon">🛡️</span> Segurança</button>
+    <button class="mobile-nav-link" onclick="showPage('about');closeMobileNav()"><span class="mn-icon">ℹ️</span> Sobre</button>
+    <button class="mobile-nav-link" onclick="openAdmin();closeMobileNav()"><span class="mn-icon">⚙️</span> Admin</button>
+  </nav>
+</div>
 
-<!-- ════════════ HOME PAGE ════════════ -->
+<!-- ════════ PAGES ════════ -->
+<main id="pages">
+
+<!-- ── HOME ── -->
 <div id="home-page" class="page active">
-
-  <!-- Breaking bar -->
-  <div id="breaking-bar">
+  <div id="breaking-bar" role="marquee" aria-live="off">
     <div class="container breaking-inner">
-      <span class="breaking-label">Urgente</span>
+      <span class="breaking-label" aria-hidden="true">Urgente</span>
       <div class="ticker-wrap">
         <div class="ticker-track" id="ticker-track"></div>
       </div>
     </div>
   </div>
 
-  <!-- Hero -->
-  <div id="hero" onclick="openHeroArticle()">
-    <img id="hero-bg" src="" alt="">
+  <section id="hero" onclick="openHeroArticle()" role="article" aria-label="Artigo em destaque" tabindex="0" onkeydown="if(event.key==='Enter')openHeroArticle()">
+    <img id="hero-bg" src="" alt="" role="presentation">
     <div id="hero-content">
       <div class="kicker" id="hero-category">Nacional</div>
       <h1 id="hero-title">Carregando destaque...</h1>
       <p id="hero-excerpt"></p>
       <div class="hero-meta">
         <div class="hero-author">
-          <div class="author-avatar" id="hero-author-avatar">📰</div>
+          <div class="author-avatar" id="hero-author-avatar" aria-hidden="true">📰</div>
           <div>
             <div class="author-name" id="hero-author-name">—</div>
             <div class="author-date" id="hero-author-date">—</div>
           </div>
         </div>
-        <span class="read-time" id="hero-read-time">— min de leitura</span>
+        <span class="read-badge" id="hero-read-time">— min de leitura</span>
       </div>
-      <button class="btn btn-primary">Leia a Matéria →</button>
+      <button class="btn btn-primary" tabindex="-1" aria-hidden="true">Leia a Matéria →</button>
     </div>
-  </div>
+  </section>
 
-  <!-- Main Content -->
   <div id="main-content">
     <div class="layout-grid">
-      <!-- Articles -->
-      <div>
-        <div class="articles-section">
-          <h2><span>Últimas Notícias</span></h2>
-          <div class="articles-grid" id="articles-grid"></div>
-        </div>
-        <button class="btn btn-outline" id="load-more-btn" onclick="loadMoreArticles()">Carregar mais</button>
-      </div>
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <!-- Most Read -->
-        <div class="sidebar-widget">
-          <div class="widget-title">Mais Lidas</div>
-          <div class="most-read-list" id="most-read-list"></div>
-        </div>
-        <!-- Categories -->
-        <div class="sidebar-widget">
-          <div class="widget-title">Categorias</div>
-          <div class="categories-list" id="sidebar-categories"></div>
-        </div>
-        <!-- Newsletter -->
-        <div class="sidebar-widget">
+      <section aria-label="Últimas notícias">
+        <h2 class="section-heading"><span>Últimas Notícias</span></h2>
+        <div class="articles-grid" id="articles-grid"></div>
+        <button class="btn btn-outline" id="load-more-btn" onclick="loadMoreArticles()" style="display:none;margin-top:var(--sp-8)">Carregar mais artigos</button>
+      </section>
+
+      <aside aria-label="Sidebar">
+        <div class="sidebar">
+          <div>
+            <div class="widget-title">Mais Lidas</div>
+            <div class="most-read-list" id="most-read-list"></div>
+          </div>
+          <div>
+            <div class="widget-title">Categorias</div>
+            <div class="categories-list" id="sidebar-categories"></div>
+          </div>
           <div class="newsletter-box">
-            <div class="icon">📧</div>
-            <div class="widget-title" style="border:none;padding:0;margin-bottom:8px">Newsletter</div>
-            <p>Receba as principais análises políticas diretamente no seu e-mail.</p>
+            <div class="nl-icon">📧</div>
+            <div class="widget-title" style="border:none;padding:0;margin-bottom:6px">Newsletter</div>
+            <p>Receba as principais análises políticas no seu e-mail.</p>
             <div class="newsletter-form">
-              <input type="email" id="newsletter-email" placeholder="seu@email.com">
+              <label class="sr-only" for="newsletter-email">E-mail</label>
+              <input class="form-input" type="email" id="newsletter-email" placeholder="seu@email.com">
               <button class="btn btn-primary btn-sm" onclick="subscribeNewsletter()" style="justify-content:center">Inscrever-me</button>
             </div>
           </div>
@@ -881,17 +1238,14 @@ textarea.body-editor {
       </aside>
     </div>
   </div>
-
 </div><!-- /home-page -->
 
-<!-- ════════════ ARTICLE PAGE ════════════ -->
-<div id="article-page" class="page">
-  <div id="article-hero-wrap">
-    <div class="article-hero" id="article-hero-img"></div>
-  </div>
+<!-- ── ARTICLE ── -->
+<div id="article-page" class="page" role="article">
+  <div class="article-hero-wrap" id="article-hero-wrap"></div>
   <div id="article-inner">
     <button class="back-btn" onclick="showPage('home')">← Voltar às notícias</button>
-    <div class="article-header">
+    <header class="article-header">
       <div class="kicker" id="art-category"></div>
       <h1 class="article-main-title" id="art-title"></h1>
       <p class="article-excerpt-lead" id="art-excerpt"></p>
@@ -903,19 +1257,19 @@ textarea.body-editor {
             <div class="date" id="art-author-date"></div>
           </div>
         </div>
-        <span class="read-time" id="art-read-time"></span>
+        <span class="read-time-badge" id="art-read-time"></span>
       </div>
-    </div>
+    </header>
     <div class="article-body" id="art-body"></div>
     <div class="article-tags" id="art-tags"></div>
   </div>
-  <div id="related-articles">
-    <h2><span>Artigos Relacionados</span></h2>
+  <section id="related-articles" aria-label="Artigos relacionados">
+    <h2 class="section-heading"><span>Artigos Relacionados</span></h2>
     <div class="related-grid" id="related-grid"></div>
-  </div>
+  </section>
 </div>
 
-<!-- ════════════ CATEGORY PAGE ════════════ -->
+<!-- ── CATEGORY ── -->
 <div id="category-page" class="page">
   <div class="cat-page-header">
     <div class="container">
@@ -924,19 +1278,19 @@ textarea.body-editor {
       <p id="cat-page-desc"></p>
     </div>
   </div>
-  <div class="container" style="padding-top:40px;padding-bottom:60px">
+  <div class="container" style="padding-top:var(--sp-8);padding-bottom:var(--sp-12)">
     <div class="articles-grid" id="cat-articles-grid"></div>
   </div>
 </div>
 
-<!-- ════════════ SEARCH PAGE ════════════ -->
+<!-- ── SEARCH ── -->
 <div id="search-page" class="page">
   <div class="container search-header">
     <button class="back-btn" onclick="showPage('home')">← Voltar</button>
     <h1 id="search-page-title">Resultados para: "..."</h1>
-    <p style="color:var(--text-muted);font-size:14px" id="search-count"></p>
+    <p style="color:var(--c-text-muted);font-size:14px" id="search-count"></p>
   </div>
-  <div class="container" style="padding-bottom:60px">
+  <div class="container" style="padding-bottom:var(--sp-12)">
     <div class="articles-grid" id="search-articles-grid"></div>
     <div id="search-empty" class="empty-state" style="display:none">
       <div class="icon">🔍</div>
@@ -946,49 +1300,48 @@ textarea.body-editor {
   </div>
 </div>
 
-<!-- ════════════ ABOUT PAGE ════════════ -->
+<!-- ── ABOUT ── -->
 <div id="about-page" class="page">
-  <div class="container" style="max-width:760px;padding:60px 24px">
+  <div class="container" style="max-width:760px;padding:var(--sp-12) var(--sp-6)">
     <button class="back-btn" onclick="showPage('home')">← Voltar</button>
-    <h1 style="font-family:var(--font-serif);font-size:42px;margin:20px 0 16px">Sobre o Tribuna Política</h1>
-    <div style="font-size:17px;color:var(--text-light);line-height:1.8" id="about-content">
-      <p>O <strong>Tribuna Política</strong> é um veículo de jornalismo independente dedicado à cobertura aprofundada da política nacional e internacional. Fundado com o compromisso de oferecer análise rigorosa, contexto histórico e pluralidade de perspectivas, nascemos da crença de que cidadãos bem-informados são a base da democracia.</p>
-      <p>Nossa equipe de jornalistas e analistas cobre o Congresso Nacional, o Executivo, o Judiciário e os principais movimentos políticos do mundo.</p>
+    <h1 style="font-family:var(--f-serif);font-size:40px;margin:var(--sp-5) 0 var(--sp-4)">Sobre o Tribuna Política</h1>
+    <div style="font-size:17px;color:var(--c-text-2);line-height:1.85" id="about-content">
+      <p>O <strong>Tribuna Política</strong> é um veículo de jornalismo independente dedicado à cobertura aprofundada da política nacional e internacional.</p>
+      <p>Nossa equipe cobre o Congresso Nacional, o Executivo, o Judiciário e os principais movimentos políticos do mundo.</p>
       <p>Acreditamos em jornalismo sem viés partidário: nosso único compromisso é com a verdade e com o interesse público.</p>
     </div>
   </div>
 </div>
 
-</div><!-- /pages -->
+</main><!-- /pages -->
 
-<!-- ════════════ FOOTER ════════════ -->
-<footer id="site-footer">
+<!-- ════════ FOOTER ════════ -->
+<footer id="site-footer" role="contentinfo">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="site-name-footer" id="footer-site-name">Tribuna Política</div>
-        <p id="footer-slogan-text">Análise política independente com rigor jornalístico. Cobrindo a política nacional e internacional desde 2024.</p>
-        <div class="social-links">
-          <a class="social-btn" href="#">𝕏</a>
-          <a class="social-btn" href="#">in</a>
-          <a class="social-btn" href="#">📘</a>
-          <a class="social-btn" href="#">📺</a>
+        <div class="site-name-f" id="footer-site-name">Tribuna Política</div>
+        <p id="footer-slogan-text">Análise política independente com rigor jornalístico. Cobrindo a política nacional e internacional.</p>
+        <div class="social-links" aria-label="Redes sociais">
+          <a class="social-btn" href="#" aria-label="Twitter/X">𝕏</a>
+          <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" aria-label="Facebook">f</a>
+          <a class="social-btn" href="#" aria-label="YouTube">▶</a>
         </div>
       </div>
       <div class="footer-col">
         <h4>Editorias</h4>
         <ul>
-          <li><a href="#" onclick="filterCategory('Nacional')">Nacional</a></li>
-          <li><a href="#" onclick="filterCategory('Internacional')">Internacional</a></li>
-          <li><a href="#" onclick="filterCategory('Economia')">Economia</a></li>
-          <li><a href="#" onclick="filterCategory('Opinião')">Opinião</a></li>
+          <li><a href="#" onclick="filterCategory('Nacional');return false">Nacional</a></li>
+          <li><a href="#" onclick="filterCategory('Internacional');return false">Internacional</a></li>
+          <li><a href="#" onclick="filterCategory('Economia');return false">Economia</a></li>
+          <li><a href="#" onclick="filterCategory('Opinião');return false">Opinião</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Institucional</h4>
         <ul>
-          <li><a href="#" onclick="showPage('about')">Sobre nós</a></li>
-          <li><a href="#">Equipe</a></li>
+          <li><a href="#" onclick="showPage('about');return false">Sobre nós</a></li>
           <li><a href="#">Contato</a></li>
           <li><a href="#">Anuncie</a></li>
         </ul>
@@ -1011,26 +1364,26 @@ textarea.body-editor {
   </div>
 </footer>
 
-<!-- ════════════ LOGIN MODAL ════════════ -->
-<div class="overlay" id="login-overlay">
+<!-- ════════ LOGIN MODAL ════════ -->
+<div class="overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
   <div class="modal">
-    <h2>Acesso Admin</h2>
+    <h2 id="login-title">Acesso Admin</h2>
     <p>Digite a senha para acessar o painel de controle.</p>
     <div class="form-group">
-      <label>Senha</label>
-      <input type="password" id="admin-password" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
+      <label for="admin-password">Senha</label>
+      <input class="form-input" type="password" id="admin-password" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
     </div>
-    <p id="login-error" style="color:var(--crimson);font-size:13px;display:none;margin-top:-8px;margin-bottom:12px">Senha incorreta. Tente novamente.</p>
+    <p id="login-error" style="color:var(--c-accent);font-size:13px;display:none;margin-top:-10px;margin-bottom:10px" role="alert">Senha incorreta. Tente novamente.</p>
     <button class="btn btn-primary" onclick="doLogin()">Entrar no Painel</button>
-    <button class="btn btn-ghost" onclick="closeLoginModal()" style="width:100%;justify-content:center;margin-top:8px">Cancelar</button>
+    <button class="btn btn-ghost" onclick="closeLoginModal()" style="width:100%;justify-content:center;margin-top:var(--sp-2)">Cancelar</button>
   </div>
 </div>
 
-<!-- ════════════ CONFIRM MODAL ════════════ -->
-<div class="overlay" id="confirm-overlay">
-  <div class="modal" id="confirm-modal">
-    <h2>Confirmar ação</h2>
-    <p id="confirm-text">Tem certeza que deseja excluir este item?</p>
+<!-- ════════ CONFIRM MODAL ════════ -->
+<div class="overlay" id="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal">
+    <h2 id="confirm-title">Confirmar ação</h2>
+    <p id="confirm-text">Tem certeza?</p>
     <div class="confirm-btns">
       <button class="btn btn-outline" onclick="closeConfirm()">Cancelar</button>
       <button class="btn btn-danger" id="confirm-ok-btn">Confirmar</button>
@@ -1038,323 +1391,349 @@ textarea.body-editor {
   </div>
 </div>
 
-<!-- ════════════ ADMIN PANEL ════════════ -->
-<div id="admin-panel">
-  <!-- Sidebar -->
-  <div class="admin-sidebar">
-    <div class="admin-sidebar-logo">
-      <div class="admin-logo-icon">T</div>
+<!-- ════════ ADMIN PANEL ════════ -->
+<div id="admin-panel" role="main" aria-label="Painel administrativo">
+
+  <!-- Mobile Header (shown on small screens) -->
+  <div id="admin-mobile-header">
+    <div class="admin-mobile-logo">
+      <div class="aml-icon">T</div>
       <span>Painel Admin</span>
     </div>
-    <nav class="admin-nav">
-      <div class="admin-nav-section">Principal</div>
-      <div class="admin-nav-item active" onclick="switchAdminTab('dashboard')">
-        <span class="nav-icon">📊</span> Dashboard
-      </div>
-      <div class="admin-nav-item" onclick="switchAdminTab('articles')">
-        <span class="nav-icon">📰</span> Artigos
-      </div>
-      <div class="admin-nav-section">Conteúdo</div>
-      <div class="admin-nav-item" onclick="switchAdminTab('new-article')">
-        <span class="nav-icon">✏️</span> Novo Artigo
-      </div>
-      <div class="admin-nav-item" onclick="switchAdminTab('authors')">
-        <span class="nav-icon">👤</span> Autores
-      </div>
-      <div class="admin-nav-section">Configurações</div>
-      <div class="admin-nav-item" onclick="switchAdminTab('settings')">
-        <span class="nav-icon">⚙️</span> Site
-      </div>
-      <div class="admin-nav-item" onclick="switchAdminTab('hero-settings')">
-        <span class="nav-icon">🖼️</span> Hero / Capa
-      </div>
-    </nav>
-    <div class="admin-sidebar-footer">
-      <button class="btn btn-outline btn-sm" onclick="closeAdmin()" style="width:100%;justify-content:center">
-        ← Ver site
-      </button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="admin-menu-toggle" onclick="toggleAdminSidebar()" aria-label="Abrir menu">☰</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeAdmin()" style="color:#9ca3af">✕ Sair</button>
     </div>
   </div>
 
-  <!-- Main -->
-  <div class="admin-main">
-    <div class="admin-topbar">
-      <h1 id="admin-tab-title">Dashboard</h1>
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:12px;color:var(--text-muted);font-family:var(--font-cond);letter-spacing:1px">ADMIN</span>
-        <button class="btn btn-ghost btn-sm" onclick="closeAdmin()">✕ Sair</button>
-      </div>
-    </div>
-    <div class="admin-content">
+  <!-- Body -->
+  <div class="admin-body">
+    <!-- Sidebar overlay -->
+    <div id="admin-sidebar-overlay" onclick="closeAdminSidebar()"></div>
 
-      <!-- ─── DASHBOARD TAB ─── -->
-      <div class="admin-tab active" id="tab-dashboard">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon">📰</div>
-            <div class="stat-value" id="stat-total-articles">0</div>
-            <div class="stat-label">Total de Artigos</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">✅</div>
-            <div class="stat-value" id="stat-published">0</div>
-            <div class="stat-label">Publicados</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">📝</div>
-            <div class="stat-value" id="stat-drafts">0</div>
-            <div class="stat-label">Rascunhos</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">👤</div>
-            <div class="stat-value" id="stat-authors">0</div>
-            <div class="stat-label">Autores</div>
-          </div>
-        </div>
-        <div class="admin-table-wrap">
-          <div class="admin-table-header">
-            <h3>Artigos Recentes</h3>
-            <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo</button>
-          </div>
-          <table class="admin-table">
-            <thead><tr>
-              <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th></th>
-            </tr></thead>
-            <tbody id="dashboard-recent-tbody"></tbody>
-          </table>
-        </div>
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" role="navigation" aria-label="Navegação admin">
+      <div class="admin-sidebar-logo">
+        <div class="admin-logo-icon">T</div>
+        <span>Painel Admin</span>
       </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-section">Principal</div>
+        <button class="admin-nav-item active" onclick="switchAdminTab('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('articles')">
+          <span class="nav-icon">📰</span> Artigos
+        </button>
+        <div class="admin-nav-section">Conteúdo</div>
+        <button class="admin-nav-item" onclick="switchAdminTab('new-article')">
+          <span class="nav-icon">✏️</span> Novo Artigo
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('authors')">
+          <span class="nav-icon">👤</span> Autores
+        </button>
+        <div class="admin-nav-section">Configurações</div>
+        <button class="admin-nav-item" onclick="switchAdminTab('settings')">
+          <span class="nav-icon">⚙️</span> Site
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('hero-settings')">
+          <span class="nav-icon">🖼️</span> Hero / Capa
+        </button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <button class="btn" onclick="closeAdmin()">← Ver site</button>
+      </div>
+    </aside>
 
-      <!-- ─── ARTICLES LIST TAB ─── -->
-      <div class="admin-tab" id="tab-articles">
-        <div class="admin-table-wrap">
-          <div class="admin-table-header">
-            <h3>Todos os Artigos</h3>
-            <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo Artigo</button>
-          </div>
-          <table class="admin-table">
-            <thead><tr>
-              <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th>Ações</th>
-            </tr></thead>
-            <tbody id="articles-list-tbody"></tbody>
-          </table>
+    <!-- Main content -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="admin-tab-title">Dashboard</h1>
+        <div style="display:flex;align-items:center;gap:var(--sp-3)">
+          <span style="font-size:11px;color:var(--c-text-muted);font-family:var(--f-cond);letter-spacing:1px">ADMIN</span>
+          <button class="btn btn-ghost btn-sm" onclick="closeAdmin()">✕ Sair</button>
         </div>
       </div>
+      <div class="admin-content">
 
-      <!-- ─── NEW / EDIT ARTICLE TAB ─── -->
-      <div class="admin-tab" id="tab-new-article">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-          <h2 id="article-form-title" style="font-family:var(--font-serif);font-size:26px">Novo Artigo</h2>
-          <div style="display:flex;gap:10px">
-            <button class="btn btn-outline btn-sm" onclick="saveArticle('draft')">Salvar Rascunho</button>
-            <button class="btn btn-primary btn-sm" onclick="saveArticle('published')">Publicar</button>
+        <!-- ── DASHBOARD ── -->
+        <div class="admin-tab active" id="tab-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card fade-up d1">
+              <div class="stat-icon">📰</div>
+              <div class="stat-value" id="stat-total-articles">0</div>
+              <div class="stat-label">Total de Artigos</div>
+            </div>
+            <div class="stat-card fade-up d2">
+              <div class="stat-icon">✅</div>
+              <div class="stat-value" id="stat-published">0</div>
+              <div class="stat-label">Publicados</div>
+            </div>
+            <div class="stat-card fade-up d3">
+              <div class="stat-icon">📝</div>
+              <div class="stat-value" id="stat-drafts">0</div>
+              <div class="stat-label">Rascunhos</div>
+            </div>
+            <div class="stat-card fade-up" style="animation-delay:.28s;opacity:0">
+              <div class="stat-icon">👤</div>
+              <div class="stat-value" id="stat-authors">0</div>
+              <div class="stat-label">Autores</div>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>Artigos Recentes</h3>
+              <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo</button>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table" aria-label="Artigos recentes">
+                <thead><tr>
+                  <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th></th>
+                </tr></thead>
+                <tbody id="dashboard-recent-tbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <input type="hidden" id="edit-article-id">
-        <div class="article-form-grid">
-          <div>
+
+        <!-- ── ARTICLES LIST ── -->
+        <div class="admin-tab" id="tab-articles">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>Todos os Artigos</h3>
+              <button class="btn btn-primary btn-sm" onclick="switchAdminTab('new-article')">+ Novo Artigo</button>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table" aria-label="Lista de artigos">
+                <thead><tr>
+                  <th>Título</th><th>Categoria</th><th>Autor</th><th>Data</th><th>Status</th><th>Ações</th>
+                </tr></thead>
+                <tbody id="articles-list-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── NEW / EDIT ARTICLE ── -->
+        <div class="admin-tab" id="tab-new-article">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-6);flex-wrap:wrap;gap:var(--sp-3)">
+            <h2 id="article-form-title" style="font-family:var(--f-serif);font-size:24px">Novo Artigo</h2>
+            <div style="display:flex;gap:var(--sp-2)">
+              <button class="btn btn-outline btn-sm" onclick="saveArticle('draft')">Salvar Rascunho</button>
+              <button class="btn btn-primary btn-sm" onclick="saveArticle('published')">Publicar</button>
+            </div>
+          </div>
+          <input type="hidden" id="edit-article-id">
+          <div class="article-form-grid">
+            <div>
+              <div class="form-card">
+                <h3>Conteúdo</h3>
+                <div class="form-group">
+                  <label for="art-f-title">Título *</label>
+                  <input class="form-input" type="text" id="art-f-title" placeholder="Título do artigo...">
+                </div>
+                <div class="form-group">
+                  <label for="art-f-excerpt">Resumo / Lead *</label>
+                  <textarea class="form-input" id="art-f-excerpt" rows="3" placeholder="Resumo de 1–2 frases..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="art-f-body">Corpo do Artigo *</label>
+                  <textarea class="form-input body-editor" id="art-f-body" placeholder="Escreva o artigo completo aqui. Separe os parágrafos com uma linha em branco.&#10;&#10;Use ### para subtítulos.&#10;Use &gt; para citações/blockquotes."></textarea>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="form-card">
+                <h3>Metadados</h3>
+                <div class="form-group">
+                  <label for="art-f-category">Categoria *</label>
+                  <select class="form-input" id="art-f-category">
+                    <option value="Nacional">Nacional</option>
+                    <option value="Internacional">Internacional</option>
+                    <option value="Economia">Economia</option>
+                    <option value="Opinião">Opinião</option>
+                    <option value="Segurança">Segurança</option>
+                    <option value="Mundo">Mundo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="art-f-tags">Tags (separadas por vírgula)</label>
+                  <input class="form-input" type="text" id="art-f-tags" placeholder="congresso, reforma, eleições...">
+                </div>
+                <div class="form-group">
+                  <label for="art-f-author">Autor</label>
+                  <select class="form-input" id="art-f-author"></select>
+                </div>
+                <div class="form-group">
+                  <label for="art-f-date">Data de Publicação</label>
+                  <input class="form-input" type="date" id="art-f-date">
+                </div>
+                <div class="form-group">
+                  <label for="art-f-readtime">Tempo de Leitura (min)</label>
+                  <input class="form-input" type="number" id="art-f-readtime" value="5" min="1" max="60">
+                </div>
+              </div>
+              <div class="form-card">
+                <h3>Imagem de Capa</h3>
+                <div class="image-upload-zone" onclick="document.getElementById('art-img-input').click()" role="button" tabindex="0" aria-label="Enviar imagem de capa">
+                  <input type="file" id="art-img-input" accept="image/*" onchange="previewImage(this,'art-img-preview','art-img-data')">
+                  <img id="art-img-preview" class="upload-preview" src="" alt="Preview da imagem">
+                  <div class="upload-icon">🖼️</div>
+                  <div class="upload-text">Clique para enviar imagem<br><span style="font-size:10px;opacity:.6">JPG, PNG, WEBP · Máx. 5MB</span></div>
+                </div>
+                <input type="hidden" id="art-img-data">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── AUTHORS ── -->
+        <div class="admin-tab" id="tab-authors">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-6)">
+            <h2 style="font-family:var(--f-serif);font-size:24px">Autores</h2>
+            <button class="btn btn-primary btn-sm" onclick="openAuthorForm()">+ Novo Autor</button>
+          </div>
+          <div class="authors-grid" id="authors-grid"></div>
+          <div id="author-form-wrap" style="display:none;margin-top:var(--sp-8)">
+            <div class="form-card" style="max-width:580px">
+              <h3 id="author-form-title">Novo Autor</h3>
+              <input type="hidden" id="edit-author-id">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="auth-f-name">Nome *</label>
+                  <input class="form-input" type="text" id="auth-f-name" placeholder="Nome completo">
+                </div>
+                <div class="form-group">
+                  <label for="auth-f-title">Cargo / Título</label>
+                  <input class="form-input" type="text" id="auth-f-title" placeholder="Ex: Editor-chefe">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="auth-f-bio">Bio</label>
+                <textarea class="form-input" id="auth-f-bio" rows="3" placeholder="Breve biografia..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Foto do Autor</label>
+                <div class="image-upload-zone" onclick="document.getElementById('auth-img-input').click()">
+                  <input type="file" id="auth-img-input" accept="image/*" onchange="previewImage(this,'auth-img-preview','auth-img-data')">
+                  <img id="auth-img-preview" class="upload-preview" src="" alt="" style="max-height:120px;width:auto;margin:0 auto">
+                  <div class="upload-icon">👤</div>
+                  <div class="upload-text">Clique para enviar foto</div>
+                </div>
+                <input type="hidden" id="auth-img-data">
+              </div>
+              <div style="display:flex;gap:var(--sp-3)">
+                <button class="btn btn-primary btn-sm" onclick="saveAuthor()">Salvar Autor</button>
+                <button class="btn btn-outline btn-sm" onclick="cancelAuthorForm()">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SETTINGS ── -->
+        <div class="admin-tab" id="tab-settings">
+          <h2 style="font-family:var(--f-serif);font-size:24px;margin-bottom:var(--sp-6)">Configurações do Site</h2>
+          <div style="max-width:660px">
             <div class="form-card">
-              <h3>Conteúdo</h3>
-              <div class="form-group">
-                <label>Título *</label>
-                <input type="text" id="art-f-title" placeholder="Título do artigo...">
+              <h3>Identidade</h3>
+              <div class="settings-grid">
+                <div class="form-group">
+                  <label for="cfg-site-name">Nome do Blog</label>
+                  <input class="form-input" type="text" id="cfg-site-name" placeholder="Tribuna Política">
+                </div>
+                <div class="form-group">
+                  <label for="cfg-slogan">Slogan</label>
+                  <input class="form-input" type="text" id="cfg-slogan" placeholder="Análise · Contexto · Verdade">
+                </div>
               </div>
               <div class="form-group">
-                <label>Resumo / Lead *</label>
-                <textarea id="art-f-excerpt" rows="3" placeholder="Resumo de 1–2 frases que aparecem no card e no início do artigo..."></textarea>
+                <label for="cfg-about">Sobre (rodapé)</label>
+                <textarea class="form-input" id="cfg-about" rows="3" placeholder="Breve descrição exibida no rodapé..."></textarea>
               </div>
               <div class="form-group">
-                <label>Corpo do Artigo *</label>
-                <textarea class="body-editor" id="art-f-body" placeholder="Escreva o artigo completo aqui. Separe os parágrafos com uma linha em branco.&#10;&#10;Use ### para subtítulos.&#10;Use &gt; para citações/blockquotes.&#10;&#10;Exemplo:&#10;Primeiro parágrafo do artigo...&#10;&#10;### Subtítulo&#10;&#10;Mais conteúdo...&#10;&#10;&gt; Citação importante de uma fonte"></textarea>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="form-card">
-              <h3>Metadados</h3>
-              <div class="form-group">
-                <label>Categoria *</label>
-                <select id="art-f-category">
-                  <option value="Nacional">Nacional</option>
-                  <option value="Internacional">Internacional</option>
-                  <option value="Economia">Economia</option>
-                  <option value="Opinião">Opinião</option>
-                  <option value="Segurança">Segurança</option>
-                  <option value="Mundo">Mundo</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Tags (separadas por vírgula)</label>
-                <input type="text" id="art-f-tags" placeholder="congresso, reforma, eleições...">
-              </div>
-              <div class="form-group">
-                <label>Autor</label>
-                <select id="art-f-author"></select>
-              </div>
-              <div class="form-group">
-                <label>Data de Publicação</label>
-                <input type="date" id="art-f-date">
-              </div>
-              <div class="form-group">
-                <label>Tempo de Leitura (min)</label>
-                <input type="number" id="art-f-readtime" value="5" min="1" max="60">
+                <label>Cor de Destaque</label>
+                <div style="display:flex;align-items:center;gap:var(--sp-3)">
+                  <input type="color" id="cfg-accent-color-picker" value="#c0272d"
+                    style="width:46px;height:40px;padding:2px;cursor:pointer;border:1px solid var(--c-border-md);border-radius:var(--r-sm)"
+                    oninput="document.getElementById('cfg-accent-hex').value=this.value">
+                  <input class="form-input" type="text" id="cfg-accent-hex" placeholder="#c0272d" style="flex:1" oninput="syncColorPicker()">
+                </div>
               </div>
             </div>
             <div class="form-card">
-              <h3>Imagem de Capa</h3>
-              <div class="image-upload-zone" onclick="document.getElementById('art-img-input').click()">
-                <input type="file" id="art-img-input" accept="image/*" onchange="previewImage(this,'art-img-preview','art-img-data')">
-                <img id="art-img-preview" class="upload-preview" src="" alt="">
-                <div class="upload-icon">🖼️</div>
-                <div class="upload-text">Clique para enviar imagem<br><span style="font-size:10px;opacity:.6">JPG, PNG, WEBP · Máx. 5MB</span></div>
+              <h3>Logo</h3>
+              <div class="image-upload-zone" onclick="document.getElementById('logo-input').click()">
+                <input type="file" id="logo-input" accept="image/*" onchange="previewImage(this,'logo-preview','logo-data')">
+                <img id="logo-preview" class="upload-preview" src="" alt="" style="max-height:80px;width:auto;margin:0 auto">
+                <div class="upload-icon">🏷️</div>
+                <div class="upload-text">Logo do site (48×48px recomendado)</div>
               </div>
-              <input type="hidden" id="art-img-data">
+              <input type="hidden" id="logo-data">
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ─── AUTHORS TAB ─── -->
-      <div class="admin-tab" id="tab-authors">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
-          <h2 style="font-family:var(--font-serif);font-size:26px">Autores</h2>
-          <button class="btn btn-primary btn-sm" onclick="openAuthorForm()">+ Novo Autor</button>
-        </div>
-        <div class="authors-grid" id="authors-grid"></div>
-
-        <!-- Author Form (inline) -->
-        <div id="author-form-wrap" style="display:none;margin-top:28px">
-          <div class="form-card" style="max-width:600px">
-            <h3 id="author-form-title">Novo Autor</h3>
-            <input type="hidden" id="edit-author-id">
-            <div class="form-row">
+            <div class="form-card">
+              <h3>Página Sobre</h3>
               <div class="form-group">
-                <label>Nome *</label>
-                <input type="text" id="auth-f-name" placeholder="Nome completo">
+                <label for="cfg-about-page">Conteúdo</label>
+                <textarea class="form-input" id="cfg-about-page" rows="5" placeholder="Conteúdo da página Sobre..."></textarea>
               </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Salvar Configurações</button>
+          </div>
+        </div>
+
+        <!-- ── HERO SETTINGS ── -->
+        <div class="admin-tab" id="tab-hero-settings">
+          <h2 style="font-family:var(--f-serif);font-size:24px;margin-bottom:var(--sp-6)">Hero / Capa Principal</h2>
+          <div style="max-width:660px">
+            <div class="form-card">
+              <h3>Artigo em Destaque</h3>
               <div class="form-group">
-                <label>Cargo / Título</label>
-                <input type="text" id="auth-f-title" placeholder="Ex: Editor-chefe">
+                <label for="hero-article-select">Selecionar artigo para o hero</label>
+                <select class="form-input" id="hero-article-select"></select>
               </div>
+              <p style="font-size:12px;color:var(--c-text-muted);margin-top:var(--sp-2)">A imagem de capa do artigo selecionado será usada como fundo do hero.</p>
+              <button class="btn btn-primary btn-sm" onclick="saveHeroSettings()" style="margin-top:var(--sp-3)">Aplicar Destaque</button>
             </div>
-            <div class="form-group">
-              <label>Bio</label>
-              <textarea id="auth-f-bio" rows="3" placeholder="Breve biografia do autor..."></textarea>
-            </div>
-            <div class="form-group">
-              <label>Foto do Autor</label>
-              <div class="image-upload-zone" onclick="document.getElementById('auth-img-input').click()">
-                <input type="file" id="auth-img-input" accept="image/*" onchange="previewImage(this,'auth-img-preview','auth-img-data')">
-                <img id="auth-img-preview" class="upload-preview" src="" alt="" style="max-height:120px;width:auto;margin:0 auto">
-                <div class="upload-icon">👤</div>
-                <div class="upload-text">Clique para enviar foto</div>
+            <div class="form-card">
+              <h3>Imagem Personalizada do Hero</h3>
+              <p style="font-size:12px;color:var(--c-text-muted);margin-bottom:var(--sp-4)">Opcional: substitui a imagem do artigo como fundo.</p>
+              <div class="image-upload-zone" onclick="document.getElementById('hero-img-input').click()">
+                <input type="file" id="hero-img-input" accept="image/*" onchange="previewImage(this,'hero-img-preview','hero-img-data')">
+                <img id="hero-img-preview" class="upload-preview" src="" alt="">
+                <div class="upload-icon">🌄</div>
+                <div class="upload-text">Imagem de fundo (1920×1080px recomendado)</div>
               </div>
-              <input type="hidden" id="auth-img-data">
+              <input type="hidden" id="hero-img-data">
+              <button class="btn btn-outline btn-sm" onclick="saveHeroImage()" style="margin-top:var(--sp-3)">Salvar Imagem</button>
             </div>
-            <div style="display:flex;gap:10px;margin-top:4px">
-              <button class="btn btn-primary btn-sm" onclick="saveAuthor()">Salvar Autor</button>
-              <button class="btn btn-outline btn-sm" onclick="cancelAuthorForm()">Cancelar</button>
+            <div class="form-card">
+              <h3>Ticker de Notícias</h3>
+              <div class="form-group">
+                <label for="cfg-ticker">Manchetes (uma por linha)</label>
+                <textarea class="form-input" id="cfg-ticker" rows="5" placeholder="Senado vota reforma...&#10;IPCA sobe em junho..."></textarea>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="saveTicker()">Atualizar Ticker</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ─── SETTINGS TAB ─── -->
-      <div class="admin-tab" id="tab-settings">
-        <h2 style="font-family:var(--font-serif);font-size:26px;margin-bottom:24px">Configurações do Site</h2>
-        <div style="max-width:680px">
-          <div class="form-card">
-            <h3>Identidade</h3>
-            <div class="settings-grid">
-              <div class="form-group">
-                <label>Nome do Blog</label>
-                <input type="text" id="cfg-site-name" placeholder="Tribuna Política">
-              </div>
-              <div class="form-group">
-                <label>Slogan</label>
-                <input type="text" id="cfg-slogan" placeholder="Análise · Contexto · Verdade">
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Sobre o blog (rodapé)</label>
-              <textarea id="cfg-about" rows="3" placeholder="Breve descrição exibida no rodapé..."></textarea>
-            </div>
-            <div class="form-group">
-              <label>Cor de Destaque (hex)</label>
-              <div style="display:flex;align-items:center;gap:12px">
-                <input type="color" id="cfg-accent-color-picker" value="#c0272d" style="width:50px;height:38px;padding:2px;cursor:pointer" oninput="document.getElementById('cfg-accent-hex').value=this.value">
-                <input type="text" id="cfg-accent-hex" placeholder="#c0272d" style="flex:1" oninput="syncColorPicker()">
-              </div>
-            </div>
-          </div>
-          <div class="form-card">
-            <h3>Logo</h3>
-            <div class="image-upload-zone" onclick="document.getElementById('logo-input').click()">
-              <input type="file" id="logo-input" accept="image/*" onchange="previewImage(this,'logo-preview','logo-data')">
-              <img id="logo-preview" class="upload-preview" src="" alt="" style="max-height:80px;width:auto;margin:0 auto">
-              <div class="upload-icon">🏷️</div>
-              <div class="upload-text">Logo do site (48×48px recomendado)</div>
-            </div>
-            <input type="hidden" id="logo-data">
-          </div>
-          <div class="form-card">
-            <h3>Sobre (página)</h3>
-            <div class="form-group">
-              <textarea id="cfg-about-page" rows="5" placeholder="Conteúdo da página Sobre..."></textarea>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="saveSettings()">💾 Salvar Configurações</button>
-        </div>
-      </div>
-
-      <!-- ─── HERO SETTINGS TAB ─── -->
-      <div class="admin-tab" id="tab-hero-settings">
-        <h2 style="font-family:var(--font-serif);font-size:26px;margin-bottom:24px">Hero / Capa Principal</h2>
-        <div style="max-width:680px">
-          <div class="form-card">
-            <h3>Artigo em Destaque</h3>
-            <div class="form-group">
-              <label>Selecionar artigo para o hero</label>
-              <select id="hero-article-select"></select>
-            </div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Ao selecionar um artigo publicado, ele será exibido automaticamente como destaque principal na página inicial. A imagem de capa do artigo será usada como fundo do hero.</p>
-            <button class="btn btn-primary btn-sm" onclick="saveHeroSettings()" style="margin-top:12px">Aplicar Destaque</button>
-          </div>
-          <div class="form-card">
-            <h3>Imagem Personalizada do Hero</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">Opcional: substitui a imagem do artigo selecionado como fundo do hero.</p>
-            <div class="image-upload-zone" onclick="document.getElementById('hero-img-input').click()">
-              <input type="file" id="hero-img-input" accept="image/*" onchange="previewImage(this,'hero-img-preview','hero-img-data')">
-              <img id="hero-img-preview" class="upload-preview" src="" alt="">
-              <div class="upload-icon">🌄</div>
-              <div class="upload-text">Imagem de fundo do hero (1920×1080px recomendado)</div>
-            </div>
-            <input type="hidden" id="hero-img-data">
-            <button class="btn btn-outline btn-sm" onclick="saveHeroImage()" style="margin-top:12px">Salvar Imagem do Hero</button>
-          </div>
-          <div class="form-card">
-            <h3>Ticker de Notícias (Breaking Bar)</h3>
-            <div class="form-group">
-              <label>Manchetes (uma por linha)</label>
-              <textarea id="cfg-ticker" rows="5" placeholder="Senado vota reforma tributária amanhã&#10;Lula se reúne com líderes da União Europeia&#10;Câmara aprova PEC da segurança pública"></textarea>
-            </div>
-            <button class="btn btn-primary btn-sm" onclick="saveTicker()">Atualizar Ticker</button>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /admin-content -->
-  </div><!-- /admin-main -->
+      </div><!-- /admin-content -->
+    </div><!-- /admin-main -->
+  </div><!-- /admin-body -->
 </div><!-- /admin-panel -->
 
 <!-- TOAST -->
-<div class="toast" id="toast-msg"></div>
+<div class="toast" id="toast-msg" role="status" aria-live="polite"></div>
 
 <!-- ════════════════════════════════════
-   SPRINT 1 + 6 — DATA MODEL & JS ENGINE
+   JAVASCRIPT
 ════════════════════════════════════ -->
 <script>
-// ─── SPRINT 1: DATA MODEL ───
+'use strict';
+
+/* ─────────────────────────────────────
+   DATA MODEL
+───────────────────────────────────── */
 const DEFAULT_ARTICLES = [
   {
     id: 1, title: "Congresso Nacional aprova reforma tributária em sessão histórica",
@@ -1369,13 +1748,11 @@ A reforma unifica cinco tributos federais — PIS, Cofins, IPI, CSLL e parte do 
 
 ### Impactos para empresas e consumidores
 
-Economistas estimam que a reforma pode elevar o PIB em até 12% ao longo de 15 anos, pela redução do chamado "custo Brasil". A transição, no entanto, será longa: o novo sistema entra em vigor gradualmente até 2033, com um período de testes paralelos entre 2026 e 2029.
-
-Para os consumidores, espera-se redução de preços em setores como alimentos da cesta básica, que terão alíquota zero, e serviços de saúde. Mas analistas alertam que setores de tecnologia e entretenimento poderão ter aumento de carga.
+Economistas estimam que a reforma pode elevar o PIB em até 12% ao longo de 15 anos, pela redução do chamado "custo Brasil". A transição, no entanto, será longa: o novo sistema entra em vigor gradualmente até 2033.
 
 ### Reação dos mercados
 
-A bolsa de valores reagiu com alta de 2,3% logo após a confirmação do placar, e o dólar recuou para R$ 4,82, o menor nível em três meses. Agências de classificação de risco sinalizaram possível revisão positiva da nota do Brasil nos próximos trimestres.`,
+A bolsa de valores reagiu com alta de 2,3% logo após a confirmação do placar, e o dólar recuou para R$ 4,82, o menor nível em três meses.`,
     category: "Nacional", author: 1, date: "2025-06-12", readTime: 8,
     tags: "reforma tributária,congresso,economia,senado,câmara",
     image: "", status: "published", featured: true
@@ -1383,39 +1760,35 @@ A bolsa de valores reagiu com alta de 2,3% logo após a confirmação do placar,
   {
     id: 2, title: "Eleições nos EUA: Trump consolida apoio no colégio eleitoral",
     excerpt: "Com 92% das urnas apuradas nos estados indecisos, o candidato republicano liderava com ampla margem em Pennsylvania e Michigan, estados cruciais para a corrida presidencial.",
-    body: `A corrida eleitoral norte-americana entrou em sua fase decisiva, com o ex-presidente Donald Trump consolidando vantagem nos chamados "estados pêndulo" que historicamente definem o vencedor do colégio eleitoral americano.
+    body: `A corrida eleitoral norte-americana entrou em sua fase decisiva, com Trump consolidando vantagem nos chamados "estados pêndulo".
 
 ### Panorama por estado
 
-Em Pennsylvania — considerado o maior prêmio entre os battleground states — Trump liderava por 3,2 pontos percentuais com 92% das urnas apuradas. Em Michigan e Wisconsin, a margem era ainda maior, sugerindo um mapa eleitoral desfavorável para a candidata democrata.
+Em Pennsylvania — o maior prêmio entre os battleground states — Trump liderava por 3,2 pontos percentuais com 92% das urnas apuradas.
 
-> "Os números que vemos esta noite indicam uma reversão significativa do eleitorado suburbano em relação a 2020", avaliou o analista político David Axelrod em transmissão ao vivo da CNN.
+> "Os números desta noite indicam uma reversão significativa do eleitorado suburbano em relação a 2020", avaliou o analista político David Axelrod.
 
 ### Reações internacionais
 
-Líderes europeus monitoravam atentamente o resultado. A possível vitória republicana levanta questões sobre o futuro da aliança da OTAN e o suporte americano à Ucrânia. Já no Oriente Médio, governos do Golfo Pérsico sinalizaram expectativa positiva com uma possível mudança de governo em Washington.
-
-No Brasil, o Itamaraty acompanhava o pleito sem declarações públicas, mantendo postura de neutralidade protocolar exigida pela diplomacia.`,
+Líderes europeus monitoravam o resultado. A possível vitória republicana levanta questões sobre o futuro da aliança da OTAN e o suporte americano à Ucrânia.`,
     category: "Internacional", author: 2, date: "2025-06-10", readTime: 6,
-    tags: "eua,eleições,trump,política internacional,colégio eleitoral",
+    tags: "eua,eleições,trump,política internacional",
     image: "", status: "published", featured: false
   },
   {
-    id: 3, title: "Banco Central eleva Selic para 13,75% ao ano em decisão unânime",
-    excerpt: "O Comitê de Política Monetária (Copom) decidiu por unanimidade elevar a taxa básica de juros em 0,5 ponto percentual, citando pressões inflacionárias persistentes e incerteza fiscal.",
-    body: `O Banco Central do Brasil anunciou nesta quarta-feira a elevação da taxa Selic para 13,75% ao ano, em decisão unânime dos nove membros do Comitê de Política Monetária (Copom). A alta de meio ponto percentual — a quarta consecutiva neste ciclo — coloca o Brasil novamente entre os países com juros reais mais elevados do mundo.
+    id: 3, title: "Banco Central eleva Selic para 13,75% em decisão unânime",
+    excerpt: "O Copom decidiu por unanimidade elevar a taxa básica de juros em 0,5 ponto percentual, citando pressões inflacionárias persistentes e incerteza fiscal.",
+    body: `O Banco Central anunciou a elevação da taxa Selic para 13,75% ao ano, em decisão unânime dos nove membros do Copom.
 
 ### Motivações do Copom
 
-No comunicado oficial, o comitê destacou três fatores principais: a persistência da inflação de serviços acima do teto da meta, a deterioração das expectativas do mercado para 2026 e a incerteza sobre o arcabouço fiscal do governo federal.
+No comunicado oficial, o comitê destacou três fatores: a persistência da inflação de serviços acima do teto da meta, a deterioração das expectativas do mercado para 2026 e incerteza fiscal.
 
-> "O Copom avaliou que o ambiente externo permanece adverso, com juros elevados nos países desenvolvidos e aversão global ao risco. Internamente, o mercado de trabalho aquecido e os preços de alimentos contribuem para a manutenção do processo inflacionário."
+> "O ambiente externo permanece adverso, com juros elevados nos países desenvolvidos e aversão global ao risco."
 
 ### Impactos para a economia
 
-O crédito para pessoas físicas e empresas deverá encarecer nas próximas semanas, com repasse gradual pelos bancos comerciais. Economistas do Bradesco e do Itaú preveem que a Selic pique em 14,25% antes de o Banco Central iniciar cortes, possivelmente no segundo semestre.
-
-Para o governo, a alta dos juros aumenta o custo da dívida pública, tornando mais desafiadora a meta de resultado primário equilibrado.`,
+O crédito para pessoas físicas e empresas deverá encarecer nas próximas semanas, com repasse gradual pelos bancos comerciais.`,
     category: "Economia", author: 3, date: "2025-06-08", readTime: 7,
     tags: "selic,banco central,copom,inflação,juros",
     image: "", status: "published", featured: false
@@ -1423,57 +1796,53 @@ Para o governo, a alta dos juros aumenta o custo da dívida pública, tornando m
   {
     id: 4, title: "Crise diplomática: Brasil expulsa embaixador após declarações polêmicas",
     excerpt: "O Ministério das Relações Exteriores declarou persona non grata o representante diplomático após comentários considerados interferência nos assuntos internos brasileiros.",
-    body: `O governo brasileiro tomou a decisão inédita de declarar persona non grata o embaixador de um país aliado, após declarações públicas do diplomata que foram consideradas pelo Itamaraty como inaceitável interferência nos assuntos internos do país.
+    body: `O governo brasileiro tomou a decisão inédita de declarar persona non grata um embaixador, após declarações públicas consideradas interferência nos assuntos internos.
 
 ### O episódio
 
-O incidente começou quando o embaixador concedeu entrevista a um canal de televisão comentando disputas políticas internas do Congresso Nacional e expressando preferência por determinadas reformas legislativas. A declaração gerou imediata reação do Ministério das Relações Exteriores.
+O incidente começou quando o embaixador concedeu entrevista comentando disputas políticas internas e expressando preferência por determinadas reformas legislativas.
 
-> "O Governo Brasileiro considera inaceitável qualquer manifestação de representantes de Estados estrangeiros que constitua interferência em assuntos de competência exclusiva dos poderes constituídos da República Federativa do Brasil", diz a nota do Itamaraty.
+> "O Governo Brasileiro considera inaceitável qualquer manifestação de representantes de Estados estrangeiros que constitua interferência em assuntos de competência exclusiva dos poderes constituídos."
 
 ### Precedente histórico
 
-Especialistas em direito internacional ouvidos pelo jornal apontam que declarações de persona non grata são raras entre países com relações estabelecidas e funcionam como último recurso antes de um rompimento diplomático formal. O país em questão tem 48 horas para retirar o embaixador do território nacional.`,
+Especialistas apontam que declarações de persona non grata são raras entre países com relações estabelecidas.`,
     category: "Internacional", author: 2, date: "2025-06-05", readTime: 5,
     tags: "diplomacia,itamaraty,relações exteriores,embaixador",
     image: "", status: "published", featured: false
   },
   {
-    id: 5, title: "Análise: O colapso do centro político e o que esperar das eleições de 2026",
+    id: 5, title: "Análise: O colapso do centro político e as eleições de 2026",
     excerpt: "A fragmentação dos partidos de centro no Brasil não é fenômeno isolado — ela espelha uma tendência global que redesenha o mapa político de democracias consolidadas.",
-    body: `Vivemos um momento singular na política brasileira. O centro político, historicamente o espaço de governabilidade e negociação, assiste à sua própria diluição. Partidos que por décadas ocuparam posição de fiel da balança no Congresso Nacional vêm perdendo filiados, financiamento e, sobretudo, narrativa.
+    body: `Vivemos um momento singular na política brasileira. O centro político assiste à sua própria diluição.
 
 ### O fenômeno não é brasileiro
 
-Na Europa, os democratas-cristãos alemães passaram por sua crise mais profunda. Na França, o Partido Socialista praticamente desapareceu. Nos Estados Unidos, a polarização transformou o Partido Republicano em veículo de um populismo que seus fundadores não reconheceriam. O centro é pressionado de ambos os flancos por forças que oferecem respostas simples para problemas complexos.
+Na Europa, os democratas-cristãos alemães passaram por sua crise mais profunda. Na França, o Partido Socialista praticamente desapareceu.
 
 > "Quando a complexidade do mundo real colide com a promessa de simplicidade dos extremos, o eleitor hesitante migra para quem oferece certezas — mesmo que falsas", analisa o cientista político Antonio Lavareda.
 
 ### O mapa de 2026
 
-As projeções indicam que 2026 será a eleição mais fragmentada da Nova República. Com a possibilidade de até 18 partidos com representação na Câmara, a formação de maioria governista exigirá coalizões ainda mais heterogêneas. O candidato que souber construir pontes entre eleitorados antagônicos terá vantagem estrutural.
-
-A questão que permanece é: existe ainda espaço para um discurso de moderação em um ambiente de radicalização crescente? A resposta, provavelmente, está nas ruas — e nas urnas.`,
+As projeções indicam que 2026 será a eleição mais fragmentada da Nova República.`,
     category: "Opinião", author: 1, date: "2025-06-02", readTime: 10,
     tags: "eleições 2026,centro político,análise,polarização,partidos",
     image: "", status: "published", featured: false
   },
   {
     id: 6, title: "STF retoma julgamento sobre criminalização das fake news nas eleições",
-    excerpt: "O plenário do Supremo Tribunal Federal reiniciou o julgamento do conjunto de ações que pode estabelecer limites legais à disseminação de desinformação em período eleitoral.",
-    body: `O Supremo Tribunal Federal (STF) retomou nesta semana o julgamento de ações diretas de inconstitucionalidade que tratam da criminalização da desinformação em contexto eleitoral. A pauta, que estava suspensa por um pedido de vista, retorna em momento de crescente pressão de plataformas de tecnologia e de grupos políticos com interesses opostos.
+    excerpt: "O plenário do Supremo Tribunal Federal reiniciou o julgamento que pode estabelecer limites legais à disseminação de desinformação em período eleitoral.",
+    body: `O STF retomou o julgamento de ações que tratam da criminalização da desinformação em contexto eleitoral.
 
 ### O que está em julgamento
 
-O núcleo da discussão é se o Estado pode tipificar como crime a divulgação consciente de informações falsas com potencial de afetar a decisão do eleitor. De um lado, a tese da liberdade de expressão como direito fundamental quase absoluto. Do outro, a proteção do processo democrático como valor constitucional de igual peso.
+O núcleo da discussão é se o Estado pode tipificar como crime a divulgação consciente de informações falsas com potencial de afetar a decisão do eleitor.
 
-> "Não se trata de limitar a crítica política, a sátira ou a opinião. Trata-se de coibir a mentira deliberada, fabricada para enganar e distorcer a percepção da realidade do eleitor", argumentou a ministra relatora em seu voto.
+> "Não se trata de limitar a crítica política. Trata-se de coibir a mentira deliberada, fabricada para enganar o eleitor."
 
 ### Posições dos ministros
 
-Dos onze ministros, sete já sinalizam posição favorável à possibilidade de criminalização com critérios objetivos. Quatro ministros demonstram maior cautela, temendo que a norma se torne instrumento de censura política nas mãos de governos futuros.
-
-O julgamento deve ser concluído na próxima semana, com impacto direto sobre as eleições municipais de 2026.`,
+Dos onze ministros, sete já sinalizam posição favorável. Quatro demonstram cautela, temendo que a norma se torne instrumento de censura política.`,
     category: "Nacional", author: 3, date: "2025-05-28", readTime: 7,
     tags: "stf,fake news,eleições,desinformação,judiciário",
     image: "", status: "published", featured: false
@@ -1481,17 +1850,17 @@ O julgamento deve ser concluído na próxima semana, com impacto direto sobre as
   {
     id: 7, title: "Cúpula do G20: líderes fecham acordo inédito sobre taxação de super-ricos",
     excerpt: "Os países do G20 chegaram a um acordo de princípio para implementar uma alíquota mínima global de 2% sobre o patrimônio de bilionários, em iniciativa liderada pelo Brasil.",
-    body: `A presidência brasileira do G20 colheu seu fruto mais expressivo na cúpula realizada no Rio de Janeiro: um acordo de princípio assinado por 19 dos 20 membros do bloco para implementar gradualmente uma taxação mínima global sobre o patrimônio de super-ricos.
+    body: `A presidência brasileira do G20 colheu seu fruto mais expressivo: um acordo de princípio assinado por 19 membros para implementar uma taxação mínima global sobre o patrimônio de super-ricos.
 
 ### A proposta brasileira
 
-A iniciativa, apresentada pelo ministro da Fazenda em parceria com economistas do Fundo Monetário Internacional, prevê uma alíquota mínima de 2% sobre o patrimônio líquido de indivíduos com mais de US$ 1 bilhão em ativos. A estimativa é arrecadar entre US$ 200 e US$ 250 bilhões anuais globalmente.
+A iniciativa prevê uma alíquota mínima de 2% sobre o patrimônio líquido de indivíduos com mais de US$ 1 bilhão em ativos.
 
-> "Esta é a primeira vez em décadas que o G20 avança de forma concreta em direção à justiça fiscal global. O Brasil mostrou que presidir o grupo com ambição produz resultados históricos."
+> "Esta é a primeira vez em décadas que o G20 avança concretamente em direção à justiça fiscal global."
 
 ### Obstáculos à implementação
 
-Economistas são cautelosos: acordos de princípio no G20 raramente se traduzem em implementação rápida. Os Estados Unidos — o único membro que não assinou — são um obstáculo central, dado o peso político dos grupos de lobbying favoráveis à manutenção do regime atual. A União Europeia, por sua vez, demonstrou compromisso real com a implementação até 2027.`,
+Os Estados Unidos — o único membro que não assinou — são um obstáculo central dado o peso político dos grupos de lobbying.`,
     category: "Internacional", author: 2, date: "2025-05-20", readTime: 6,
     tags: "g20,taxação,bilionários,economia global,brasil",
     image: "", status: "published", featured: false
@@ -1522,131 +1891,173 @@ const DEFAULT_SETTINGS = {
   ]
 };
 
-// ─── SPRINT 6: STATE MANAGEMENT ───
-let STATE = { articles: [], authors: [], settings: {}, heroArticleId: 1 };
-let currentPage = 'home';
+/* ─────────────────────────────────────
+   STATE
+───────────────────────────────────── */
+const STATE = { articles: [], authors: [], settings: {} };
 let articleEditId = null;
 let confirmCallback = null;
 let visibleCount = 6;
 
 function loadState() {
   try {
-    const a = localStorage.getItem('tp_articles');
+    const a  = localStorage.getItem('tp_articles');
     const au = localStorage.getItem('tp_authors');
-    const s = localStorage.getItem('tp_settings');
-    STATE.articles = a ? JSON.parse(a) : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-    STATE.authors = au ? JSON.parse(au) : JSON.parse(JSON.stringify(DEFAULT_AUTHORS));
-    STATE.settings = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-    if (!STATE.settings.ticker) STATE.settings.ticker = DEFAULT_SETTINGS.ticker;
+    const s  = localStorage.getItem('tp_settings');
+    STATE.articles = a  ? JSON.parse(a)  : structuredClone(DEFAULT_ARTICLES);
+    STATE.authors  = au ? JSON.parse(au) : structuredClone(DEFAULT_AUTHORS);
+    STATE.settings = s  ? JSON.parse(s)  : structuredClone(DEFAULT_SETTINGS);
+    // Ensure required fields
+    if (!STATE.settings.ticker)        STATE.settings.ticker = DEFAULT_SETTINGS.ticker;
     if (!STATE.settings.heroArticleId) STATE.settings.heroArticleId = 1;
   } catch(e) {
-    STATE.articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-    STATE.authors = JSON.parse(JSON.stringify(DEFAULT_AUTHORS));
-    STATE.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    STATE.articles = structuredClone(DEFAULT_ARTICLES);
+    STATE.authors  = structuredClone(DEFAULT_AUTHORS);
+    STATE.settings = structuredClone(DEFAULT_SETTINGS);
   }
 }
 
 function saveState() {
-  localStorage.setItem('tp_articles', JSON.stringify(STATE.articles));
-  localStorage.setItem('tp_authors', JSON.stringify(STATE.authors));
-  localStorage.setItem('tp_settings', JSON.stringify(STATE.settings));
-}
-
-function getPublished() {
-  return STATE.articles.filter(a => a.status === 'published');
-}
-
-function getAuthor(id) {
-  return STATE.authors.find(a => a.id == id) || { name: 'Redação', title: '', photo: '', bio: '' };
-}
-
-function nextId(arr) {
-  return arr.length ? Math.max(...arr.map(a => a.id)) + 1 : 1;
-}
-
-// ─── DATE ───
-function formatDate(dateStr) {
   try {
-    const d = new Date(dateStr + 'T12:00:00');
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-  } catch(e) { return dateStr; }
+    localStorage.setItem('tp_articles', JSON.stringify(STATE.articles));
+    localStorage.setItem('tp_authors',  JSON.stringify(STATE.authors));
+    localStorage.setItem('tp_settings', JSON.stringify(STATE.settings));
+  } catch(e) {
+    // localStorage quota exceeded (large base64 images)
+    showToast('Aviso: armazenamento local cheio. Remova imagens antigas.', 'error');
+  }
 }
 
+const getPublished = () => STATE.articles.filter(a => a.status === 'published');
+const getAuthor = id => STATE.authors.find(a => a.id == id) || { name: 'Redação', title: '', photo: '', bio: '' };
+const nextId = arr => arr.length ? Math.max(...arr.map(a => a.id)) + 1 : 1;
+const catClass = cat => cat.toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/\s+/g,'-');
+
+/* ─────────────────────────────────────
+   DATE
+───────────────────────────────────── */
+function formatDate(ds) {
+  try {
+    return new Date(ds + 'T12:00:00')
+      .toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+  } catch(e) { return ds || ''; }
+}
 function setClock() {
-  const now = new Date();
-  document.getElementById('current-date').textContent =
-    now.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+  const el = document.getElementById('current-date');
+  if (el) el.textContent = new Date().toLocaleDateString('pt-BR',
+    { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
 }
 
-// ─── APPLY SETTINGS ───
+/* ─────────────────────────────────────
+   SETTINGS / THEME
+───────────────────────────────────── */
 function applySettings() {
   const s = STATE.settings;
   document.title = s.siteName || 'Tribuna Política';
-  document.getElementById('site-name-display').textContent = s.siteName || 'Tribuna Política';
-  document.getElementById('site-slogan-display').textContent = s.slogan || '';
-  document.getElementById('footer-site-name').textContent = s.siteName || 'Tribuna Política';
-  document.getElementById('footer-slogan-text').textContent = s.about || '';
-  document.getElementById('footer-credits').textContent = `© ${new Date().getFullYear()} ${s.siteName || 'Tribuna Política'} · Todos os direitos reservados`;
+
+  _setTxt('site-name-display', s.siteName || 'Tribuna Política');
+  _setTxt('site-slogan-display', s.slogan || '');
+  _setTxt('footer-site-name', s.siteName || 'Tribuna Política');
+  _setTxt('footer-slogan-text', s.about || '');
+  _setTxt('footer-credits', `© ${new Date().getFullYear()} ${s.siteName || 'Tribuna Política'} · Todos os direitos reservados`);
+
   if (s.accentColor) {
-    document.documentElement.style.setProperty('--crimson', s.accentColor);
-    document.documentElement.style.setProperty('--crimson-dk', darkenColor(s.accentColor, 20));
+    const r = document.documentElement;
+    r.style.setProperty('--c-accent',    s.accentColor);
+    r.style.setProperty('--c-accent-dk', darkenColor(s.accentColor, 20));
+    r.style.setProperty('--c-accent-lt', hexToRgba(s.accentColor, 0.08));
   }
+
+  const logoImg  = document.getElementById('logo-img');
+  const logoIcon = document.getElementById('logo-icon');
   if (s.logo) {
-    document.getElementById('logo-img').src = s.logo;
-    document.getElementById('logo-img').style.display = 'block';
-    document.getElementById('logo-icon').style.display = 'none';
+    logoImg.src = s.logo; logoImg.style.display = 'block';
+    if (logoIcon) logoIcon.style.display = 'none';
   } else {
-    document.getElementById('logo-img').style.display = 'none';
-    document.getElementById('logo-icon').style.display = 'flex';
-    document.getElementById('logo-icon').textContent = (s.siteName || 'T')[0].toUpperCase();
+    logoImg.style.display = 'none';
+    if (logoIcon) {
+      logoIcon.style.display = 'flex';
+      logoIcon.textContent = (s.siteName || 'T')[0].toUpperCase();
+    }
   }
-  if (s.aboutPage) document.getElementById('about-content').innerHTML = s.aboutPage.split('\n').map(p => p ? `<p>${p}</p>` : '').join('');
+
+  if (s.aboutPage) {
+    document.getElementById('about-content').innerHTML =
+      s.aboutPage.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('');
+  }
   buildTicker();
 }
 
-function darkenColor(hex, amount) {
+function _setTxt(id, txt) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = txt;
+}
+
+function darkenColor(hex, amt) {
   try {
-    let r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-    r = Math.max(0,r-amount); g = Math.max(0,g-amount); b = Math.max(0,b-amount);
+    let r = parseInt(hex.slice(1,3),16),
+        g = parseInt(hex.slice(3,5),16),
+        b = parseInt(hex.slice(5,7),16);
+    r = Math.max(0,r-amt); g = Math.max(0,g-amt); b = Math.max(0,b-amt);
     return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
   } catch(e) { return hex; }
 }
 
-// ─── TICKER ───
-function buildTicker() {
-  const track = document.getElementById('ticker-track');
-  const items = STATE.settings.ticker || DEFAULT_SETTINGS.ticker;
-  const doubled = [...items, ...items];
-  track.innerHTML = doubled.map(t => `<span class="ticker-item">⬥ ${t}</span>`).join('');
+function hexToRgba(hex, alpha) {
+  try {
+    const r = parseInt(hex.slice(1,3),16),
+          g = parseInt(hex.slice(3,5),16),
+          b = parseInt(hex.slice(5,7),16);
+    return `rgba(${r},${g},${b},${alpha})`;
+  } catch(e) { return `rgba(192,39,45,${alpha})`; }
 }
 
-// ─── HERO ───
+/* ─────────────────────────────────────
+   TICKER
+───────────────────────────────────── */
+function buildTicker() {
+  const track = document.getElementById('ticker-track');
+  if (!track) return;
+  const items = STATE.settings.ticker || DEFAULT_SETTINGS.ticker;
+  const doubled = [...items, ...items]; // seamless loop
+  track.innerHTML = doubled.map(t =>
+    `<span class="ticker-item">⬥ ${escHtml(t)}</span>`
+  ).join('');
+}
+
+/* ─────────────────────────────────────
+   HERO
+───────────────────────────────────── */
 function renderHero() {
-  const heroId = STATE.settings.heroArticleId;
   const articles = getPublished();
-  const art = articles.find(a => a.id == heroId) || articles[0];
+  const art = articles.find(a => a.id == STATE.settings.heroArticleId) || articles[0];
   if (!art) return;
+
   const heroImg = STATE.settings.heroImage || art.image;
   const bg = document.getElementById('hero-bg');
   if (heroImg) {
-    bg.src = heroImg; bg.style.display = 'block';
-    bg.style.filter = 'brightness(0.45) saturate(1.1)';
+    bg.src = heroImg;
+    bg.style.cssText = 'display:block;filter:brightness(0.45) saturate(1.1)';
   } else {
     bg.src = ''; bg.style.display = 'none';
   }
-  document.getElementById('hero-category').textContent = art.category;
-  document.getElementById('hero-title').textContent = art.title;
-  document.getElementById('hero-excerpt').textContent = art.excerpt;
-  document.getElementById('hero-read-time').textContent = `${art.readTime || 5} min de leitura`;
+
+  _setTxt('hero-category', art.category);
+  _setTxt('hero-title',    art.title);
+  _setTxt('hero-excerpt',  art.excerpt);
+  _setTxt('hero-read-time', `${art.readTime || 5} min de leitura`);
+
   const author = getAuthor(art.author);
-  document.getElementById('hero-author-name').textContent = author.name;
-  document.getElementById('hero-author-date').textContent = formatDate(art.date);
+  _setTxt('hero-author-name', author.name);
+  _setTxt('hero-author-date', formatDate(art.date));
+
   const avatarEl = document.getElementById('hero-author-avatar');
-  if (author.photo) {
-    avatarEl.innerHTML = `<img src="${author.photo}" alt="${author.name}">`;
-  } else {
-    avatarEl.textContent = author.name[0];
-  }
+  avatarEl.innerHTML = author.photo
+    ? `<img src="${author.photo}" alt="${escHtml(author.name)}" loading="lazy">`
+    : escHtml(author.name[0]);
+
   document.getElementById('hero').dataset.articleId = art.id;
 }
 
@@ -1655,40 +2066,57 @@ function openHeroArticle() {
   if (id) openArticle(id);
 }
 
-// ─── ARTICLE CARD ───
+/* ─────────────────────────────────────
+   ARTICLE CARD BUILDER
+───────────────────────────────────── */
 function buildCard(art, featured = false) {
   const author = getAuthor(art.author);
-  const catClass = art.category.toLowerCase().replace('ã','a').replace('é','e').replace('ç','c');
+  const cc = catClass(art.category);
   const avatarHtml = author.photo
-    ? `<img src="${author.photo}" alt="${author.name}">`
-    : `<div class="mini-avatar">${author.name[0]}</div>`;
+    ? `<img src="${author.photo}" alt="${escHtml(author.name)}" loading="lazy">`
+    : `<div class="mini-av">${escHtml(author.name[0])}</div>`;
   const imgHtml = art.image
-    ? `<img src="${art.image}" alt="${art.title}" loading="lazy">`
-    : `<div class="placeholder-icon">📰</div>`;
+    ? `<img src="${art.image}" alt="${escHtml(art.title)}" loading="lazy">`
+    : `<span class="placeholder-icon" aria-hidden="true">📰</span>`;
+
   return `
-    <div class="article-card${featured ? ' featured' : ''}" onclick="openArticle(${art.id})">
-      <div class="card-image">${imgHtml}</div>
-      <div class="card-body">
-        <span class="category-badge ${catClass}">${art.category}</span>
-        <div class="card-title">${art.title}</div>
-        <p class="card-excerpt">${art.excerpt}</p>
-        <div class="card-footer">
-          <div class="card-author">${avatarHtml}<span>${author.name}</span></div>
-          <span class="card-date">${formatDate(art.date)}</span>
-        </div>
+  <article class="article-card${featured ? ' featured' : ''}" data-id="${art.id}" tabindex="0" role="button" aria-label="${escHtml(art.title)}">
+    <div class="card-img">${imgHtml}</div>
+    <div class="card-body">
+      <span class="cat-badge ${cc}">${escHtml(art.category)}</span>
+      <div class="card-title">${escHtml(art.title)}</div>
+      <p class="card-excerpt">${escHtml(art.excerpt)}</p>
+      <div class="card-footer">
+        <div class="card-author">${avatarHtml}<span>${escHtml(author.name)}</span></div>
+        <span class="card-date">${formatDate(art.date)}</span>
       </div>
-    </div>`;
+    </div>
+  </article>`;
 }
 
-// ─── HOME RENDER ───
-function renderHome(articles) {
+/* Event delegation for article cards */
+document.addEventListener('click', function(e) {
+  const card = e.target.closest('.article-card');
+  if (card && card.dataset.id) openArticle(card.dataset.id);
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const card = e.target.closest('.article-card');
+    if (card && card.dataset.id) openArticle(card.dataset.id);
+  }
+});
+
+/* ─────────────────────────────────────
+   HOME
+───────────────────────────────────── */
+function renderHome() {
   const grid = document.getElementById('articles-grid');
-  const published = articles || getPublished().slice(0, visibleCount);
+  const published = getPublished().slice(0, visibleCount);
   if (!published.length) {
     grid.innerHTML = '<div class="empty-state"><div class="icon">📰</div><h3>Nenhum artigo publicado</h3><p>Adicione artigos no painel admin.</p></div>';
-    return;
+  } else {
+    grid.innerHTML = published.map((art, i) => buildCard(art, i === 0)).join('');
   }
-  grid.innerHTML = published.map((art, i) => buildCard(art, i === 0)).join('');
   const btn = document.getElementById('load-more-btn');
   btn.style.display = getPublished().length > visibleCount ? 'block' : 'none';
 }
@@ -1698,46 +2126,55 @@ function loadMoreArticles() {
   renderHome();
 }
 
-// ─── SIDEBAR ───
 function renderSidebar() {
-  // Most Read (top 5 by date desc)
   const top5 = getPublished().slice(0, 5);
   document.getElementById('most-read-list').innerHTML = top5.map((art, i) => `
-    <div class="most-read-item" onclick="openArticle(${art.id})">
-      <div class="most-read-num">0${i+1}</div>
+    <div class="most-read-item" data-id="${art.id}" role="button" tabindex="0" aria-label="${escHtml(art.title)}">
+      <div class="most-read-num" aria-hidden="true">0${i+1}</div>
       <div>
-        <div class="most-read-title">${art.title}</div>
-        <div class="most-read-cat">${art.category}</div>
+        <div class="most-read-title">${escHtml(art.title)}</div>
+        <div class="most-read-cat">${escHtml(art.category)}</div>
       </div>
     </div>`).join('');
 
-  // Categories
+  document.querySelectorAll('.most-read-item').forEach(el => {
+    el.addEventListener('click', () => openArticle(el.dataset.id));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') openArticle(el.dataset.id); });
+  });
+
   const cats = {};
   getPublished().forEach(a => { cats[a.category] = (cats[a.category] || 0) + 1; });
   document.getElementById('sidebar-categories').innerHTML = Object.entries(cats)
     .sort((a,b) => b[1]-a[1])
     .map(([cat, count]) => `
-      <div class="cat-item" onclick="filterCategory('${cat}')">
-        <span class="cat-name">${cat}</span>
+      <div class="cat-item" role="button" tabindex="0" onclick="filterCategory('${escHtml(cat)}')"
+        onkeydown="if(event.key==='Enter')filterCategory('${escHtml(cat)}')">
+        <span class="cat-name">${escHtml(cat)}</span>
         <span class="cat-count">${count}</span>
       </div>`).join('');
 }
 
-// ─── PAGES ───
+/* ─────────────────────────────────────
+   PAGES
+───────────────────────────────────── */
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById(name + '-page');
-  if (pg) { pg.classList.add('active'); currentPage = name; }
-  window.scrollTo(0, 0);
-  if (name === 'home') { visibleCount = 6; renderHome(); renderSidebar(); renderHero(); }
+  if (pg) pg.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'home') {
+    visibleCount = 6;
+    renderHome(); renderSidebar(); renderHero();
+  }
 }
 
 function filterCategory(cat) {
   const articles = getPublished().filter(a => a.category === cat);
-  document.getElementById('cat-page-title').textContent = cat;
-  document.getElementById('cat-page-desc').textContent = `${articles.length} artigo(s) em ${cat}`;
-  const grid = document.getElementById('cat-articles-grid');
-  grid.innerHTML = articles.length ? articles.map(a => buildCard(a)).join('') : '<div class="empty-state"><div class="icon">📂</div><h3>Nenhum artigo</h3></div>';
+  _setTxt('cat-page-title', cat);
+  _setTxt('cat-page-desc', `${articles.length} artigo(s) em ${cat}`);
+  document.getElementById('cat-articles-grid').innerHTML = articles.length
+    ? articles.map(a => buildCard(a)).join('')
+    : '<div class="empty-state"><div class="icon">📂</div><h3>Nenhum artigo</h3></div>';
   showPage('category');
 }
 
@@ -1745,60 +2182,63 @@ function doSearch() {
   const q = document.getElementById('search-input').value.trim().toLowerCase();
   if (!q) return;
   const results = getPublished().filter(a =>
-    a.title.toLowerCase().includes(q) ||
-    a.excerpt.toLowerCase().includes(q) ||
-    a.body.toLowerCase().includes(q) ||
-    a.tags.toLowerCase().includes(q)
+    [a.title, a.excerpt, a.body, a.tags].some(f => f && f.toLowerCase().includes(q))
   );
-  document.getElementById('search-page-title').textContent = `Resultados para: "${document.getElementById('search-input').value}"`;
-  document.getElementById('search-count').textContent = `${results.length} resultado(s) encontrado(s)`;
-  const grid = document.getElementById('search-articles-grid');
+  _setTxt('search-page-title', `Resultados para: "${document.getElementById('search-input').value}"`);
+  _setTxt('search-count', `${results.length} resultado(s) encontrado(s)`);
+  const grid  = document.getElementById('search-articles-grid');
   const empty = document.getElementById('search-empty');
-  if (results.length) {
-    grid.innerHTML = results.map(a => buildCard(a)).join('');
-    empty.style.display = 'none';
-  } else {
-    grid.innerHTML = '';
-    empty.style.display = 'block';
-  }
+  grid.innerHTML = results.length ? results.map(a => buildCard(a)).join('') : '';
+  empty.style.display = results.length ? 'none' : 'block';
   showPage('search');
 }
 
-// ─── ARTICLE PAGE ───
+/* ─────────────────────────────────────
+   ARTICLE PAGE
+───────────────────────────────────── */
 function openArticle(id) {
   const art = STATE.articles.find(a => a.id == id);
   if (!art) return;
   const author = getAuthor(art.author);
-  const catClass = art.category.toLowerCase().replace('ã','a').replace('é','e').replace('ç','c');
-  // Hero
-  const heroDiv = document.getElementById('article-hero-img');
+  const cc = catClass(art.category);
+
+  // Hero image
+  const hw = document.getElementById('article-hero-wrap');
   if (art.image) {
-    heroDiv.innerHTML = `<img src="${art.image}" alt="${art.title}">`;
-    heroDiv.style.opacity = 1;
+    hw.innerHTML = `<img src="${art.image}" alt="${escHtml(art.title)}" loading="lazy">`;
   } else {
-    heroDiv.innerHTML = `<span style="font-size:60px;opacity:.15">📰</span>`;
+    hw.innerHTML = `<div class="article-hero-placeholder">📰</div>`;
   }
+
   // Header
-  document.getElementById('art-category').innerHTML = `<span class="category-badge ${catClass}">${art.category}</span>`;
-  document.getElementById('art-title').textContent = art.title;
-  document.getElementById('art-excerpt').textContent = art.excerpt;
-  document.getElementById('art-author-name').textContent = author.name;
-  document.getElementById('art-author-date').textContent = `${formatDate(art.date)} · ${author.title || 'Redação'}`;
-  document.getElementById('art-read-time').textContent = `${art.readTime || 5} min de leitura`;
+  document.getElementById('art-category').innerHTML =
+    `<span class="cat-badge ${cc}">${escHtml(art.category)}</span>`;
+  _setTxt('art-title',       art.title);
+  _setTxt('art-excerpt',     art.excerpt);
+  _setTxt('art-author-name', author.name);
+  _setTxt('art-author-date', `${formatDate(art.date)} · ${author.title || 'Redação'}`);
+  _setTxt('art-read-time',   `${art.readTime || 5} min de leitura`);
+
   const avatarEl = document.getElementById('art-author-avatar');
-  if (author.photo) avatarEl.innerHTML = `<img src="${author.photo}" alt="${author.name}">`;
-  else avatarEl.textContent = author.name[0];
-  // Body (parse markdown-lite)
+  avatarEl.innerHTML = author.photo
+    ? `<img src="${author.photo}" alt="${escHtml(author.name)}">`
+    : escHtml(author.name[0]);
+
+  // Body
   document.getElementById('art-body').innerHTML = parseBody(art.body);
+
   // Tags
   const tags = art.tags ? art.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
   document.getElementById('art-tags').innerHTML = tags.map(t =>
-    `<span class="tag-pill" onclick="doSearchTag('${t}')">${t}</span>`).join('');
+    `<span class="tag-pill" role="button" tabindex="0" onclick="doSearchTag('${escHtml(t)}')">${escHtml(t)}</span>`
+  ).join('');
+
   // Related
   const related = getPublished().filter(a => a.id !== art.id && a.category === art.category).slice(0,3);
   document.getElementById('related-grid').innerHTML = related.length
     ? related.map(a => buildCard(a)).join('')
-    : '<p style="color:var(--text-muted);font-size:14px">Nenhum artigo relacionado.</p>';
+    : '<p style="color:var(--c-text-muted);font-size:14px">Nenhum artigo relacionado.</p>';
+
   showPage('article');
 }
 
@@ -1807,9 +2247,9 @@ function parseBody(text) {
   return text.split('\n\n').map(block => {
     block = block.trim();
     if (!block) return '';
-    if (block.startsWith('### ')) return `<h3>${block.slice(4)}</h3>`;
-    if (block.startsWith('> ')) return `<blockquote>${block.slice(2)}</blockquote>`;
-    return `<p>${block.replace(/\n/g,' ')}</p>`;
+    if (block.startsWith('### ')) return `<h3>${escHtml(block.slice(4))}</h3>`;
+    if (block.startsWith('> '))   return `<blockquote>${escHtml(block.slice(2))}</blockquote>`;
+    return `<p>${escHtml(block).replace(/\n/g,' ')}</p>`;
   }).join('');
 }
 
@@ -1818,7 +2258,9 @@ function doSearchTag(tag) {
   doSearch();
 }
 
-// ─── NEWSLETTER ───
+/* ─────────────────────────────────────
+   NEWSLETTER
+───────────────────────────────────── */
 function subscribeNewsletter() {
   const email = document.getElementById('newsletter-email').value.trim();
   if (!email || !email.includes('@')) { showToast('Por favor, informe um e-mail válido.', 'error'); return; }
@@ -1826,19 +2268,34 @@ function subscribeNewsletter() {
   showToast('Inscrição realizada com sucesso! 📧', 'success');
 }
 
-// ─── LOGIN ───
+/* ─────────────────────────────────────
+   MOBILE NAV
+───────────────────────────────────── */
+function openMobileNav() {
+  const nav = document.getElementById('mobile-nav');
+  nav.classList.add('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* ─────────────────────────────────────
+   LOGIN
+───────────────────────────────────── */
 function openAdmin() {
   if (sessionStorage.getItem('tp_admin')) { openAdminPanel(); return; }
   document.getElementById('login-overlay').classList.add('open');
   setTimeout(() => document.getElementById('admin-password').focus(), 300);
 }
-
 function closeLoginModal() {
   document.getElementById('login-overlay').classList.remove('open');
   document.getElementById('admin-password').value = '';
   document.getElementById('login-error').style.display = 'none';
 }
-
 function doLogin() {
   const pw = document.getElementById('admin-password').value;
   if (pw === 'admin123' || pw === 'tribuna') {
@@ -1852,33 +2309,61 @@ function doLogin() {
   }
 }
 
-// ─── ADMIN PANEL ───
+/* ─────────────────────────────────────
+   ADMIN PANEL
+───────────────────────────────────── */
 function openAdminPanel() {
   document.getElementById('admin-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
   refreshAdminData();
   switchAdminTab('dashboard');
 }
-
 function closeAdmin() {
   document.getElementById('admin-panel').classList.remove('open');
+  document.body.style.overflow = '';
+  closeAdminSidebar();
   renderHome(); renderSidebar(); renderHero(); applySettings();
 }
+
+/* Sidebar toggle for mobile */
+function toggleAdminSidebar() {
+  const sb  = document.getElementById('admin-sidebar');
+  const ov  = document.getElementById('admin-sidebar-overlay');
+  const open = sb.classList.toggle('open');
+  ov.classList.toggle('visible', open);
+}
+function closeAdminSidebar() {
+  document.getElementById('admin-sidebar').classList.remove('open');
+  document.getElementById('admin-sidebar-overlay').classList.remove('visible');
+}
+
+const TAB_TITLES = {
+  dashboard: 'Dashboard', articles: 'Artigos', 'new-article': 'Novo Artigo',
+  authors: 'Autores', settings: 'Configurações', 'hero-settings': 'Hero / Capa'
+};
 
 function switchAdminTab(tab) {
   document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
-  const el = document.getElementById('tab-' + tab);
-  if (el) el.classList.add('active');
+
+  const tabEl = document.getElementById('tab-' + tab);
+  if (tabEl) tabEl.classList.add('active');
+
+  // Activate sidebar item
   document.querySelectorAll('.admin-nav-item').forEach(n => {
-    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${tab}'`)) n.classList.add('active');
+    if (n.textContent.trim().toLowerCase().includes(
+      (TAB_TITLES[tab] || '').toLowerCase().split(' ')[0].toLowerCase()
+    )) n.classList.add('active');
   });
-  const titles = { dashboard:'Dashboard', articles:'Artigos', 'new-article':'Novo Artigo', authors:'Autores', settings:'Configurações', 'hero-settings':'Hero / Capa' };
-  document.getElementById('admin-tab-title').textContent = titles[tab] || tab;
-  if (tab === 'dashboard') renderDashboard();
-  if (tab === 'articles') renderArticlesList();
-  if (tab === 'new-article') resetArticleForm();
-  if (tab === 'authors') renderAuthors();
-  if (tab === 'settings') loadSettingsForm();
+
+  _setTxt('admin-tab-title', TAB_TITLES[tab] || tab);
+  closeAdminSidebar();
+
+  if (tab === 'dashboard')     renderDashboard();
+  if (tab === 'articles')      renderArticlesList();
+  if (tab === 'new-article')   resetArticleForm();
+  if (tab === 'authors')       renderAuthors();
+  if (tab === 'settings')      loadSettingsForm();
   if (tab === 'hero-settings') loadHeroSettingsForm();
 }
 
@@ -1887,41 +2372,47 @@ function refreshAdminData() {
   loadSettingsForm(); loadHeroSettingsForm();
 }
 
-// ─── DASHBOARD ───
+/* ─────────────────────────────────────
+   DASHBOARD
+───────────────────────────────────── */
 function renderDashboard() {
-  const arts = STATE.articles;
+  const arts      = STATE.articles;
   const published = arts.filter(a => a.status === 'published');
-  const drafts = arts.filter(a => a.status === 'draft');
-  document.getElementById('stat-total-articles').textContent = arts.length;
-  document.getElementById('stat-published').textContent = published.length;
-  document.getElementById('stat-drafts').textContent = drafts.length;
-  document.getElementById('stat-authors').textContent = STATE.authors.length;
-  document.getElementById('dashboard-recent-tbody').innerHTML = arts.slice(-6).reverse().map(a => buildArticleRow(a, false)).join('');
+  const drafts    = arts.filter(a => a.status === 'draft');
+  _setTxt('stat-total-articles', arts.length);
+  _setTxt('stat-published',      published.length);
+  _setTxt('stat-drafts',         drafts.length);
+  _setTxt('stat-authors',        STATE.authors.length);
+  document.getElementById('dashboard-recent-tbody').innerHTML =
+    arts.slice(-6).reverse().map(a => buildArticleRow(a, false)).join('');
 }
 
 function buildArticleRow(art, withActions = true) {
   const author = getAuthor(art.author);
   const statusClass = art.status === 'published' ? 'status-published' : 'status-draft';
   const statusLabel = art.status === 'published' ? 'Publicado' : 'Rascunho';
-  const actions = withActions ? `
-    <td><div class="actions-cell">
-      <button class="btn btn-ghost btn-sm" onclick="editArticle(${art.id})" title="Editar">✏️</button>
-      <button class="btn btn-ghost btn-sm" onclick="previewArticle(${art.id})" title="Ver">👁️</button>
-      <button class="btn btn-ghost btn-sm" onclick="confirmDelete('article', ${art.id})" title="Excluir">🗑️</button>
+  const actions = withActions ? `<td>
+    <div class="actions-cell">
+      <button class="btn btn-ghost btn-sm" onclick="editArticle(${art.id})" title="Editar" aria-label="Editar artigo">✏️</button>
+      <button class="btn btn-ghost btn-sm" onclick="previewArticle(${art.id})" title="Visualizar" aria-label="Visualizar artigo">👁️</button>
+      <button class="btn btn-ghost btn-sm" onclick="confirmDelete('article',${art.id})" title="Excluir" aria-label="Excluir artigo">🗑️</button>
     </div></td>` : '<td></td>';
   return `<tr>
-    <td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${art.title}</td>
-    <td><span class="category-badge ${art.category.toLowerCase()}">${art.category}</span></td>
-    <td style="color:var(--text-muted)">${author.name}</td>
-    <td style="color:var(--text-muted);font-size:12px">${formatDate(art.date)}</td>
+    <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600">${escHtml(art.title)}</td>
+    <td><span class="cat-badge ${catClass(art.category)}">${escHtml(art.category)}</span></td>
+    <td style="color:var(--c-text-muted);white-space:nowrap">${escHtml(author.name)}</td>
+    <td style="color:var(--c-text-muted);font-size:12px;white-space:nowrap">${formatDate(art.date)}</td>
     <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
     ${actions}
   </tr>`;
 }
 
-// ─── ARTICLES LIST ───
+/* ─────────────────────────────────────
+   ARTICLES LIST
+───────────────────────────────────── */
 function renderArticlesList() {
-  document.getElementById('articles-list-tbody').innerHTML = STATE.articles.map(a => buildArticleRow(a, true)).join('');
+  document.getElementById('articles-list-tbody').innerHTML =
+    STATE.articles.map(a => buildArticleRow(a, true)).join('');
 }
 
 function editArticle(id) {
@@ -1929,21 +2420,23 @@ function editArticle(id) {
   if (!art) return;
   articleEditId = id;
   document.getElementById('edit-article-id').value = id;
-  document.getElementById('article-form-title').textContent = 'Editar Artigo';
-  document.getElementById('art-f-title').value = art.title;
-  document.getElementById('art-f-excerpt').value = art.excerpt;
-  document.getElementById('art-f-body').value = art.body;
+  _setTxt('article-form-title', 'Editar Artigo');
+  document.getElementById('art-f-title').value    = art.title;
+  document.getElementById('art-f-excerpt').value  = art.excerpt;
+  document.getElementById('art-f-body').value     = art.body;
   document.getElementById('art-f-category').value = art.category;
-  document.getElementById('art-f-tags').value = art.tags || '';
-  document.getElementById('art-f-date').value = art.date;
+  document.getElementById('art-f-tags').value     = art.tags || '';
+  document.getElementById('art-f-date').value     = art.date;
   document.getElementById('art-f-readtime').value = art.readTime || 5;
-  document.getElementById('art-img-data').value = art.image || '';
+  document.getElementById('art-img-data').value   = art.image || '';
+
   const prev = document.getElementById('art-img-preview');
   if (art.image) { prev.src = art.image; prev.classList.add('visible'); }
   else { prev.src = ''; prev.classList.remove('visible'); }
+
   populateAuthorSelect('art-f-author', art.author);
   switchAdminTab('new-article');
-  document.getElementById('article-form-title').textContent = 'Editar Artigo';
+  _setTxt('article-form-title', 'Editar Artigo');
 }
 
 function previewArticle(id) {
@@ -1954,12 +2447,13 @@ function previewArticle(id) {
 function resetArticleForm() {
   articleEditId = null;
   document.getElementById('edit-article-id').value = '';
-  document.getElementById('article-form-title').textContent = 'Novo Artigo';
-  ['art-f-title','art-f-excerpt','art-f-body','art-f-tags'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('art-f-readtime').value = 5;
-  document.getElementById('art-f-date').value = new Date().toISOString().slice(0,10);
-  document.getElementById('art-f-category').value = 'Nacional';
-  document.getElementById('art-img-data').value = '';
+  _setTxt('article-form-title', 'Novo Artigo');
+  ['art-f-title','art-f-excerpt','art-f-body','art-f-tags'].forEach(id =>
+    { const el = document.getElementById(id); if(el) el.value = ''; });
+  document.getElementById('art-f-readtime').value  = 5;
+  document.getElementById('art-f-date').value      = new Date().toISOString().slice(0,10);
+  document.getElementById('art-f-category').value  = 'Nacional';
+  document.getElementById('art-img-data').value    = '';
   const prev = document.getElementById('art-img-preview');
   prev.src = ''; prev.classList.remove('visible');
   populateAuthorSelect('art-f-author', null);
@@ -1968,35 +2462,37 @@ function resetArticleForm() {
 function populateAuthorSelect(selectId, selectedId) {
   const sel = document.getElementById(selectId);
   sel.innerHTML = STATE.authors.map(a =>
-    `<option value="${a.id}" ${a.id == selectedId ? 'selected' : ''}>${a.name}</option>`
+    `<option value="${a.id}" ${a.id == selectedId ? 'selected' : ''}>${escHtml(a.name)}</option>`
   ).join('');
 }
 
 function saveArticle(status) {
-  const title = document.getElementById('art-f-title').value.trim();
+  const title   = document.getElementById('art-f-title').value.trim();
   const excerpt = document.getElementById('art-f-excerpt').value.trim();
-  const body = document.getElementById('art-f-body').value.trim();
-  if (!title) { showToast('O título é obrigatório.', 'error'); return; }
+  if (!title)   { showToast('O título é obrigatório.', 'error'); return; }
   if (!excerpt) { showToast('O resumo é obrigatório.', 'error'); return; }
-  const editId = document.getElementById('edit-article-id').value;
+
   const data = {
-    title, excerpt, body,
+    title, excerpt,
+    body:     document.getElementById('art-f-body').value.trim(),
     category: document.getElementById('art-f-category').value,
-    tags: document.getElementById('art-f-tags').value,
-    author: parseInt(document.getElementById('art-f-author').value),
-    date: document.getElementById('art-f-date').value || new Date().toISOString().slice(0,10),
+    tags:     document.getElementById('art-f-tags').value,
+    author:   parseInt(document.getElementById('art-f-author').value),
+    date:     document.getElementById('art-f-date').value || new Date().toISOString().slice(0,10),
     readTime: parseInt(document.getElementById('art-f-readtime').value) || 5,
-    image: document.getElementById('art-img-data').value,
+    image:    document.getElementById('art-img-data').value,
     status, featured: false
   };
+
+  const editId = document.getElementById('edit-article-id').value;
   if (editId) {
     const idx = STATE.articles.findIndex(a => a.id == editId);
     if (idx !== -1) STATE.articles[idx] = { ...STATE.articles[idx], ...data };
-    showToast('Artigo atualizado com sucesso! ✅', 'success');
+    showToast('Artigo atualizado! ✅', 'success');
   } else {
     data.id = nextId(STATE.articles);
     STATE.articles.unshift(data);
-    showToast('Artigo criado com sucesso! 🎉', 'success');
+    showToast('Artigo criado! 🎉', 'success');
   }
   saveState();
   renderArticlesList(); renderDashboard();
@@ -2004,8 +2500,10 @@ function saveArticle(status) {
 }
 
 function confirmDelete(type, id) {
-  document.getElementById('confirm-text').textContent =
-    type === 'article' ? 'Tem certeza que deseja excluir este artigo? Esta ação não pode ser desfeita.' : 'Tem certeza que deseja excluir este autor?';
+  _setTxt('confirm-text',
+    type === 'article'
+      ? 'Tem certeza que deseja excluir este artigo? Esta ação não pode ser desfeita.'
+      : 'Tem certeza que deseja excluir este autor?');
   confirmCallback = () => {
     if (type === 'article') {
       STATE.articles = STATE.articles.filter(a => a.id !== id);
@@ -2020,39 +2518,39 @@ function confirmDelete(type, id) {
   };
   document.getElementById('confirm-overlay').classList.add('open');
 }
-
 function closeConfirm() {
   document.getElementById('confirm-overlay').classList.remove('open');
   confirmCallback = null;
 }
-
-document.getElementById('confirm-ok-btn').onclick = () => {
+document.getElementById('confirm-ok-btn').addEventListener('click', () => {
   if (confirmCallback) confirmCallback();
   closeConfirm();
-};
+});
 
-// ─── AUTHORS ───
+/* ─────────────────────────────────────
+   AUTHORS
+───────────────────────────────────── */
 function renderAuthors() {
-  const grid = document.getElementById('authors-grid');
-  grid.innerHTML = STATE.authors.map(a => `
+  document.getElementById('authors-grid').innerHTML = STATE.authors.map(a => `
     <div class="author-card">
       <div class="author-card-photo">
-        ${a.photo ? `<img src="${a.photo}" alt="${a.name}">` : a.name[0]}
+        ${a.photo ? `<img src="${a.photo}" alt="${escHtml(a.name)}" loading="lazy">` : escHtml(a.name[0])}
       </div>
-      <h3>${a.name}</h3>
-      <p>${a.title ? `<strong style="color:var(--crimson)">${a.title}</strong><br>` : ''}${a.bio || ''}</p>
+      <h3>${escHtml(a.name)}</h3>
+      <p>${a.title ? `<strong style="color:var(--c-accent)">${escHtml(a.title)}</strong><br>` : ''}${escHtml(a.bio || '')}</p>
       <div class="author-actions">
         <button class="btn btn-outline btn-sm" onclick="editAuthor(${a.id})">✏️ Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="confirmDelete('author', ${a.id})">🗑️</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('author',${a.id})">🗑️</button>
       </div>
     </div>`).join('');
 }
 
 function openAuthorForm() {
   document.getElementById('author-form-wrap').style.display = 'block';
-  document.getElementById('author-form-title').textContent = 'Novo Autor';
+  _setTxt('author-form-title', 'Novo Autor');
   document.getElementById('edit-author-id').value = '';
-  ['auth-f-name','auth-f-title','auth-f-bio'].forEach(id => document.getElementById(id).value = '');
+  ['auth-f-name','auth-f-title','auth-f-bio'].forEach(id =>
+    { const el = document.getElementById(id); if(el) el.value = ''; });
   document.getElementById('auth-img-data').value = '';
   const prev = document.getElementById('auth-img-preview');
   prev.src = ''; prev.classList.remove('visible');
@@ -2062,12 +2560,12 @@ function editAuthor(id) {
   const a = STATE.authors.find(x => x.id == id);
   if (!a) return;
   openAuthorForm();
-  document.getElementById('author-form-title').textContent = 'Editar Autor';
+  _setTxt('author-form-title', 'Editar Autor');
   document.getElementById('edit-author-id').value = a.id;
-  document.getElementById('auth-f-name').value = a.name;
-  document.getElementById('auth-f-title').value = a.title || '';
-  document.getElementById('auth-f-bio').value = a.bio || '';
-  document.getElementById('auth-img-data').value = a.photo || '';
+  document.getElementById('auth-f-name').value    = a.name;
+  document.getElementById('auth-f-title').value   = a.title || '';
+  document.getElementById('auth-f-bio').value     = a.bio || '';
+  document.getElementById('auth-img-data').value  = a.photo || '';
   const prev = document.getElementById('auth-img-preview');
   if (a.photo) { prev.src = a.photo; prev.classList.add('visible'); }
 }
@@ -2083,7 +2581,7 @@ function saveAuthor() {
   const data = {
     name,
     title: document.getElementById('auth-f-title').value.trim(),
-    bio: document.getElementById('auth-f-bio').value.trim(),
+    bio:   document.getElementById('auth-f-bio').value.trim(),
     photo: document.getElementById('auth-img-data').value
   };
   if (editId) {
@@ -2095,48 +2593,48 @@ function saveAuthor() {
     STATE.authors.push(data);
     showToast('Autor criado! 🎉', 'success');
   }
-  saveState();
-  renderAuthors();
-  cancelAuthorForm();
+  saveState(); renderAuthors(); cancelAuthorForm();
 }
 
-// ─── SETTINGS ───
+/* ─────────────────────────────────────
+   SETTINGS
+───────────────────────────────────── */
 function loadSettingsForm() {
   const s = STATE.settings;
-  document.getElementById('cfg-site-name').value = s.siteName || '';
-  document.getElementById('cfg-slogan').value = s.slogan || '';
-  document.getElementById('cfg-about').value = s.about || '';
-  document.getElementById('cfg-about-page').value = s.aboutPage || '';
-  document.getElementById('cfg-accent-hex').value = s.accentColor || '#c0272d';
+  document.getElementById('cfg-site-name').value       = s.siteName || '';
+  document.getElementById('cfg-slogan').value          = s.slogan || '';
+  document.getElementById('cfg-about').value           = s.about || '';
+  document.getElementById('cfg-about-page').value      = s.aboutPage || '';
+  document.getElementById('cfg-accent-hex').value      = s.accentColor || '#c0272d';
   document.getElementById('cfg-accent-color-picker').value = s.accentColor || '#c0272d';
-  document.getElementById('logo-data').value = s.logo || '';
+  document.getElementById('logo-data').value           = s.logo || '';
   const prev = document.getElementById('logo-preview');
   if (s.logo) { prev.src = s.logo; prev.classList.add('visible'); }
   else { prev.src = ''; prev.classList.remove('visible'); }
 }
-
 function syncColorPicker() {
   const hex = document.getElementById('cfg-accent-hex').value;
-  if (/^#[0-9a-fA-F]{6}$/.test(hex)) document.getElementById('cfg-accent-color-picker').value = hex;
+  if (/^#[0-9a-fA-F]{6}$/.test(hex))
+    document.getElementById('cfg-accent-color-picker').value = hex;
 }
-
 function saveSettings() {
-  STATE.settings.siteName = document.getElementById('cfg-site-name').value.trim() || 'Tribuna Política';
-  STATE.settings.slogan = document.getElementById('cfg-slogan').value.trim();
-  STATE.settings.about = document.getElementById('cfg-about').value.trim();
-  STATE.settings.aboutPage = document.getElementById('cfg-about-page').value.trim();
+  STATE.settings.siteName    = document.getElementById('cfg-site-name').value.trim() || 'Tribuna Política';
+  STATE.settings.slogan      = document.getElementById('cfg-slogan').value.trim();
+  STATE.settings.about       = document.getElementById('cfg-about').value.trim();
+  STATE.settings.aboutPage   = document.getElementById('cfg-about-page').value.trim();
   STATE.settings.accentColor = document.getElementById('cfg-accent-hex').value || '#c0272d';
-  STATE.settings.logo = document.getElementById('logo-data').value;
-  saveState();
-  applySettings();
+  STATE.settings.logo        = document.getElementById('logo-data').value;
+  saveState(); applySettings();
   showToast('Configurações salvas! ✅', 'success');
 }
 
-// ─── HERO SETTINGS ───
+/* ─────────────────────────────────────
+   HERO SETTINGS
+───────────────────────────────────── */
 function loadHeroSettingsForm() {
   const sel = document.getElementById('hero-article-select');
   sel.innerHTML = getPublished().map(a =>
-    `<option value="${a.id}" ${a.id == STATE.settings.heroArticleId ? 'selected' : ''}>${a.title.slice(0,60)}...</option>`
+    `<option value="${a.id}" ${a.id == STATE.settings.heroArticleId ? 'selected' : ''}>${escHtml(a.title.slice(0,55))}...</option>`
   ).join('');
   document.getElementById('hero-img-data').value = STATE.settings.heroImage || '';
   const prev = document.getElementById('hero-img-preview');
@@ -2144,64 +2642,104 @@ function loadHeroSettingsForm() {
   else { prev.src = ''; prev.classList.remove('visible'); }
   document.getElementById('cfg-ticker').value = (STATE.settings.ticker || []).join('\n');
 }
-
 function saveHeroSettings() {
   STATE.settings.heroArticleId = parseInt(document.getElementById('hero-article-select').value);
-  saveState();
-  showToast('Destaque atualizado! ✅', 'success');
+  saveState(); showToast('Destaque atualizado! ✅', 'success');
 }
-
 function saveHeroImage() {
   STATE.settings.heroImage = document.getElementById('hero-img-data').value;
-  saveState();
-  showToast('Imagem do hero salva! ✅', 'success');
+  saveState(); showToast('Imagem do hero salva! ✅', 'success');
 }
-
 function saveTicker() {
-  const lines = document.getElementById('cfg-ticker').value.split('\n').map(l => l.trim()).filter(Boolean);
-  STATE.settings.ticker = lines;
-  saveState();
-  buildTicker();
-  showToast('Ticker atualizado! ✅', 'success');
+  STATE.settings.ticker = document.getElementById('cfg-ticker').value
+    .split('\n').map(l => l.trim()).filter(Boolean);
+  saveState(); buildTicker(); showToast('Ticker atualizado! ✅', 'success');
 }
 
-// ─── IMAGE UPLOAD ───
+/* ─────────────────────────────────────
+   IMAGE UPLOAD (with compression)
+───────────────────────────────────── */
 function previewImage(input, previewId, dataId) {
   const file = input.files[0];
   if (!file) return;
-  if (file.size > 5 * 1024 * 1024) { showToast('Imagem muito grande. Máximo: 5MB.', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('Imagem muito grande. Máximo: 5MB.', 'error'); return;
+  }
   const reader = new FileReader();
   reader.onload = e => {
-    const data = e.target.result;
-    document.getElementById(dataId).value = data;
-    const prev = document.getElementById(previewId);
-    prev.src = data; prev.classList.add('visible');
-    // hide upload icon
-    const zone = prev.closest('.image-upload-zone');
-    if (zone) { const icon = zone.querySelector('.upload-icon'); if (icon) icon.style.display='none'; }
+    // Compress via canvas before storing
+    const img = new Image();
+    img.onload = () => {
+      const MAX_W = 1200;
+      const ratio = Math.min(1, MAX_W / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width  = img.width  * ratio;
+      canvas.height = img.height * ratio;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.80);
+      document.getElementById(dataId).value = compressed;
+      const prev = document.getElementById(previewId);
+      prev.src = compressed; prev.classList.add('visible');
+      const zone = prev.closest('.image-upload-zone');
+      if (zone) {
+        const icon = zone.querySelector('.upload-icon');
+        if (icon) icon.style.display = 'none';
+      }
+    };
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
 }
 
-// ─── TOAST ───
+/* ─────────────────────────────────────
+   TOAST
+───────────────────────────────────── */
+let toastTimer;
 function showToast(msg, type = 'success') {
   const t = document.getElementById('toast-msg');
   t.textContent = msg;
-  t.className = 'toast ' + type + ' show';
-  setTimeout(() => t.classList.remove('show'), 3500);
+  t.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
-// ─── INIT ───
+/* ─────────────────────────────────────
+   SECURITY HELPER
+───────────────────────────────────── */
+function escHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+/* ─────────────────────────────────────
+   KEYBOARD / ACCESSIBILITY
+───────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('mobile-nav').classList.contains('open')) closeMobileNav();
+    if (document.getElementById('login-overlay').classList.contains('open'))   closeLoginModal();
+    if (document.getElementById('confirm-overlay').classList.contains('open')) closeConfirm();
+  }
+});
+
+/* ─────────────────────────────────────
+   INIT
+───────────────────────────────────── */
 function init() {
   loadState();
-  setClock(); setInterval(setClock, 60000);
+  setClock();
+  setInterval(setClock, 60000);
   applySettings();
   renderHero();
   renderHome();
   renderSidebar();
   buildTicker();
-  // Set today's date default
-  document.getElementById('art-f-date').value = new Date().toISOString().slice(0,10);
+  // Set today's date as default
+  const dateEl = document.getElementById('art-f-date');
+  if (dateEl) dateEl.value = new Date().toISOString().slice(0,10);
 }
 
 init();
